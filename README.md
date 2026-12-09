@@ -10,54 +10,75 @@
 - **Team members:** [team-info.json](team-info.json)
 - **Workload:** [workload.json](workload.json), with equal contribution shares of 0.25 (25%) per member.
 
-## Project status
+## Run the notebooks in VS Code
 
-Both pairs investigate the relationship between caption language and image
-locale on XM3600. The full AI-aided embedding run completed on the local Intel
-GPU on 11 November 2026, covering 3,600 images and 261,375 captions in 36 languages.
+From the repository root, run `uv sync` to create the shared `.venv`. The
+environment uses the CPU build of PyTorch on Linux and Windows. Open the
+repository in VS Code with the Python and Jupyter extensions installed. In each
+notebook, choose **Select Kernel → Python Environments** and select the root
+`.venv` (`.venv/bin/python` on macOS and Linux, `.venv\Scripts\python.exe` on
+Windows).
 
-The [AI-aided notebook](phase-1/ai-aided/Phase_I_Experiments.ipynb) contains the
-heatmap, matching comparisons, retrieval examples, caption diagnostics and a
-pilot translating English captions into German for 72 images. The translations
-still need independent human review. The
-[human-only notebook](phase-1/human-only/Phase1_non_ai_team.ipynb) presents the
-other pair's analysis of the same model and dataset.
+The AI-aided notebooks can read their checked-in results. To rerun the
+human-only experiments, place the XM3600 files under each notebook's `data/`
+directory or link them there from an existing copy. Both expect an `images/` folder.
+Phase I reads `captions.jsonl.gz` and `image_attributions.csv`, and Phase II
+reads the uncompressed `captions.jsonl`. The first inference run also needs
+access to the SigLIP 2 checkpoint.
 
+## Summary
+
+Both pairs investigated the relationship between caption language and image
+locale on XM3600, using all 3,600 images and 261,375 captions in 36 languages.
+
+- **Phase I:** Captions in 34 of 36 languages scored higher on images from
+  their matching locale. The AI-aided pair found a 9.86 percentage point
+  Recall@1 advantage on matching locales (global permutation p = 0.0002). This
+  is an association. Caption content and image selection can also contribute.
+  [AI-aided notebook](phase-1/ai-aided/Phase_I_Experiments.ipynb) ·
+  [Human-only notebook](phase-1/human-only/Phase1_non_ai_team.ipynb)
+- **Phase II:** Both pairs found that retrieval emerges in the vision encoder
+  before the matching-locale gap appears in the last layers. Naming the car in
+  both languages reversed the Japanese lead on the Fairlady Z photo. On
+  held-out images, removing each language's mean text offset reduced the
+  matching-locale gap by 87% and raised Recall@1 by 2.98 percentage points.
+  [AI-aided results](phase-2/ai-aided/) ·
+  [Human-only notebook](phase-2/human-only/phase2_circuits.ipynb)
+
+The AI-generated English-to-German translations in the Phase I pilot (72 images)
+were not independently reviewed, so that pilot is treated as exploratory.
 Supporting code and the optional Dash explorer are in
 `phase-1/ai-aided/implementation/`.
 See the [setup instructions](phase-1/ai-aided/README.md) to run them.
-Phase II is planned.
 
-## Additional experiment: FairFace
+## Phase I extension: FairFace
 
-After the original XM3600 investigation, the AI-aided pair added a separate
-question: does the language of a neutral person query change which portraits
-rank highest? This extension uses the same SigLIP 2 checkpoint with a balanced
-pool of 448 FairFace portraits and queries in six languages. It appears in
-**Appendix A** of the AI-aided notebook.
+The midpoint video included an exploratory audit of whether neutral person
+queries in different languages retrieve different groups of portraits. The
+AI-aided pair ran queries in six languages against the same balanced pool of
+448 FairFace portraits and compared the shares of FairFace's supplied race
+labels among the top results.
 
-FairFace supplies the demographic annotations used to compare the results.
-The audit examines group shares in the retrieved portraits, their sensitivity
-to the candidate pool, and how well the model separates person and object prompts.
-Its translated prompts still need independent review. The original findings
-about caption language and image locale are based on XM3600.
+The shares varied across the queries in this pool. The translated prompts
+were not independently reviewed, and the results describe this candidate pool.
+Phase II followed the original XM3600 investigation into caption language
+and image locale. [Phase I notebook, Appendix A](phase-1/ai-aided/Phase_I_Experiments.ipynb)
 
-## Research plan
+## Research questions
 
 1. **Phase I:** Does a caption's language match the image's locale, and does
    that improve SigLIP 2's similarity score? Examine a 36 × 36
    language-by-locale heatmap, compare matched and mismatched locales with
    uncertainty and a permutation test, and inspect concrete examples.
-2. **Phase II:** Which image regions support the score differences between
-   languages found in Phase I? Plan to compare LIME and Integrated Gradients
-   on the same images with captions in different languages, using a balanced
-   set of cases.
+2. **Phase II:** Where do the XM3600 score differences emerge inside SigLIP 2,
+   and how much do they depend on caption wording? Use layer-wise probes,
+   interventions on model representations, attribution maps, and caption controls.
 
 Use **image locale** for the dataset's sampling label. Caveats about locale
 and caption content are documented in the [Phase I plan](phase-1/README.md).
 
-See the [Phase I](phase-1/README.md) and [Phase II](phase-2/README.md) plans for
-the analysis direction.
+See the [Phase I](phase-1/README.md) and [Phase II](phase-2/README.md) overviews
+for the methods and findings.
 
 ## Repository structure
 
@@ -68,9 +89,9 @@ phase-1/                    # How does the model behave?
 phase-2/                    # What did the model learn?
 ├── ai-aided/
 └── human-only/
-shared/                     # Common data, model setup, and helper code
+final-presentation/         # Joint slide deck (PDF)
 ai-interactions/            # GenAI interaction records for both phases
-ai_reflection_midpoint.md   # Phase I GenAI reflection
+ai_reflection_midpoint.md   # GenAI reflection for both phases
 README.md                   # Task, model(s), dataset(s), and project overview
 team-info.json              # Group members
 workload.json               # Contribution shares
@@ -80,10 +101,9 @@ Each pair's work is stored in its phase and role folder. The pairs share a task,
 model and starting question, then investigate separately. They switch AI-aided
 and human-only roles after Phase I. Membership is listed in each phase's README.
 
-The [AI interaction record](ai-interactions/) and
-[midpoint reflection](ai_reflection_midpoint.md) document the Phase I use of
-GenAI and the comparison between the pairs. The progress video is still to be
-recorded. Phase II code, interaction records, the final video and slides are
-also pending.
+The [AI interaction records](ai-interactions/) and
+[GenAI reflection](ai_reflection_midpoint.md) document AI use and compare the
+pairs' work across both phases. The final recording is hosted separately from
+the [joint slide deck (PDF)](final-presentation/Lost-in-Translation.pdf).
 
 See [GeneralInformation.md](GeneralInformation.md) for assignment requirements.

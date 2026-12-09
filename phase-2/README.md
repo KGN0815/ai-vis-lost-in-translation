@@ -1,56 +1,37 @@
 # Phase II: What did the model learn?
 
-**Research question:** Which image regions support the score differences
-between languages found in Phase I?
+Both pairs followed up on the XM3600 matching-locale advantage and the
+Fairlady Z example. The FairFace audit remains an exploratory Phase I study.
+[Phase I notebook, Appendix A](../phase-1/ai-aided/Phase_I_Experiments.ipynb)
 
-**Status:** Concept only. Both LIME and Integrated Gradients remain to be
-implemented. There are no explanation results yet.
+## Analyses
 
-Investigate the same SigLIP 2 model and Crossmodal 3600 images used in Phase I.
+- **Human-only pair** — Klaus Niederberger (K12342339) and Markus Brunner (K12141831).
+  The pair used vision-layer readouts, caption rewrites, and feed-forward
+  ablations. Removing the car name or ablating the final vision block erased
+  the Japanese lead on the Fairlady Z. Ablation barely changed the average gap
+  across 350 images.
+  [Notebook](human-only/phase2_circuits.ipynb)
+- **AI-aided pair** — Jakob Schwarzmaier (K12325928) and William Johann Strouhal (K12240477).
+  The pair probed text and vision layers and benchmarked Integrated Gradients,
+  Chefer-MAP, and grid LIME.
+  Text centering reduced the matching-locale cosine gap by 87% and improved mean
+  Recall@1 by 2.98 percentage points on held-out images.
+  [Notebook](ai-aided/Phase2_SigLIP_Prism.ipynb) and [interactive research note](ai-aided/output/SigLIP_Prism_Research_Note.html)
 
-- [AI-aided pair](ai-aided/): Jakob Schwarzmaier (K12325928) and William Johann Strouhal (K12240477), the Phase I human-only pair.
-- [Human-only pair](human-only/): Klaus Niederberger (K12342339) and Markus Brunner (K12141831), the Phase I AI-aided pair.
+## Reproduce the results
 
-Place each pair's code, notebooks, results, and notes in its role folder.
+Run each notebook from its own directory using the
+[shared Python environment](../README.md#run-the-notebooks-in-vs-code).
+The human-only run needs `data/captions.jsonl` and `data/images/`.
+The AI-aided notebook uses checked-in results. To rebuild them, follow the
+[full regeneration steps](ai-aided/docs/ANALYSIS_PLAN.md#regenerate-the-ai-aided-results).
 
-## Planned analysis
+To validate the saved results from the repository root, run
 
-1. Apply **LIME and Integrated Gradients** to the same images with captions in
-   different languages. Both pairs plan to use both techniques independently,
-   meeting the assignment's expectation of at least two techniques per pair.
-2. Compare whether the explanations highlight similar objects or different
-   background regions when the caption language changes. Explain the same
-   similarity score with both methods and record the method settings.
-3. Use a balanced set of cases across languages and image locales, including
-   cases where Phase I finds an advantage, no clear advantage, or a reversal.
-   Document how cases were selected.
-4. Compare where the methods agree and disagree across these cases, and relate
-   the explanations to Phase I's systematic patterns.
+```bash
+uv run python phase-2/ai-aided/scripts/08_validate.py
+```
 
-Keep each image fixed when comparing captions in different languages. Account
-for the [caption-content and locale caveats](../phase-1/README.md#dataset-interpretation)
-when interpreting differences in highlighted regions.
-
-## Pair coordination
-
-- Before starting: agree on the questions, data, initial visualization, and
-  Phase I findings to investigate. Both pairs keep the same task and model.
-- During analysis: each pair uses at least two explanation or representation
-  analysis techniques and compares or combines their insights to explain
-  behaviors or differences between input groups.
-- At the end: compare findings, visualization choices, breadth and depth, time
-  and verification effort, and confidence supported by evidence. Reflect on
-  the role switch.
-
-Save influential AI interactions in [../ai-interactions/](../ai-interactions/).
-
-## Final submission
-
-- Complete code from both pairs for Phase I and Phase II.
-- [AI interaction records](../ai-interactions/) from both phases.
-- Recorded presentation (10 minutes): not yet recorded.
-- Slide deck: not yet prepared.
-
-Keep the slide deck and supporting presentation files directly in this folder.
-The presentation covers the problem and motivation, methods and findings from
-both pairs for Phase I then Phase II, AI4Vis reflection, and conclusions.
+[Final slide deck (PDF)](../final-presentation/Lost-in-Translation.pdf) and
+[GenAI reflection](../ai_reflection_midpoint.md#phase-ii)

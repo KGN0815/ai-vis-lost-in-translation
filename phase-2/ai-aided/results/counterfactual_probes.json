@@ -1,0 +1,4794 @@
+{
+  "note": "Controlled text prompts are AI-assisted experimental probes kept strictly separate from original XM3600 captions.",
+  "cases": [
+    {
+      "image_id": "9e747c390b4ab847",
+      "image_idx": 1953,
+      "title": "Fairlady Z — Named Model vs Generic Car",
+      "local_lang": "ja",
+      "local_lang_name": "Japanese",
+      "hypothesis": "Does naming the exact car model ('Fairlady Z') reverse the Phase I JA > EN advantage when content is matched?",
+      "conditions": {
+        "original": {
+          "en": {
+            "text": "A rear view of a white car parked in the building.",
+            "cosine": 0.1404,
+            "rank": 1,
+            "num_tokens": 12,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.0104
+              },
+              {
+                "display": " rear",
+                "loto": 0.03129
+              },
+              {
+                "display": " view",
+                "loto": -0.00107
+              },
+              {
+                "display": " of",
+                "loto": 0.00146
+              },
+              {
+                "display": " a",
+                "loto": 0.00172
+              },
+              {
+                "display": " white",
+                "loto": 0.0346
+              },
+              {
+                "display": " car",
+                "loto": 0.00826
+              },
+              {
+                "display": " parked",
+                "loto": -0.00197
+              },
+              {
+                "display": " in",
+                "loto": 0.02185
+              },
+              {
+                "display": " the",
+                "loto": 0.00245
+              },
+              {
+                "display": " building",
+                "loto": 0.02774
+              },
+              {
+                "display": ".",
+                "loto": 0.00095
+              }
+            ]
+          },
+          "local": {
+            "text": "室内に展示されている白いフェアレディzのビンテージカー",
+            "cosine": 0.18771,
+            "rank": 1,
+            "num_tokens": 13,
+            "tokens": [
+              {
+                "display": "室内",
+                "loto": 0.00938
+              },
+              {
+                "display": "に",
+                "loto": -0.0038
+              },
+              {
+                "display": "展示",
+                "loto": 0.01052
+              },
+              {
+                "display": "されている",
+                "loto": 0.00156
+              },
+              {
+                "display": "白い",
+                "loto": 0.00158
+              },
+              {
+                "display": "フェ",
+                "loto": 0.03839
+              },
+              {
+                "display": "アレ",
+                "loto": 0.05906
+              },
+              {
+                "display": "ディ",
+                "loto": 0.01378
+              },
+              {
+                "display": "z",
+                "loto": 0.00677
+              },
+              {
+                "display": "の",
+                "loto": 0.00115
+              },
+              {
+                "display": "ビ",
+                "loto": -0.00135
+              },
+              {
+                "display": "ンテージ",
+                "loto": -0.00128
+              },
+              {
+                "display": "カー",
+                "loto": -0.00092
+              }
+            ]
+          },
+          "gloss": "Original unmodified XM3600 captions."
+        },
+        "generic": {
+          "en": {
+            "text": "A white car displayed indoors.",
+            "cosine": 0.13301,
+            "rank": 2,
+            "num_tokens": 6,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00787
+              },
+              {
+                "display": " white",
+                "loto": 0.01418
+              },
+              {
+                "display": " car",
+                "loto": 0.03971
+              },
+              {
+                "display": " displayed",
+                "loto": 0.01296
+              },
+              {
+                "display": " indoors",
+                "loto": 0.01188
+              },
+              {
+                "display": ".",
+                "loto": 0.0046
+              }
+            ]
+          },
+          "local": {
+            "text": "室内に展示されている白い車",
+            "cosine": 0.12742,
+            "rank": 7,
+            "num_tokens": 6,
+            "tokens": [
+              {
+                "display": "室内",
+                "loto": 0.00603
+              },
+              {
+                "display": "に",
+                "loto": 4e-05
+              },
+              {
+                "display": "展示",
+                "loto": 0.01663
+              },
+              {
+                "display": "されている",
+                "loto": 0.01472
+              },
+              {
+                "display": "白い",
+                "loto": -0.00198
+              },
+              {
+                "display": "車",
+                "loto": 0.03466
+              }
+            ]
+          },
+          "gloss": "A white car displayed indoors."
+        },
+        "specific": {
+          "en": {
+            "text": "A white Nissan Fairlady Z vintage car displayed indoors.",
+            "cosine": 0.21462,
+            "rank": 1,
+            "num_tokens": 11,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": -0.00151
+              },
+              {
+                "display": " white",
+                "loto": 0.01855
+              },
+              {
+                "display": " nissan",
+                "loto": 0.00157
+              },
+              {
+                "display": " fair",
+                "loto": 0.01532
+              },
+              {
+                "display": "lady",
+                "loto": -0.00187
+              },
+              {
+                "display": " z",
+                "loto": 0.00801
+              },
+              {
+                "display": " vintage",
+                "loto": 0.00916
+              },
+              {
+                "display": " car",
+                "loto": -0.0027
+              },
+              {
+                "display": " displayed",
+                "loto": 0.00932
+              },
+              {
+                "display": " indoors",
+                "loto": 0.01449
+              },
+              {
+                "display": ".",
+                "loto": -0.00044
+              }
+            ]
+          },
+          "local": {
+            "text": "室内に展示されている白い日産フェアレディzのビンテージカー",
+            "cosine": 0.18239,
+            "rank": 1,
+            "num_tokens": 14,
+            "tokens": [
+              {
+                "display": "室内",
+                "loto": 0.00886
+              },
+              {
+                "display": "に",
+                "loto": -0.00276
+              },
+              {
+                "display": "展示",
+                "loto": 0.01808
+              },
+              {
+                "display": "されている",
+                "loto": 0.00112
+              },
+              {
+                "display": "白い",
+                "loto": 0.00452
+              },
+              {
+                "display": "日産",
+                "loto": -0.00532
+              },
+              {
+                "display": "フェ",
+                "loto": 0.00656
+              },
+              {
+                "display": "アレ",
+                "loto": 0.01901
+              },
+              {
+                "display": "ディ",
+                "loto": 0.01812
+              },
+              {
+                "display": "z",
+                "loto": 0.00647
+              },
+              {
+                "display": "の",
+                "loto": 0.00069
+              },
+              {
+                "display": "ビ",
+                "loto": -0.00051
+              },
+              {
+                "display": "ンテージ",
+                "loto": 0.0042
+              },
+              {
+                "display": "カー",
+                "loto": 0.00035
+              }
+            ]
+          },
+          "gloss": "A white Nissan Fairlady Z vintage car displayed indoors."
+        },
+        "wrong_attr": {
+          "en": {
+            "text": "A red Nissan Fairlady Z vintage car displayed indoors.",
+            "cosine": 0.15081,
+            "rank": 1,
+            "num_tokens": 11,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": -0.00254
+              },
+              {
+                "display": " red",
+                "loto": -0.04526
+              },
+              {
+                "display": " nissan",
+                "loto": -0.0005
+              },
+              {
+                "display": " fair",
+                "loto": 0.01371
+              },
+              {
+                "display": "lady",
+                "loto": -0.00323
+              },
+              {
+                "display": " z",
+                "loto": 0.00371
+              },
+              {
+                "display": " vintage",
+                "loto": 0.00861
+              },
+              {
+                "display": " car",
+                "loto": 0.00142
+              },
+              {
+                "display": " displayed",
+                "loto": 0.00875
+              },
+              {
+                "display": " indoors",
+                "loto": 0.01335
+              },
+              {
+                "display": ".",
+                "loto": -0.00041
+              }
+            ]
+          },
+          "local": {
+            "text": "室内に展示されている赤い日産フェアレディzのビンテージカー",
+            "cosine": 0.17589,
+            "rank": 1,
+            "num_tokens": 14,
+            "tokens": [
+              {
+                "display": "室内",
+                "loto": 0.01103
+              },
+              {
+                "display": "に",
+                "loto": -0.005
+              },
+              {
+                "display": "展示",
+                "loto": 0.01853
+              },
+              {
+                "display": "されている",
+                "loto": 0.01885
+              },
+              {
+                "display": "赤い",
+                "loto": -0.00197
+              },
+              {
+                "display": "日産",
+                "loto": -0.01051
+              },
+              {
+                "display": "フェ",
+                "loto": 0.01071
+              },
+              {
+                "display": "アレ",
+                "loto": 0.01972
+              },
+              {
+                "display": "ディ",
+                "loto": 0.0168
+              },
+              {
+                "display": "z",
+                "loto": 0.00859
+              },
+              {
+                "display": "の",
+                "loto": 0.00315
+              },
+              {
+                "display": "ビ",
+                "loto": 0.00056
+              },
+              {
+                "display": "ンテージ",
+                "loto": 0.00773
+              },
+              {
+                "display": "カー",
+                "loto": 0.00106
+              }
+            ]
+          },
+          "gloss": "Wrong color (red instead of white)."
+        },
+        "wrong_obj": {
+          "en": {
+            "text": "A white vintage motorcycle displayed indoors.",
+            "cosine": 0.05454,
+            "rank": 7,
+            "num_tokens": 7,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": -0.0001
+              },
+              {
+                "display": " white",
+                "loto": 0.0162
+              },
+              {
+                "display": " vintage",
+                "loto": -0.01023
+              },
+              {
+                "display": " motorcycle",
+                "loto": -0.0287
+              },
+              {
+                "display": " displayed",
+                "loto": 0.01367
+              },
+              {
+                "display": " indoors",
+                "loto": 0.00388
+              },
+              {
+                "display": ".",
+                "loto": 0.00447
+              }
+            ]
+          },
+          "local": {
+            "text": "室内に展示されている白いビンテージバイク",
+            "cosine": 0.09419,
+            "rank": 6,
+            "num_tokens": 8,
+            "tokens": [
+              {
+                "display": "室内",
+                "loto": 0.01531
+              },
+              {
+                "display": "に",
+                "loto": 0.01016
+              },
+              {
+                "display": "展示",
+                "loto": 0.02448
+              },
+              {
+                "display": "されている",
+                "loto": 0.0155
+              },
+              {
+                "display": "白い",
+                "loto": 0.00427
+              },
+              {
+                "display": "ビ",
+                "loto": -0.00104
+              },
+              {
+                "display": "ンテージ",
+                "loto": 0.01611
+              },
+              {
+                "display": "バイク",
+                "loto": -0.00855
+              }
+            ]
+          },
+          "gloss": "Wrong object (motorcycle instead of car)."
+        }
+      },
+      "visual_ablation": {
+        "full": {
+          "en": 0.14039,
+          "local": 0.18772
+        },
+        "mask_top12_fg": {
+          "en": 0.13904,
+          "local": 0.1855,
+          "en_drop": 0.00135,
+          "local_drop": 0.00222
+        },
+        "mask_bottom50_bg": {
+          "en": 0.14877,
+          "local": 0.16132,
+          "en_drop": -0.00839,
+          "local_drop": 0.0264
+        },
+        "mask_outer_border": {
+          "en": 0.14061,
+          "local": 0.18078,
+          "en_drop": -0.00023,
+          "local_drop": 0.00694
+        }
+      }
+    },
+    {
+      "image_id": "81215d676e654a93",
+      "image_idx": 1480,
+      "title": "Blue Display Car — Concise vs Verbose Reversal",
+      "local_lang": "ja",
+      "local_lang_name": "Japanese",
+      "hypothesis": "Why did Japanese fail on another Japanese car museum photo? Testing concise Japanese vs verbose clutter.",
+      "conditions": {
+        "original": {
+          "en": {
+            "text": "A front view of the blue car in display.",
+            "cosine": 0.13899,
+            "rank": 1,
+            "num_tokens": 10,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00587
+              },
+              {
+                "display": " front",
+                "loto": 0.00947
+              },
+              {
+                "display": " view",
+                "loto": 0.00674
+              },
+              {
+                "display": " of",
+                "loto": 0.00634
+              },
+              {
+                "display": " the",
+                "loto": 0.01919
+              },
+              {
+                "display": " blue",
+                "loto": 0.02098
+              },
+              {
+                "display": " car",
+                "loto": 0.05437
+              },
+              {
+                "display": " in",
+                "loto": 0.00996
+              },
+              {
+                "display": " display",
+                "loto": 0.01475
+              },
+              {
+                "display": ".",
+                "loto": 0.00331
+              }
+            ]
+          },
+          "local": {
+            "text": "建物の中に並べられたたくさんのビンテージカーと、斜め前から撮影したくすんだ青色の右ハンドルのビンテージカー",
+            "cosine": 0.10839,
+            "rank": 18,
+            "num_tokens": 27,
+            "tokens": [
+              {
+                "display": "建物",
+                "loto": -0.00054
+              },
+              {
+                "display": "の中に",
+                "loto": 0.0085
+              },
+              {
+                "display": "並",
+                "loto": 0.00188
+              },
+              {
+                "display": "べ",
+                "loto": 0.0029
+              },
+              {
+                "display": "られた",
+                "loto": 0.01119
+              },
+              {
+                "display": "たくさんの",
+                "loto": 0.01147
+              },
+              {
+                "display": "ビ",
+                "loto": 0.01463
+              },
+              {
+                "display": "ンテージ",
+                "loto": 0.01581
+              },
+              {
+                "display": "カー",
+                "loto": 0.01027
+              },
+              {
+                "display": "と",
+                "loto": 0.00694
+              },
+              {
+                "display": "、",
+                "loto": 0.00803
+              },
+              {
+                "display": "斜",
+                "loto": -0.0002
+              },
+              {
+                "display": "め",
+                "loto": 0.00253
+              },
+              {
+                "display": "前から",
+                "loto": 0.0012
+              },
+              {
+                "display": "撮影",
+                "loto": -0.00164
+              },
+              {
+                "display": "した",
+                "loto": 0.00297
+              },
+              {
+                "display": "く",
+                "loto": 0.00461
+              },
+              {
+                "display": "す",
+                "loto": 0.00366
+              },
+              {
+                "display": "んだ",
+                "loto": 0.0059
+              },
+              {
+                "display": "青",
+                "loto": 0.00563
+              },
+              {
+                "display": "色の",
+                "loto": 0.00853
+              },
+              {
+                "display": "右",
+                "loto": 0.00232
+              },
+              {
+                "display": "ハンド",
+                "loto": 0.00324
+              },
+              {
+                "display": "ルの",
+                "loto": 0.00504
+              },
+              {
+                "display": "ビ",
+                "loto": -0.00211
+              },
+              {
+                "display": "ンテージ",
+                "loto": -0.00525
+              },
+              {
+                "display": "カー",
+                "loto": 0.00926
+              }
+            ]
+          },
+          "gloss": "Original unmodified XM3600 captions."
+        },
+        "generic": {
+          "en": {
+            "text": "A blue car indoors.",
+            "cosine": 0.12643,
+            "rank": 4,
+            "num_tokens": 5,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": -6e-05
+              },
+              {
+                "display": " blue",
+                "loto": 0.01246
+              },
+              {
+                "display": " car",
+                "loto": 0.06117
+              },
+              {
+                "display": " indoors",
+                "loto": 0.00659
+              },
+              {
+                "display": ".",
+                "loto": 0.00603
+              }
+            ]
+          },
+          "local": {
+            "text": "室内の青い車",
+            "cosine": 0.11836,
+            "rank": 3,
+            "num_tokens": 4,
+            "tokens": [
+              {
+                "display": "室",
+                "loto": 0.00322
+              },
+              {
+                "display": "内の",
+                "loto": 0.01375
+              },
+              {
+                "display": "青い",
+                "loto": 0.01766
+              },
+              {
+                "display": "車",
+                "loto": 0.05944
+              }
+            ]
+          },
+          "gloss": "A blue car indoors."
+        },
+        "specific": {
+          "en": {
+            "text": "A front view of a blue vintage car on display indoors.",
+            "cosine": 0.14104,
+            "rank": 3,
+            "num_tokens": 12,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.0043
+              },
+              {
+                "display": " front",
+                "loto": 0.00791
+              },
+              {
+                "display": " view",
+                "loto": 0.0067
+              },
+              {
+                "display": " of",
+                "loto": -0.00151
+              },
+              {
+                "display": " a",
+                "loto": 0.00295
+              },
+              {
+                "display": " blue",
+                "loto": 0.01854
+              },
+              {
+                "display": " vintage",
+                "loto": -0.00077
+              },
+              {
+                "display": " car",
+                "loto": 0.00876
+              },
+              {
+                "display": " on",
+                "loto": -0.00119
+              },
+              {
+                "display": " display",
+                "loto": 0.01449
+              },
+              {
+                "display": " indoors",
+                "loto": 0.01636
+              },
+              {
+                "display": ".",
+                "loto": 0.00672
+              }
+            ]
+          },
+          "local": {
+            "text": "室内に展示されている青いビンテージカーの正面",
+            "cosine": 0.15599,
+            "rank": 1,
+            "num_tokens": 10,
+            "tokens": [
+              {
+                "display": "室内",
+                "loto": 0.0064
+              },
+              {
+                "display": "に",
+                "loto": -0.00113
+              },
+              {
+                "display": "展示",
+                "loto": 0.02531
+              },
+              {
+                "display": "されている",
+                "loto": 0.01028
+              },
+              {
+                "display": "青い",
+                "loto": 0.0109
+              },
+              {
+                "display": "ビ",
+                "loto": -0.00326
+              },
+              {
+                "display": "ンテージ",
+                "loto": 0.00286
+              },
+              {
+                "display": "カー",
+                "loto": 0.03932
+              },
+              {
+                "display": "の",
+                "loto": -0.00263
+              },
+              {
+                "display": "正面",
+                "loto": 0.00641
+              }
+            ]
+          },
+          "gloss": "Front view of a blue vintage car on display indoors (concise)."
+        },
+        "wrong_attr": {
+          "en": {
+            "text": "A front view of a yellow vintage car on display indoors.",
+            "cosine": 0.08541,
+            "rank": 10,
+            "num_tokens": 12,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00389
+              },
+              {
+                "display": " front",
+                "loto": 0.00432
+              },
+              {
+                "display": " view",
+                "loto": 0.00627
+              },
+              {
+                "display": " of",
+                "loto": -0.00288
+              },
+              {
+                "display": " a",
+                "loto": 0.00081
+              },
+              {
+                "display": " yellow",
+                "loto": -0.03709
+              },
+              {
+                "display": " vintage",
+                "loto": -0.00257
+              },
+              {
+                "display": " car",
+                "loto": 0.00324
+              },
+              {
+                "display": " on",
+                "loto": -0.00047
+              },
+              {
+                "display": " display",
+                "loto": 0.00884
+              },
+              {
+                "display": " indoors",
+                "loto": 0.0117
+              },
+              {
+                "display": ".",
+                "loto": 0.00634
+              }
+            ]
+          },
+          "local": {
+            "text": "室内に展示されている黄色いビンテージカーの正面",
+            "cosine": 0.14357,
+            "rank": 2,
+            "num_tokens": 11,
+            "tokens": [
+              {
+                "display": "室内",
+                "loto": 0.00797
+              },
+              {
+                "display": "に",
+                "loto": -0.00643
+              },
+              {
+                "display": "展示",
+                "loto": 0.01587
+              },
+              {
+                "display": "されている",
+                "loto": 0.02572
+              },
+              {
+                "display": "黄色",
+                "loto": -0.00558
+              },
+              {
+                "display": "い",
+                "loto": -0.00154
+              },
+              {
+                "display": "ビ",
+                "loto": -0.00153
+              },
+              {
+                "display": "ンテージ",
+                "loto": -0.0007
+              },
+              {
+                "display": "カー",
+                "loto": 0.02999
+              },
+              {
+                "display": "の",
+                "loto": -0.00235
+              },
+              {
+                "display": "正面",
+                "loto": 0.00335
+              }
+            ]
+          },
+          "gloss": "Wrong color (yellow instead of blue)."
+        },
+        "wrong_obj": {
+          "en": {
+            "text": "A front view of a blue bus on display indoors.",
+            "cosine": 0.09416,
+            "rank": 4,
+            "num_tokens": 11,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00085
+              },
+              {
+                "display": " front",
+                "loto": 0.00351
+              },
+              {
+                "display": " view",
+                "loto": 0.0026
+              },
+              {
+                "display": " of",
+                "loto": -0.00204
+              },
+              {
+                "display": " a",
+                "loto": -0.00035
+              },
+              {
+                "display": " blue",
+                "loto": 0.01658
+              },
+              {
+                "display": " bus",
+                "loto": -0.04254
+              },
+              {
+                "display": " on",
+                "loto": 0.0103
+              },
+              {
+                "display": " display",
+                "loto": 0.02106
+              },
+              {
+                "display": " indoors",
+                "loto": 0.00769
+              },
+              {
+                "display": ".",
+                "loto": 0.0038
+              }
+            ]
+          },
+          "local": {
+            "text": "室内に展示されている青いバスの正面",
+            "cosine": 0.11567,
+            "rank": 4,
+            "num_tokens": 8,
+            "tokens": [
+              {
+                "display": "室内",
+                "loto": 0.01376
+              },
+              {
+                "display": "に",
+                "loto": 0.00491
+              },
+              {
+                "display": "展示",
+                "loto": 0.03384
+              },
+              {
+                "display": "されている",
+                "loto": -0.0072
+              },
+              {
+                "display": "青い",
+                "loto": 0.00877
+              },
+              {
+                "display": "バス",
+                "loto": 0.00333
+              },
+              {
+                "display": "の",
+                "loto": 0.00284
+              },
+              {
+                "display": "正面",
+                "loto": -0.00216
+              }
+            ]
+          },
+          "gloss": "Wrong object (bus instead of car)."
+        }
+      },
+      "visual_ablation": {
+        "full": {
+          "en": 0.13901,
+          "local": 0.10839
+        },
+        "mask_top12_fg": {
+          "en": 0.13646,
+          "local": 0.09705,
+          "en_drop": 0.00254,
+          "local_drop": 0.01134
+        },
+        "mask_bottom50_bg": {
+          "en": 0.11649,
+          "local": 0.11457,
+          "en_drop": 0.02252,
+          "local_drop": -0.00618
+        },
+        "mask_outer_border": {
+          "en": 0.14014,
+          "local": 0.11074,
+          "en_drop": -0.00113,
+          "local_drop": -0.00235
+        }
+      }
+    },
+    {
+      "image_id": "5902905cc28f32de",
+      "image_idx": 909,
+      "title": "Tantanmen Ramen — Cultural Dish Naming",
+      "local_lang": "ja",
+      "local_lang_name": "Japanese",
+      "hypothesis": "Original English wrote vague 'food recipe in a white plate' (Rank 62). Does naming 'tantanmen ramen' rescue English?",
+      "conditions": {
+        "original": {
+          "en": {
+            "text": "A food recipe in a white plate with a black spoon.",
+            "cosine": 0.04802,
+            "rank": 62,
+            "num_tokens": 12,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00672
+              },
+              {
+                "display": " food",
+                "loto": 0.01875
+              },
+              {
+                "display": " recipe",
+                "loto": -0.01428
+              },
+              {
+                "display": " in",
+                "loto": 0.01704
+              },
+              {
+                "display": " a",
+                "loto": 0.00581
+              },
+              {
+                "display": " white",
+                "loto": 0.0027
+              },
+              {
+                "display": " plate",
+                "loto": -0.00404
+              },
+              {
+                "display": " with",
+                "loto": 0.0036
+              },
+              {
+                "display": " a",
+                "loto": 0.00032
+              },
+              {
+                "display": " black",
+                "loto": -0.00149
+              },
+              {
+                "display": " spoon",
+                "loto": -0.00641
+              },
+              {
+                "display": ".",
+                "loto": 0.00342
+              }
+            ]
+          },
+          "local": {
+            "text": "白いどんぶりに黒いレンゲを添えた、ひき肉とネギやホウレンソウなどが入った担々麺風のラーメン",
+            "cosine": 0.17228,
+            "rank": 1,
+            "num_tokens": 29,
+            "tokens": [
+              {
+                "display": "白い",
+                "loto": -0.00394
+              },
+              {
+                "display": "どん",
+                "loto": -0.00224
+              },
+              {
+                "display": "ぶ",
+                "loto": -0.00308
+              },
+              {
+                "display": "りに",
+                "loto": -0.00214
+              },
+              {
+                "display": "黒い",
+                "loto": 0.00295
+              },
+              {
+                "display": "レン",
+                "loto": -0.00221
+              },
+              {
+                "display": "ゲ",
+                "loto": -0.0005
+              },
+              {
+                "display": "を",
+                "loto": -0.00203
+              },
+              {
+                "display": "添",
+                "loto": -0.00386
+              },
+              {
+                "display": "えた",
+                "loto": -0.00187
+              },
+              {
+                "display": "、",
+                "loto": -0.00379
+              },
+              {
+                "display": "ひ",
+                "loto": -0.00444
+              },
+              {
+                "display": "き",
+                "loto": 0.00376
+              },
+              {
+                "display": "肉",
+                "loto": 0.00072
+              },
+              {
+                "display": "と",
+                "loto": -0.0022
+              },
+              {
+                "display": "ネギ",
+                "loto": 0.00762
+              },
+              {
+                "display": "や",
+                "loto": -0.00275
+              },
+              {
+                "display": "ホ",
+                "loto": -0.00482
+              },
+              {
+                "display": "ウ",
+                "loto": -0.00414
+              },
+              {
+                "display": "レン",
+                "loto": -0.00507
+              },
+              {
+                "display": "ソウ",
+                "loto": -0.00874
+              },
+              {
+                "display": "など",
+                "loto": -0.00362
+              },
+              {
+                "display": "が入",
+                "loto": -0.00422
+              },
+              {
+                "display": "った",
+                "loto": -0.00231
+              },
+              {
+                "display": "担",
+                "loto": -0.00132
+              },
+              {
+                "display": "々",
+                "loto": -0.0013
+              },
+              {
+                "display": "麺",
+                "loto": -0.00039
+              },
+              {
+                "display": "風の",
+                "loto": 0.00395
+              },
+              {
+                "display": "ラーメン",
+                "loto": 0.01632
+              }
+            ]
+          },
+          "gloss": "Original unmodified XM3600 captions."
+        },
+        "generic": {
+          "en": {
+            "text": "A bowl of food with a black spoon.",
+            "cosine": 0.08239,
+            "rank": 18,
+            "num_tokens": 9,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.01138
+              },
+              {
+                "display": " bowl",
+                "loto": 0.01016
+              },
+              {
+                "display": " of",
+                "loto": 0.0086
+              },
+              {
+                "display": " food",
+                "loto": -0.00112
+              },
+              {
+                "display": " with",
+                "loto": 0.0105
+              },
+              {
+                "display": " a",
+                "loto": 0.00202
+              },
+              {
+                "display": " black",
+                "loto": -0.00393
+              },
+              {
+                "display": " spoon",
+                "loto": -0.00047
+              },
+              {
+                "display": ".",
+                "loto": 0.01271
+              }
+            ]
+          },
+          "local": {
+            "text": "黒いスプーンと白い器に入った料理",
+            "cosine": 0.08964,
+            "rank": 9,
+            "num_tokens": 8,
+            "tokens": [
+              {
+                "display": "黒い",
+                "loto": 0.00448
+              },
+              {
+                "display": "ス",
+                "loto": -0.00188
+              },
+              {
+                "display": "プーン",
+                "loto": -0.01817
+              },
+              {
+                "display": "と",
+                "loto": 0.00025
+              },
+              {
+                "display": "白い",
+                "loto": -0.0022
+              },
+              {
+                "display": "器",
+                "loto": 0.001
+              },
+              {
+                "display": "に入った",
+                "loto": 0.0137
+              },
+              {
+                "display": "料理",
+                "loto": -0.0003
+              }
+            ]
+          },
+          "gloss": "A bowl of food with a black spoon."
+        },
+        "specific": {
+          "en": {
+            "text": "A white bowl of tantanmen ramen with minced meat, spinach, green onions and a black ladle.",
+            "cosine": 0.1738,
+            "rank": 1,
+            "num_tokens": 21,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00864
+              },
+              {
+                "display": " white",
+                "loto": 0.00832
+              },
+              {
+                "display": " bowl",
+                "loto": -0.00195
+              },
+              {
+                "display": " of",
+                "loto": 0.00679
+              },
+              {
+                "display": " tant",
+                "loto": -0.00835
+              },
+              {
+                "display": "an",
+                "loto": -0.00293
+              },
+              {
+                "display": "men",
+                "loto": 0.00752
+              },
+              {
+                "display": " ramen",
+                "loto": 0.00468
+              },
+              {
+                "display": " with",
+                "loto": -0.00284
+              },
+              {
+                "display": " minced",
+                "loto": 0.00029
+              },
+              {
+                "display": " meat",
+                "loto": 0.00017
+              },
+              {
+                "display": ",",
+                "loto": -0.00493
+              },
+              {
+                "display": " spinach",
+                "loto": 0.00953
+              },
+              {
+                "display": ",",
+                "loto": 0.00134
+              },
+              {
+                "display": " green",
+                "loto": 0.0088
+              },
+              {
+                "display": " onions",
+                "loto": 0.01193
+              },
+              {
+                "display": " and",
+                "loto": 0.0032
+              },
+              {
+                "display": " a",
+                "loto": 0.00787
+              },
+              {
+                "display": " black",
+                "loto": 0.0096
+              },
+              {
+                "display": " ladle",
+                "loto": 0.00075
+              },
+              {
+                "display": ".",
+                "loto": 0.0036
+              }
+            ]
+          },
+          "local": {
+            "text": "白いどんぶりに入ったひき肉とほうれん草とネギの担々麺ラーメンと黒いレンゲ",
+            "cosine": 0.16421,
+            "rank": 1,
+            "num_tokens": 22,
+            "tokens": [
+              {
+                "display": "白い",
+                "loto": 0.00293
+              },
+              {
+                "display": "どん",
+                "loto": -0.00128
+              },
+              {
+                "display": "ぶり",
+                "loto": -0.00403
+              },
+              {
+                "display": "に入った",
+                "loto": 0.00278
+              },
+              {
+                "display": "ひ",
+                "loto": -0.00338
+              },
+              {
+                "display": "き",
+                "loto": 0.00674
+              },
+              {
+                "display": "肉",
+                "loto": 0.00758
+              },
+              {
+                "display": "と",
+                "loto": 0.00228
+              },
+              {
+                "display": "ほう",
+                "loto": -0.00606
+              },
+              {
+                "display": "れん",
+                "loto": -0.00117
+              },
+              {
+                "display": "草",
+                "loto": 0.00123
+              },
+              {
+                "display": "と",
+                "loto": 0.00257
+              },
+              {
+                "display": "ネギ",
+                "loto": 0.01069
+              },
+              {
+                "display": "の",
+                "loto": 0.00253
+              },
+              {
+                "display": "担",
+                "loto": -0.00754
+              },
+              {
+                "display": "々",
+                "loto": -0.00629
+              },
+              {
+                "display": "麺",
+                "loto": 0.00177
+              },
+              {
+                "display": "ラーメン",
+                "loto": 0.00271
+              },
+              {
+                "display": "と",
+                "loto": -0.00431
+              },
+              {
+                "display": "黒い",
+                "loto": 0.00448
+              },
+              {
+                "display": "レン",
+                "loto": -0.00383
+              },
+              {
+                "display": "ゲ",
+                "loto": -0.00433
+              }
+            ]
+          },
+          "gloss": "White bowl of tantanmen ramen with minced meat, spinach, scallions & black ladle."
+        },
+        "wrong_attr": {
+          "en": {
+            "text": "A blue bowl of cold soba noodles with minced meat and a black ladle.",
+            "cosine": 0.10881,
+            "rank": 2,
+            "num_tokens": 15,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.0004
+              },
+              {
+                "display": " blue",
+                "loto": -0.02608
+              },
+              {
+                "display": " bowl",
+                "loto": -0.00528
+              },
+              {
+                "display": " of",
+                "loto": 0.00463
+              },
+              {
+                "display": " cold",
+                "loto": -0.00494
+              },
+              {
+                "display": " soba",
+                "loto": -0.00042
+              },
+              {
+                "display": " noodles",
+                "loto": -0.00545
+              },
+              {
+                "display": " with",
+                "loto": -0.00161
+              },
+              {
+                "display": " minced",
+                "loto": 0.01695
+              },
+              {
+                "display": " meat",
+                "loto": 0.00809
+              },
+              {
+                "display": " and",
+                "loto": 0.00022
+              },
+              {
+                "display": " a",
+                "loto": 0.00022
+              },
+              {
+                "display": " black",
+                "loto": 0.01626
+              },
+              {
+                "display": " ladle",
+                "loto": 0.02244
+              },
+              {
+                "display": ".",
+                "loto": 0.00508
+              }
+            ]
+          },
+          "local": {
+            "text": "青いどんぶりに入った冷たいそばとひき肉と黒いレンゲ",
+            "cosine": 0.11529,
+            "rank": 3,
+            "num_tokens": 14,
+            "tokens": [
+              {
+                "display": "青い",
+                "loto": -0.02024
+              },
+              {
+                "display": "どん",
+                "loto": -0.00885
+              },
+              {
+                "display": "ぶり",
+                "loto": -0.01574
+              },
+              {
+                "display": "に入った",
+                "loto": 0.00472
+              },
+              {
+                "display": "冷たい",
+                "loto": -0.01297
+              },
+              {
+                "display": "そば",
+                "loto": 0.00676
+              },
+              {
+                "display": "と",
+                "loto": -0.00221
+              },
+              {
+                "display": "ひ",
+                "loto": -0.00694
+              },
+              {
+                "display": "き",
+                "loto": 0.01523
+              },
+              {
+                "display": "肉",
+                "loto": 0.01816
+              },
+              {
+                "display": "と",
+                "loto": 0.00395
+              },
+              {
+                "display": "黒い",
+                "loto": 0.01069
+              },
+              {
+                "display": "レン",
+                "loto": -0.00308
+              },
+              {
+                "display": "ゲ",
+                "loto": -0.00105
+              }
+            ]
+          },
+          "gloss": "Wrong dish & bowl color (blue bowl, cold soba)."
+        },
+        "wrong_obj": {
+          "en": {
+            "text": "A white plate of chocolate cake with a black spoon.",
+            "cosine": 0.01426,
+            "rank": 38,
+            "num_tokens": 11,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00557
+              },
+              {
+                "display": " white",
+                "loto": -0.0068
+              },
+              {
+                "display": " plate",
+                "loto": -0.00807
+              },
+              {
+                "display": " of",
+                "loto": 0.00137
+              },
+              {
+                "display": " chocolate",
+                "loto": -0.00142
+              },
+              {
+                "display": " cake",
+                "loto": -0.01899
+              },
+              {
+                "display": " with",
+                "loto": -0.00429
+              },
+              {
+                "display": " a",
+                "loto": -0.00725
+              },
+              {
+                "display": " black",
+                "loto": 0.00252
+              },
+              {
+                "display": " spoon",
+                "loto": 0.01183
+              },
+              {
+                "display": ".",
+                "loto": -0.00293
+              }
+            ]
+          },
+          "local": {
+            "text": "黒いスプーンと白い皿のチョコレートケーキ",
+            "cosine": 0.04125,
+            "rank": 30,
+            "num_tokens": 9,
+            "tokens": [
+              {
+                "display": "黒い",
+                "loto": -0.00573
+              },
+              {
+                "display": "ス",
+                "loto": -0.00334
+              },
+              {
+                "display": "プーン",
+                "loto": 0.01229
+              },
+              {
+                "display": "と",
+                "loto": -0.00143
+              },
+              {
+                "display": "白い",
+                "loto": 0.00281
+              },
+              {
+                "display": "皿",
+                "loto": -0.01099
+              },
+              {
+                "display": "の",
+                "loto": -0.00174
+              },
+              {
+                "display": "チョコレート",
+                "loto": 0.00401
+              },
+              {
+                "display": "ケーキ",
+                "loto": -0.00843
+              }
+            ]
+          },
+          "gloss": "Wrong object (chocolate cake)."
+        }
+      },
+      "visual_ablation": {
+        "full": {
+          "en": 0.04801,
+          "local": 0.17228
+        },
+        "mask_top12_fg": {
+          "en": 0.05606,
+          "local": 0.1619,
+          "en_drop": -0.00805,
+          "local_drop": 0.01037
+        },
+        "mask_bottom50_bg": {
+          "en": 0.07177,
+          "local": 0.16892,
+          "en_drop": -0.02376,
+          "local_drop": 0.00335
+        },
+        "mask_outer_border": {
+          "en": 0.02804,
+          "local": 0.17215,
+          "en_drop": 0.01997,
+          "local_drop": 0.00013
+        }
+      }
+    },
+    {
+      "image_id": "0c78eab0bc0b64cb",
+      "image_idx": 103,
+      "title": "French Counterexample — Single-Letter Typo ('Bete' vs 'Bette')",
+      "local_lang": "fr",
+      "local_lang_name": "French",
+      "hypothesis": "Original French wrote 'Bete' (beast/silly) instead of 'Bette à carde' (Swiss chard). Does fixing that spelling restore Rank 1?",
+      "conditions": {
+        "original": {
+          "en": {
+            "text": "A close-up view of Swiss chard leaves.",
+            "cosine": 0.14916,
+            "rank": 1,
+            "num_tokens": 11,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00449
+              },
+              {
+                "display": " close",
+                "loto": -0.00116
+              },
+              {
+                "display": "-",
+                "loto": 0.00641
+              },
+              {
+                "display": "up",
+                "loto": -0.00227
+              },
+              {
+                "display": " view",
+                "loto": -0.00821
+              },
+              {
+                "display": " of",
+                "loto": -0.00621
+              },
+              {
+                "display": " swiss",
+                "loto": -0.00999
+              },
+              {
+                "display": " ch",
+                "loto": 0.0123
+              },
+              {
+                "display": "ard",
+                "loto": 0.04099
+              },
+              {
+                "display": " leaves",
+                "loto": 0.0001
+              },
+              {
+                "display": ".",
+                "loto": 0.00997
+              }
+            ]
+          },
+          "local": {
+            "text": "Bete en gros plan violette et verte, poussant en journée",
+            "cosine": 0.0649,
+            "rank": 57,
+            "num_tokens": 13,
+            "tokens": [
+              {
+                "display": "bete",
+                "loto": 0.00157
+              },
+              {
+                "display": " en",
+                "loto": -0.00366
+              },
+              {
+                "display": " gros",
+                "loto": -0.01662
+              },
+              {
+                "display": " plan",
+                "loto": -0.01371
+              },
+              {
+                "display": " vio",
+                "loto": -0.01054
+              },
+              {
+                "display": "lette",
+                "loto": -0.00141
+              },
+              {
+                "display": " et",
+                "loto": 0.00579
+              },
+              {
+                "display": " verte",
+                "loto": 0.01256
+              },
+              {
+                "display": ",",
+                "loto": -0.00509
+              },
+              {
+                "display": " pouss",
+                "loto": -0.00069
+              },
+              {
+                "display": "ant",
+                "loto": -0.00134
+              },
+              {
+                "display": " en",
+                "loto": -0.00778
+              },
+              {
+                "display": " journée",
+                "loto": -0.01025
+              }
+            ]
+          },
+          "gloss": "Original unmodified XM3600 captions."
+        },
+        "generic": {
+          "en": {
+            "text": "A close-up of green leaves.",
+            "cosine": 0.10511,
+            "rank": 25,
+            "num_tokens": 8,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00628
+              },
+              {
+                "display": " close",
+                "loto": 0.00785
+              },
+              {
+                "display": "-",
+                "loto": 0.00747
+              },
+              {
+                "display": "up",
+                "loto": -0.00119
+              },
+              {
+                "display": " of",
+                "loto": -0.00301
+              },
+              {
+                "display": " green",
+                "loto": -0.01606
+              },
+              {
+                "display": " leaves",
+                "loto": 0.00647
+              },
+              {
+                "display": ".",
+                "loto": 0.01108
+              }
+            ]
+          },
+          "local": {
+            "text": "Gros plan de feuilles vertes.",
+            "cosine": 0.07521,
+            "rank": 32,
+            "num_tokens": 6,
+            "tokens": [
+              {
+                "display": "gros",
+                "loto": 0.00822
+              },
+              {
+                "display": " plan",
+                "loto": -0.01425
+              },
+              {
+                "display": " de",
+                "loto": -0.00122
+              },
+              {
+                "display": " feuilles",
+                "loto": -0.01545
+              },
+              {
+                "display": " vertes",
+                "loto": -0.02226
+              },
+              {
+                "display": ".",
+                "loto": 0.00937
+              }
+            ]
+          },
+          "gloss": "A close-up of green leaves."
+        },
+        "specific": {
+          "en": {
+            "text": "A close-up of purple and green Swiss chard leaves.",
+            "cosine": 0.14542,
+            "rank": 1,
+            "num_tokens": 13,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00663
+              },
+              {
+                "display": " close",
+                "loto": -0.00083
+              },
+              {
+                "display": "-",
+                "loto": 0.00984
+              },
+              {
+                "display": "up",
+                "loto": -0.00214
+              },
+              {
+                "display": " of",
+                "loto": -0.00672
+              },
+              {
+                "display": " purple",
+                "loto": -0.00223
+              },
+              {
+                "display": " and",
+                "loto": -2e-05
+              },
+              {
+                "display": " green",
+                "loto": -0.02241
+              },
+              {
+                "display": " swiss",
+                "loto": -0.01217
+              },
+              {
+                "display": " ch",
+                "loto": 0.00363
+              },
+              {
+                "display": "ard",
+                "loto": 0.01541
+              },
+              {
+                "display": " leaves",
+                "loto": 0.00739
+              },
+              {
+                "display": ".",
+                "loto": 0.01082
+              }
+            ]
+          },
+          "local": {
+            "text": "Gros plan de feuilles de bette à carde violettes et vertes.",
+            "cosine": 0.0853,
+            "rank": 4,
+            "num_tokens": 15,
+            "tokens": [
+              {
+                "display": "gros",
+                "loto": -0.00347
+              },
+              {
+                "display": " plan",
+                "loto": -0.01163
+              },
+              {
+                "display": " de",
+                "loto": -0.00118
+              },
+              {
+                "display": " feuilles",
+                "loto": -0.0
+              },
+              {
+                "display": " de",
+                "loto": -0.00373
+              },
+              {
+                "display": " bet",
+                "loto": -0.0028
+              },
+              {
+                "display": "te",
+                "loto": 0.01015
+              },
+              {
+                "display": " à",
+                "loto": -0.00775
+              },
+              {
+                "display": " car",
+                "loto": 0.00767
+              },
+              {
+                "display": "de",
+                "loto": 0.01278
+              },
+              {
+                "display": " vio",
+                "loto": -0.01198
+              },
+              {
+                "display": "lettes",
+                "loto": -0.00312
+              },
+              {
+                "display": " et",
+                "loto": 0.00989
+              },
+              {
+                "display": " vertes",
+                "loto": -0.01126
+              },
+              {
+                "display": ".",
+                "loto": 0.00516
+              }
+            ]
+          },
+          "gloss": "Fixed French spelling: 'bette à carde' (Swiss chard)."
+        },
+        "wrong_attr": {
+          "en": {
+            "text": "A close-up of dry brown dead leaves.",
+            "cosine": 0.07395,
+            "rank": 24,
+            "num_tokens": 10,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00748
+              },
+              {
+                "display": " close",
+                "loto": 0.00033
+              },
+              {
+                "display": "-",
+                "loto": 0.01218
+              },
+              {
+                "display": "up",
+                "loto": -0.00325
+              },
+              {
+                "display": " of",
+                "loto": -0.00833
+              },
+              {
+                "display": " dry",
+                "loto": -0.01114
+              },
+              {
+                "display": " brown",
+                "loto": -0.01108
+              },
+              {
+                "display": " dead",
+                "loto": -0.00628
+              },
+              {
+                "display": " leaves",
+                "loto": 0.00064
+              },
+              {
+                "display": ".",
+                "loto": 0.01108
+              }
+            ]
+          },
+          "local": {
+            "text": "Gros plan de feuilles mortes marron et sèches.",
+            "cosine": 0.04266,
+            "rank": 24,
+            "num_tokens": 10,
+            "tokens": [
+              {
+                "display": "gros",
+                "loto": 0.00033
+              },
+              {
+                "display": " plan",
+                "loto": -0.01012
+              },
+              {
+                "display": " de",
+                "loto": 0.00114
+              },
+              {
+                "display": " feuilles",
+                "loto": -0.00884
+              },
+              {
+                "display": " mortes",
+                "loto": -0.02052
+              },
+              {
+                "display": " marron",
+                "loto": -0.01031
+              },
+              {
+                "display": " et",
+                "loto": 0.00649
+              },
+              {
+                "display": " sè",
+                "loto": -0.01011
+              },
+              {
+                "display": "ches",
+                "loto": 0.00418
+              },
+              {
+                "display": ".",
+                "loto": 0.00437
+              }
+            ]
+          },
+          "gloss": "Wrong attribute (dry brown dead leaves)."
+        },
+        "wrong_obj": {
+          "en": {
+            "text": "A close-up of purple and green butterflies.",
+            "cosine": 0.03603,
+            "rank": 148,
+            "num_tokens": 10,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00475
+              },
+              {
+                "display": " close",
+                "loto": 0.01009
+              },
+              {
+                "display": "-",
+                "loto": 0.01288
+              },
+              {
+                "display": "up",
+                "loto": -0.00218
+              },
+              {
+                "display": " of",
+                "loto": -0.00849
+              },
+              {
+                "display": " purple",
+                "loto": -0.00048
+              },
+              {
+                "display": " and",
+                "loto": -0.00232
+              },
+              {
+                "display": " green",
+                "loto": -0.00306
+              },
+              {
+                "display": " butterflies",
+                "loto": -0.06538
+              },
+              {
+                "display": ".",
+                "loto": 0.01629
+              }
+            ]
+          },
+          "local": {
+            "text": "Gros plan de papillons violets et verts.",
+            "cosine": 0.01664,
+            "rank": 187,
+            "num_tokens": 9,
+            "tokens": [
+              {
+                "display": "gros",
+                "loto": 0.00425
+              },
+              {
+                "display": " plan",
+                "loto": 0.00287
+              },
+              {
+                "display": " de",
+                "loto": -0.00685
+              },
+              {
+                "display": " pap",
+                "loto": -0.05479
+              },
+              {
+                "display": "illons",
+                "loto": -0.05983
+              },
+              {
+                "display": " violets",
+                "loto": -0.014
+              },
+              {
+                "display": " et",
+                "loto": -0.00612
+              },
+              {
+                "display": " verts",
+                "loto": 0.00935
+              },
+              {
+                "display": ".",
+                "loto": 0.00842
+              }
+            ]
+          },
+          "gloss": "Wrong object (butterflies)."
+        }
+      },
+      "visual_ablation": {
+        "full": {
+          "en": 0.14916,
+          "local": 0.06492
+        },
+        "mask_top12_fg": {
+          "en": 0.15397,
+          "local": 0.04877,
+          "en_drop": -0.00481,
+          "local_drop": 0.01615
+        },
+        "mask_bottom50_bg": {
+          "en": 0.16268,
+          "local": 0.08102,
+          "en_drop": -0.01352,
+          "local_drop": -0.0161
+        },
+        "mask_outer_border": {
+          "en": 0.16886,
+          "local": 0.07577,
+          "en_drop": -0.0197,
+          "local_drop": -0.01085
+        }
+      }
+    },
+    {
+      "image_id": "ed7e4bdc0445d0c1",
+      "image_idx": 3245,
+      "title": "Hindi Counterexample — Script & Conciseness Gap",
+      "local_lang": "hi",
+      "local_lang_name": "Hindi",
+      "hypothesis": "Hindi lost on a Hindi-locale squirrel photo. When matched to concise parallel text, does Hindi still trail English due to cone collapse?",
+      "conditions": {
+        "original": {
+          "en": {
+            "text": "Squirrel on a pine tree.",
+            "cosine": 0.18468,
+            "rank": 1,
+            "num_tokens": 6,
+            "tokens": [
+              {
+                "display": "squirrel",
+                "loto": 0.04014
+              },
+              {
+                "display": " on",
+                "loto": 0.00493
+              },
+              {
+                "display": " a",
+                "loto": -0.00423
+              },
+              {
+                "display": " pine",
+                "loto": 0.02381
+              },
+              {
+                "display": " tree",
+                "loto": 0.00613
+              },
+              {
+                "display": ".",
+                "loto": 0.01696
+              }
+            ]
+          },
+          "local": {
+            "text": "नीले आकाश के नीचे पेड़ का करीबी दृश्य जिस पर गिलहरी दिख रहा है",
+            "cosine": 0.04615,
+            "rank": 803,
+            "num_tokens": 23,
+            "tokens": [
+              {
+                "display": "नी",
+                "loto": 0.0094
+              },
+              {
+                "display": "ले",
+                "loto": 0.00401
+              },
+              {
+                "display": " आ",
+                "loto": 0.0032
+              },
+              {
+                "display": "काश",
+                "loto": -0.02332
+              },
+              {
+                "display": " के",
+                "loto": 0.00739
+              },
+              {
+                "display": " नीचे",
+                "loto": -0.00136
+              },
+              {
+                "display": " पे",
+                "loto": 0.009
+              },
+              {
+                "display": "ड़",
+                "loto": 0.01137
+              },
+              {
+                "display": " का",
+                "loto": 0.00517
+              },
+              {
+                "display": " कर",
+                "loto": 0.00469
+              },
+              {
+                "display": "ी",
+                "loto": 0.00428
+              },
+              {
+                "display": "बी",
+                "loto": 0.00546
+              },
+              {
+                "display": " दृ",
+                "loto": 0.00512
+              },
+              {
+                "display": "श्य",
+                "loto": 0.00777
+              },
+              {
+                "display": " जिस",
+                "loto": -0.00072
+              },
+              {
+                "display": " पर",
+                "loto": 0.00114
+              },
+              {
+                "display": " ग",
+                "loto": 0.00956
+              },
+              {
+                "display": "िल",
+                "loto": 0.01153
+              },
+              {
+                "display": "ह",
+                "loto": 0.01211
+              },
+              {
+                "display": "री",
+                "loto": 0.01215
+              },
+              {
+                "display": " दिख",
+                "loto": 0.00223
+              },
+              {
+                "display": " रहा",
+                "loto": 0.00378
+              },
+              {
+                "display": " है",
+                "loto": -0.00317
+              }
+            ]
+          },
+          "gloss": "Original unmodified XM3600 captions."
+        },
+        "generic": {
+          "en": {
+            "text": "An animal in a tree.",
+            "cosine": 0.1432,
+            "rank": 1,
+            "num_tokens": 6,
+            "tokens": [
+              {
+                "display": "an",
+                "loto": -0.00086
+              },
+              {
+                "display": " animal",
+                "loto": 0.00995
+              },
+              {
+                "display": " in",
+                "loto": 0.01436
+              },
+              {
+                "display": " a",
+                "loto": -0.00577
+              },
+              {
+                "display": " tree",
+                "loto": 0.05055
+              },
+              {
+                "display": ".",
+                "loto": 0.00506
+              }
+            ]
+          },
+          "local": {
+            "text": "पेड़ पर एक जानवर।",
+            "cosine": 0.10872,
+            "rank": 1,
+            "num_tokens": 7,
+            "tokens": [
+              {
+                "display": "पे",
+                "loto": 0.04199
+              },
+              {
+                "display": "ड़",
+                "loto": 0.03395
+              },
+              {
+                "display": " पर",
+                "loto": 0.00447
+              },
+              {
+                "display": " एक",
+                "loto": -0.00161
+              },
+              {
+                "display": " जान",
+                "loto": 0.02767
+              },
+              {
+                "display": "वर",
+                "loto": 0.03036
+              },
+              {
+                "display": "।",
+                "loto": 0.00309
+              }
+            ]
+          },
+          "gloss": "An animal in a tree."
+        },
+        "specific": {
+          "en": {
+            "text": "A squirrel on a pine tree under a blue sky.",
+            "cosine": 0.17961,
+            "rank": 1,
+            "num_tokens": 11,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00034
+              },
+              {
+                "display": " squirrel",
+                "loto": 0.04687
+              },
+              {
+                "display": " on",
+                "loto": 0.00551
+              },
+              {
+                "display": " a",
+                "loto": 0.00067
+              },
+              {
+                "display": " pine",
+                "loto": 0.01641
+              },
+              {
+                "display": " tree",
+                "loto": 0.00088
+              },
+              {
+                "display": " under",
+                "loto": -0.00473
+              },
+              {
+                "display": " a",
+                "loto": 0.00111
+              },
+              {
+                "display": " blue",
+                "loto": 0.00839
+              },
+              {
+                "display": " sky",
+                "loto": 0.00439
+              },
+              {
+                "display": ".",
+                "loto": 0.00049
+              }
+            ]
+          },
+          "local": {
+            "text": "नीले आकाश के नीचे चीड़ के पेड़ पर गिलहरी।",
+            "cosine": 0.09924,
+            "rank": 15,
+            "num_tokens": 17,
+            "tokens": [
+              {
+                "display": "नी",
+                "loto": -0.00949
+              },
+              {
+                "display": "ले",
+                "loto": -0.00948
+              },
+              {
+                "display": " आ",
+                "loto": -0.01273
+              },
+              {
+                "display": "काश",
+                "loto": -0.01662
+              },
+              {
+                "display": " के",
+                "loto": -0.00899
+              },
+              {
+                "display": " नीचे",
+                "loto": -0.00167
+              },
+              {
+                "display": " ची",
+                "loto": -0.00832
+              },
+              {
+                "display": "ड़",
+                "loto": -0.00882
+              },
+              {
+                "display": " के",
+                "loto": -0.00821
+              },
+              {
+                "display": " पे",
+                "loto": 0.00282
+              },
+              {
+                "display": "ड़",
+                "loto": 0.00482
+              },
+              {
+                "display": " पर",
+                "loto": 0.00809
+              },
+              {
+                "display": " ग",
+                "loto": 0.01012
+              },
+              {
+                "display": "िल",
+                "loto": 0.01054
+              },
+              {
+                "display": "ह",
+                "loto": 0.00677
+              },
+              {
+                "display": "री",
+                "loto": 0.00637
+              },
+              {
+                "display": "।",
+                "loto": 0.00373
+              }
+            ]
+          },
+          "gloss": "A squirrel on a pine tree under a blue sky."
+        },
+        "wrong_attr": {
+          "en": {
+            "text": "A white polar bear on a pine tree under a blue sky.",
+            "cosine": 0.08196,
+            "rank": 3,
+            "num_tokens": 13,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00369
+              },
+              {
+                "display": " white",
+                "loto": -0.00438
+              },
+              {
+                "display": " polar",
+                "loto": -0.01042
+              },
+              {
+                "display": " bear",
+                "loto": -0.02389
+              },
+              {
+                "display": " on",
+                "loto": 0.01716
+              },
+              {
+                "display": " a",
+                "loto": 0.00036
+              },
+              {
+                "display": " pine",
+                "loto": 0.00906
+              },
+              {
+                "display": " tree",
+                "loto": 0.0089
+              },
+              {
+                "display": " under",
+                "loto": -0.00247
+              },
+              {
+                "display": " a",
+                "loto": 0.0001
+              },
+              {
+                "display": " blue",
+                "loto": 0.01427
+              },
+              {
+                "display": " sky",
+                "loto": 0.01038
+              },
+              {
+                "display": ".",
+                "loto": -0.00029
+              }
+            ]
+          },
+          "local": {
+            "text": "नीले आकाश के नीचे चीड़ के पेड़ पर सफेद ध्रुवीय भालू।",
+            "cosine": 0.08707,
+            "rank": 25,
+            "num_tokens": 24,
+            "tokens": [
+              {
+                "display": "नी",
+                "loto": -0.00568
+              },
+              {
+                "display": "ले",
+                "loto": -0.01189
+              },
+              {
+                "display": " आ",
+                "loto": -0.00891
+              },
+              {
+                "display": "काश",
+                "loto": -0.00811
+              },
+              {
+                "display": " के",
+                "loto": -0.01364
+              },
+              {
+                "display": " नीचे",
+                "loto": -0.00498
+              },
+              {
+                "display": " ची",
+                "loto": -0.00357
+              },
+              {
+                "display": "ड़",
+                "loto": -0.00928
+              },
+              {
+                "display": " के",
+                "loto": -0.01118
+              },
+              {
+                "display": " पे",
+                "loto": 0.00104
+              },
+              {
+                "display": "ड़",
+                "loto": 0.00035
+              },
+              {
+                "display": " पर",
+                "loto": -0.0055
+              },
+              {
+                "display": " स",
+                "loto": -0.0126
+              },
+              {
+                "display": "फ",
+                "loto": -0.01061
+              },
+              {
+                "display": "ेद",
+                "loto": -0.02535
+              },
+              {
+                "display": " ध",
+                "loto": -0.02185
+              },
+              {
+                "display": "्र",
+                "loto": -0.00344
+              },
+              {
+                "display": "ु",
+                "loto": -0.01134
+              },
+              {
+                "display": "वी",
+                "loto": -0.01182
+              },
+              {
+                "display": "य",
+                "loto": -0.01085
+              },
+              {
+                "display": " भ",
+                "loto": 0.01454
+              },
+              {
+                "display": "ाल",
+                "loto": 0.0054
+              },
+              {
+                "display": "ू",
+                "loto": -0.00416
+              },
+              {
+                "display": "।",
+                "loto": 0.00608
+              }
+            ]
+          },
+          "gloss": "Wrong animal (polar bear)."
+        },
+        "wrong_obj": {
+          "en": {
+            "text": "A wooden boat floating on a river.",
+            "cosine": -0.01796,
+            "rank": 1253,
+            "num_tokens": 8,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00359
+              },
+              {
+                "display": " wooden",
+                "loto": -0.00123
+              },
+              {
+                "display": " boat",
+                "loto": -0.0177
+              },
+              {
+                "display": " floating",
+                "loto": -0.00996
+              },
+              {
+                "display": " on",
+                "loto": -0.00264
+              },
+              {
+                "display": " a",
+                "loto": -0.00093
+              },
+              {
+                "display": " river",
+                "loto": -0.02903
+              },
+              {
+                "display": ".",
+                "loto": 0.00072
+              }
+            ]
+          },
+          "local": {
+            "text": "नदी पर तैरती लकड़ी की नाव।",
+            "cosine": 0.00955,
+            "rank": 1116,
+            "num_tokens": 13,
+            "tokens": [
+              {
+                "display": "न",
+                "loto": -0.00701
+              },
+              {
+                "display": "दी",
+                "loto": -0.01422
+              },
+              {
+                "display": " पर",
+                "loto": 0.00349
+              },
+              {
+                "display": " तै",
+                "loto": 0.00119
+              },
+              {
+                "display": "र",
+                "loto": 0.00902
+              },
+              {
+                "display": "ती",
+                "loto": 0.00736
+              },
+              {
+                "display": " ल",
+                "loto": -0.02952
+              },
+              {
+                "display": "क",
+                "loto": -0.02021
+              },
+              {
+                "display": "ड़ी",
+                "loto": -0.00959
+              },
+              {
+                "display": " की",
+                "loto": 0.00313
+              },
+              {
+                "display": " न",
+                "loto": -0.02587
+              },
+              {
+                "display": "ाव",
+                "loto": -0.01894
+              },
+              {
+                "display": "।",
+                "loto": 0.02841
+              }
+            ]
+          },
+          "gloss": "Wrong scene (boat on river)."
+        }
+      },
+      "visual_ablation": {
+        "full": {
+          "en": 0.18466,
+          "local": 0.04615
+        },
+        "mask_top12_fg": {
+          "en": 0.1339,
+          "local": 0.05198,
+          "en_drop": 0.05076,
+          "local_drop": -0.00583
+        },
+        "mask_bottom50_bg": {
+          "en": 0.18098,
+          "local": 0.05082,
+          "en_drop": 0.00368,
+          "local_drop": -0.00467
+        },
+        "mask_outer_border": {
+          "en": 0.18397,
+          "local": 0.0484,
+          "en_drop": 0.0007,
+          "local_drop": -0.00225
+        }
+      }
+    },
+    {
+      "image_id": "07f240fea1a3fc77",
+      "image_idx": 68,
+      "title": "Russian OCR Win — Reading 'BTA' Text on the Car",
+      "local_lang": "ru",
+      "local_lang_name": "Russian",
+      "hypothesis": "Russian cited the visible 'BTA' inscription on the bumper (Rank 1 vs EN Rank 13). Does adding 'BTA' to English trigger cross-lingual OCR?",
+      "conditions": {
+        "original": {
+          "en": {
+            "text": "A side view of a car surrounded by trees on the road.",
+            "cosine": 0.09165,
+            "rank": 13,
+            "num_tokens": 13,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00268
+              },
+              {
+                "display": " side",
+                "loto": 0.00899
+              },
+              {
+                "display": " view",
+                "loto": -0.01842
+              },
+              {
+                "display": " of",
+                "loto": 0.00307
+              },
+              {
+                "display": " a",
+                "loto": 0.0035
+              },
+              {
+                "display": " car",
+                "loto": 0.01598
+              },
+              {
+                "display": " surrounded",
+                "loto": -0.0066
+              },
+              {
+                "display": " by",
+                "loto": -0.00957
+              },
+              {
+                "display": " trees",
+                "loto": -0.0202
+              },
+              {
+                "display": " on",
+                "loto": -0.01831
+              },
+              {
+                "display": " the",
+                "loto": 0.00017
+              },
+              {
+                "display": " road",
+                "loto": -0.00414
+              },
+              {
+                "display": ".",
+                "loto": 0.00259
+              }
+            ]
+          },
+          "local": {
+            "text": "Фрагмент красно-серого автомобиля с надписью BTA",
+            "cosine": 0.28466,
+            "rank": 1,
+            "num_tokens": 12,
+            "tokens": [
+              {
+                "display": "фра",
+                "loto": 0.01748
+              },
+              {
+                "display": "гмент",
+                "loto": 0.02577
+              },
+              {
+                "display": " красно",
+                "loto": 0.02551
+              },
+              {
+                "display": "-",
+                "loto": 0.00172
+              },
+              {
+                "display": "се",
+                "loto": 0.01578
+              },
+              {
+                "display": "рого",
+                "loto": -0.00108
+              },
+              {
+                "display": " автомобиля",
+                "loto": 0.05778
+              },
+              {
+                "display": " с",
+                "loto": 0.01254
+              },
+              {
+                "display": " надпись",
+                "loto": 0.04962
+              },
+              {
+                "display": "ю",
+                "loto": 0.00054
+              },
+              {
+                "display": " b",
+                "loto": 0.06066
+              },
+              {
+                "display": "ta",
+                "loto": 0.07085
+              }
+            ]
+          },
+          "gloss": "Original unmodified XM3600 captions."
+        },
+        "generic": {
+          "en": {
+            "text": "A side view of a gray and red car.",
+            "cosine": 0.1006,
+            "rank": 8,
+            "num_tokens": 10,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": -0.00299
+              },
+              {
+                "display": " side",
+                "loto": -0.00344
+              },
+              {
+                "display": " view",
+                "loto": -0.01636
+              },
+              {
+                "display": " of",
+                "loto": 0.00113
+              },
+              {
+                "display": " a",
+                "loto": 0.00209
+              },
+              {
+                "display": " gray",
+                "loto": -0.0231
+              },
+              {
+                "display": " and",
+                "loto": -0.00437
+              },
+              {
+                "display": " red",
+                "loto": 0.01269
+              },
+              {
+                "display": " car",
+                "loto": 0.01978
+              },
+              {
+                "display": ".",
+                "loto": 0.00528
+              }
+            ]
+          },
+          "local": {
+            "text": "Вид сбоку на серо-красный автомобиль.",
+            "cosine": 0.11752,
+            "rank": 2,
+            "num_tokens": 10,
+            "tokens": [
+              {
+                "display": "вид",
+                "loto": -0.01736
+              },
+              {
+                "display": " сбо",
+                "loto": -0.01001
+              },
+              {
+                "display": "ку",
+                "loto": -0.00458
+              },
+              {
+                "display": " на",
+                "loto": 0.00648
+              },
+              {
+                "display": " се",
+                "loto": 0.00686
+              },
+              {
+                "display": "ро",
+                "loto": -0.01757
+              },
+              {
+                "display": "-",
+                "loto": -0.0135
+              },
+              {
+                "display": "красный",
+                "loto": 0.01319
+              },
+              {
+                "display": " автомобиль",
+                "loto": 0.04733
+              },
+              {
+                "display": ".",
+                "loto": 0.0065
+              }
+            ]
+          },
+          "gloss": "A side view of a gray and red car (no text mentioned)."
+        },
+        "specific": {
+          "en": {
+            "text": "A red and gray car with the inscription BTA on the bumper.",
+            "cosine": 0.25391,
+            "rank": 1,
+            "num_tokens": 14,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00508
+              },
+              {
+                "display": " red",
+                "loto": 0.02645
+              },
+              {
+                "display": " and",
+                "loto": -0.00174
+              },
+              {
+                "display": " gray",
+                "loto": -0.0011
+              },
+              {
+                "display": " car",
+                "loto": 0.01293
+              },
+              {
+                "display": " with",
+                "loto": 0.00547
+              },
+              {
+                "display": " the",
+                "loto": 0.00742
+              },
+              {
+                "display": " inscription",
+                "loto": 0.03453
+              },
+              {
+                "display": " b",
+                "loto": 0.08706
+              },
+              {
+                "display": "ta",
+                "loto": 0.07372
+              },
+              {
+                "display": " on",
+                "loto": 0.01272
+              },
+              {
+                "display": " the",
+                "loto": -0.00016
+              },
+              {
+                "display": " bumper",
+                "loto": 0.0004
+              },
+              {
+                "display": ".",
+                "loto": 0.01015
+              }
+            ]
+          },
+          "local": {
+            "text": "Красно-серый автомобиль с надписью BTA на бампере.",
+            "cosine": 0.26863,
+            "rank": 1,
+            "num_tokens": 15,
+            "tokens": [
+              {
+                "display": "кра",
+                "loto": 0.01541
+              },
+              {
+                "display": "сно",
+                "loto": 0.02081
+              },
+              {
+                "display": "-",
+                "loto": -0.00108
+              },
+              {
+                "display": "сер",
+                "loto": -0.0001
+              },
+              {
+                "display": "ый",
+                "loto": 0.00628
+              },
+              {
+                "display": " автомобиль",
+                "loto": 0.02304
+              },
+              {
+                "display": " с",
+                "loto": 0.00272
+              },
+              {
+                "display": " надпись",
+                "loto": 0.04472
+              },
+              {
+                "display": "ю",
+                "loto": -0.00079
+              },
+              {
+                "display": " b",
+                "loto": 0.08584
+              },
+              {
+                "display": "ta",
+                "loto": 0.068
+              },
+              {
+                "display": " на",
+                "loto": 0.01464
+              },
+              {
+                "display": " бам",
+                "loto": 0.00203
+              },
+              {
+                "display": "пере",
+                "loto": -0.00294
+              },
+              {
+                "display": ".",
+                "loto": -0.00219
+              }
+            ]
+          },
+          "gloss": "Red and gray car with inscription 'BTA' on the bumper."
+        },
+        "wrong_attr": {
+          "en": {
+            "text": "A red and gray car with the inscription TAXI on the bumper.",
+            "cosine": 0.14762,
+            "rank": 1,
+            "num_tokens": 13,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.01414
+              },
+              {
+                "display": " red",
+                "loto": 0.03468
+              },
+              {
+                "display": " and",
+                "loto": 0.00121
+              },
+              {
+                "display": " gray",
+                "loto": -0.00626
+              },
+              {
+                "display": " car",
+                "loto": 0.00142
+              },
+              {
+                "display": " with",
+                "loto": 0.0079
+              },
+              {
+                "display": " the",
+                "loto": 0.00519
+              },
+              {
+                "display": " inscription",
+                "loto": 0.01806
+              },
+              {
+                "display": " taxi",
+                "loto": -0.01119
+              },
+              {
+                "display": " on",
+                "loto": -0.00591
+              },
+              {
+                "display": " the",
+                "loto": 0.00165
+              },
+              {
+                "display": " bumper",
+                "loto": 0.0095
+              },
+              {
+                "display": ".",
+                "loto": 0.01339
+              }
+            ]
+          },
+          "local": {
+            "text": "Красно-серый автомобиль с надписью TAXI на бампере.",
+            "cosine": 0.15277,
+            "rank": 1,
+            "num_tokens": 14,
+            "tokens": [
+              {
+                "display": "кра",
+                "loto": 0.01473
+              },
+              {
+                "display": "сно",
+                "loto": 0.02236
+              },
+              {
+                "display": "-",
+                "loto": 0.0033
+              },
+              {
+                "display": "сер",
+                "loto": -0.00076
+              },
+              {
+                "display": "ый",
+                "loto": -0.00944
+              },
+              {
+                "display": " автомобиль",
+                "loto": -0.00586
+              },
+              {
+                "display": " с",
+                "loto": -0.00383
+              },
+              {
+                "display": " надпись",
+                "loto": -0.00097
+              },
+              {
+                "display": "ю",
+                "loto": -0.00642
+              },
+              {
+                "display": " taxi",
+                "loto": -0.02013
+              },
+              {
+                "display": " на",
+                "loto": -0.00179
+              },
+              {
+                "display": " бам",
+                "loto": -0.00636
+              },
+              {
+                "display": "пере",
+                "loto": 0.00253
+              },
+              {
+                "display": ".",
+                "loto": 0.00165
+              }
+            ]
+          },
+          "gloss": "Wrong OCR text ('TAXI' instead of 'BTA')."
+        },
+        "wrong_obj": {
+          "en": {
+            "text": "A green train with the inscription BTA on a bridge.",
+            "cosine": 0.13658,
+            "rank": 1,
+            "num_tokens": 12,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": -8e-05
+              },
+              {
+                "display": " green",
+                "loto": -0.0426
+              },
+              {
+                "display": " train",
+                "loto": -0.03103
+              },
+              {
+                "display": " with",
+                "loto": 0.00497
+              },
+              {
+                "display": " the",
+                "loto": 0.00387
+              },
+              {
+                "display": " inscription",
+                "loto": 0.07302
+              },
+              {
+                "display": " b",
+                "loto": 0.0645
+              },
+              {
+                "display": "ta",
+                "loto": 0.07615
+              },
+              {
+                "display": " on",
+                "loto": -0.01627
+              },
+              {
+                "display": " a",
+                "loto": -0.00158
+              },
+              {
+                "display": " bridge",
+                "loto": -0.02591
+              },
+              {
+                "display": ".",
+                "loto": 0.00344
+              }
+            ]
+          },
+          "local": {
+            "text": "Зелёный поезд с надписью BTA на мосту.",
+            "cosine": 0.15514,
+            "rank": 1,
+            "num_tokens": 13,
+            "tokens": [
+              {
+                "display": "зе",
+                "loto": -0.03997
+              },
+              {
+                "display": "лё",
+                "loto": -0.01434
+              },
+              {
+                "display": "ный",
+                "loto": -0.00598
+              },
+              {
+                "display": " поезд",
+                "loto": -0.02949
+              },
+              {
+                "display": " с",
+                "loto": -0.01228
+              },
+              {
+                "display": " надпись",
+                "loto": 0.03974
+              },
+              {
+                "display": "ю",
+                "loto": -0.00989
+              },
+              {
+                "display": " b",
+                "loto": 0.05475
+              },
+              {
+                "display": "ta",
+                "loto": 0.05648
+              },
+              {
+                "display": " на",
+                "loto": -0.01234
+              },
+              {
+                "display": " мо",
+                "loto": -0.02003
+              },
+              {
+                "display": "сту",
+                "loto": -0.01572
+              },
+              {
+                "display": ".",
+                "loto": 0.00244
+              }
+            ]
+          },
+          "gloss": "Wrong object (green train with BTA)."
+        }
+      },
+      "visual_ablation": {
+        "full": {
+          "en": 0.09168,
+          "local": 0.28466
+        },
+        "mask_top12_fg": {
+          "en": 0.10075,
+          "local": 0.18263,
+          "en_drop": -0.00907,
+          "local_drop": 0.10203
+        },
+        "mask_bottom50_bg": {
+          "en": 0.09257,
+          "local": 0.24484,
+          "en_drop": -0.00089,
+          "local_drop": 0.03982
+        },
+        "mask_outer_border": {
+          "en": 0.08894,
+          "local": 0.27806,
+          "en_drop": 0.00274,
+          "local_drop": 0.00659
+        }
+      }
+    },
+    {
+      "image_id": "7156fe1da054a44d",
+      "image_idx": 1255,
+      "title": "Arabic Mountain Ruins — 'Rocks.' vs Architectural Context",
+      "local_lang": "ar",
+      "local_lang_name": "Arabic",
+      "hypothesis": "Original English wrote a single word 'Rocks.' (Rank 155) while Arabic described ancient mountain stone ruins.",
+      "conditions": {
+        "original": {
+          "en": {
+            "text": "Rocks.",
+            "cosine": 0.08545,
+            "rank": 155,
+            "num_tokens": 2,
+            "tokens": [
+              {
+                "display": "rocks",
+                "loto": 0.02652
+              },
+              {
+                "display": ".",
+                "loto": 0.00651
+              }
+            ]
+          },
+          "local": {
+            "text": "بقايا بيوت حجرية قديمة مهدمة في قلب الجبل",
+            "cosine": 0.13672,
+            "rank": 1,
+            "num_tokens": 16,
+            "tokens": [
+              {
+                "display": "ب",
+                "loto": -0.00497
+              },
+              {
+                "display": "قا",
+                "loto": -0.00509
+              },
+              {
+                "display": "يا",
+                "loto": -0.00068
+              },
+              {
+                "display": " بي",
+                "loto": 0.01657
+              },
+              {
+                "display": "وت",
+                "loto": 0.01113
+              },
+              {
+                "display": " ح",
+                "loto": 0.0055
+              },
+              {
+                "display": "جر",
+                "loto": 0.00446
+              },
+              {
+                "display": "ية",
+                "loto": 0.00051
+              },
+              {
+                "display": " قد",
+                "loto": -0.00214
+              },
+              {
+                "display": "يمة",
+                "loto": 0.00347
+              },
+              {
+                "display": " مهد",
+                "loto": -0.00193
+              },
+              {
+                "display": "مة",
+                "loto": 0.0056
+              },
+              {
+                "display": " في",
+                "loto": 0.00981
+              },
+              {
+                "display": " قلب",
+                "loto": -0.00522
+              },
+              {
+                "display": " الج",
+                "loto": 0.00855
+              },
+              {
+                "display": "بل",
+                "loto": 0.00889
+              }
+            ]
+          },
+          "gloss": "Original unmodified XM3600 captions."
+        },
+        "generic": {
+          "en": {
+            "text": "Rocks on a mountain.",
+            "cosine": 0.07675,
+            "rank": 143,
+            "num_tokens": 5,
+            "tokens": [
+              {
+                "display": "rocks",
+                "loto": 0.01833
+              },
+              {
+                "display": " on",
+                "loto": 0.00635
+              },
+              {
+                "display": " a",
+                "loto": -0.0061
+              },
+              {
+                "display": " mountain",
+                "loto": 0.00418
+              },
+              {
+                "display": ".",
+                "loto": -0.0027
+              }
+            ]
+          },
+          "local": {
+            "text": "صخور على جبل.",
+            "cosine": 0.07366,
+            "rank": 95,
+            "num_tokens": 6,
+            "tokens": [
+              {
+                "display": "ص",
+                "loto": 0.00295
+              },
+              {
+                "display": "خ",
+                "loto": 0.01285
+              },
+              {
+                "display": "ور",
+                "loto": 0.00417
+              },
+              {
+                "display": " على",
+                "loto": -0.00641
+              },
+              {
+                "display": " جبل",
+                "loto": -0.01103
+              },
+              {
+                "display": ".",
+                "loto": -0.00111
+              }
+            ]
+          },
+          "gloss": "Rocks on a mountain."
+        },
+        "specific": {
+          "en": {
+            "text": "Ruins of ancient stone houses built into a rocky mountain cliff.",
+            "cosine": 0.14592,
+            "rank": 1,
+            "num_tokens": 13,
+            "tokens": [
+              {
+                "display": "ru",
+                "loto": -0.00488
+              },
+              {
+                "display": "ins",
+                "loto": 0.00679
+              },
+              {
+                "display": " of",
+                "loto": 0.00281
+              },
+              {
+                "display": " ancient",
+                "loto": -0.0114
+              },
+              {
+                "display": " stone",
+                "loto": -0.0003
+              },
+              {
+                "display": " houses",
+                "loto": 0.01015
+              },
+              {
+                "display": " built",
+                "loto": 0.00433
+              },
+              {
+                "display": " into",
+                "loto": 0.00165
+              },
+              {
+                "display": " a",
+                "loto": -0.00386
+              },
+              {
+                "display": " rocky",
+                "loto": 0.00317
+              },
+              {
+                "display": " mountain",
+                "loto": -0.00603
+              },
+              {
+                "display": " cliff",
+                "loto": -0.00301
+              },
+              {
+                "display": ".",
+                "loto": -0.00425
+              }
+            ]
+          },
+          "local": {
+            "text": "بقايا بيوت حجرية قديمة مبنية في جرف جبلي صخري.",
+            "cosine": 0.14149,
+            "rank": 1,
+            "num_tokens": 21,
+            "tokens": [
+              {
+                "display": "ب",
+                "loto": -0.0032
+              },
+              {
+                "display": "قا",
+                "loto": -0.00522
+              },
+              {
+                "display": "يا",
+                "loto": 0.00038
+              },
+              {
+                "display": " بي",
+                "loto": 0.01871
+              },
+              {
+                "display": "وت",
+                "loto": 0.01233
+              },
+              {
+                "display": " ح",
+                "loto": -0.0053
+              },
+              {
+                "display": "جر",
+                "loto": -0.008
+              },
+              {
+                "display": "ية",
+                "loto": 0.00115
+              },
+              {
+                "display": " قد",
+                "loto": -0.00983
+              },
+              {
+                "display": "يمة",
+                "loto": -0.00675
+              },
+              {
+                "display": " مب",
+                "loto": -0.00603
+              },
+              {
+                "display": "نية",
+                "loto": -0.00042
+              },
+              {
+                "display": " في",
+                "loto": 0.0155
+              },
+              {
+                "display": " ج",
+                "loto": 0.01121
+              },
+              {
+                "display": "رف",
+                "loto": -0.00897
+              },
+              {
+                "display": " جب",
+                "loto": -0.00333
+              },
+              {
+                "display": "لي",
+                "loto": -0.00176
+              },
+              {
+                "display": " ص",
+                "loto": -0.0084
+              },
+              {
+                "display": "خ",
+                "loto": -0.00195
+              },
+              {
+                "display": "ري",
+                "loto": 0.00192
+              },
+              {
+                "display": ".",
+                "loto": 0.00385
+              }
+            ]
+          },
+          "gloss": "Ruins of ancient stone houses built into a rocky mountain cliff."
+        },
+        "wrong_attr": {
+          "en": {
+            "text": "Modern glass skyscrapers built into a snowy glacier.",
+            "cosine": -0.00908,
+            "rank": 1134,
+            "num_tokens": 9,
+            "tokens": [
+              {
+                "display": "modern",
+                "loto": -0.01887
+              },
+              {
+                "display": " glass",
+                "loto": -0.01781
+              },
+              {
+                "display": " skyscrapers",
+                "loto": -0.03141
+              },
+              {
+                "display": " built",
+                "loto": 0.01478
+              },
+              {
+                "display": " into",
+                "loto": -0.00673
+              },
+              {
+                "display": " a",
+                "loto": 0.00605
+              },
+              {
+                "display": " snowy",
+                "loto": -0.02313
+              },
+              {
+                "display": " glacier",
+                "loto": 0.01763
+              },
+              {
+                "display": ".",
+                "loto": 0.01728
+              }
+            ]
+          },
+          "local": {
+            "text": "ناطحات سحاب زجاجية حديثة مبنية على جبل جليدي.",
+            "cosine": 0.05115,
+            "rank": 189,
+            "num_tokens": 19,
+            "tokens": [
+              {
+                "display": "نا",
+                "loto": -0.00356
+              },
+              {
+                "display": "ط",
+                "loto": -0.00837
+              },
+              {
+                "display": "حات",
+                "loto": -0.01165
+              },
+              {
+                "display": " س",
+                "loto": -0.01083
+              },
+              {
+                "display": "حاب",
+                "loto": -0.01919
+              },
+              {
+                "display": " ز",
+                "loto": -0.02235
+              },
+              {
+                "display": "جاج",
+                "loto": -0.02525
+              },
+              {
+                "display": "ية",
+                "loto": -0.00187
+              },
+              {
+                "display": " ح",
+                "loto": -0.00252
+              },
+              {
+                "display": "دي",
+                "loto": -0.00435
+              },
+              {
+                "display": "ثة",
+                "loto": -0.01203
+              },
+              {
+                "display": " مب",
+                "loto": -0.00144
+              },
+              {
+                "display": "نية",
+                "loto": -0.00035
+              },
+              {
+                "display": " على",
+                "loto": 0.01012
+              },
+              {
+                "display": " جبل",
+                "loto": 0.04013
+              },
+              {
+                "display": " ج",
+                "loto": 0.0065
+              },
+              {
+                "display": "لي",
+                "loto": -0.00199
+              },
+              {
+                "display": "دي",
+                "loto": 0.00682
+              },
+              {
+                "display": ".",
+                "loto": -0.00223
+              }
+            ]
+          },
+          "gloss": "Wrong era & material (modern glass on snow)."
+        },
+        "wrong_obj": {
+          "en": {
+            "text": "A crowded beach with umbrellas by the ocean.",
+            "cosine": -0.04239,
+            "rank": 1029,
+            "num_tokens": 9,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": -0.00399
+              },
+              {
+                "display": " crowded",
+                "loto": -0.02791
+              },
+              {
+                "display": " beach",
+                "loto": -0.02564
+              },
+              {
+                "display": " with",
+                "loto": -0.00916
+              },
+              {
+                "display": " umbrellas",
+                "loto": -0.0287
+              },
+              {
+                "display": " by",
+                "loto": -0.00403
+              },
+              {
+                "display": " the",
+                "loto": -0.00279
+              },
+              {
+                "display": " ocean",
+                "loto": -0.02855
+              },
+              {
+                "display": ".",
+                "loto": 0.01172
+              }
+            ]
+          },
+          "local": {
+            "text": "شاطئ مزدحم بالمظلات بجانب المحيط.",
+            "cosine": -0.0162,
+            "rank": 2046,
+            "num_tokens": 14,
+            "tokens": [
+              {
+                "display": "ش",
+                "loto": -0.01171
+              },
+              {
+                "display": "اط",
+                "loto": 0.00493
+              },
+              {
+                "display": "ئ",
+                "loto": -0.00626
+              },
+              {
+                "display": " م",
+                "loto": 0.01235
+              },
+              {
+                "display": "زد",
+                "loto": -0.01552
+              },
+              {
+                "display": "حم",
+                "loto": -0.00783
+              },
+              {
+                "display": " بالم",
+                "loto": -0.02934
+              },
+              {
+                "display": "ظ",
+                "loto": -0.04747
+              },
+              {
+                "display": "لات",
+                "loto": -0.02447
+              },
+              {
+                "display": " ب",
+                "loto": -0.01109
+              },
+              {
+                "display": "جانب",
+                "loto": -0.00554
+              },
+              {
+                "display": " الم",
+                "loto": -0.00646
+              },
+              {
+                "display": "حيط",
+                "loto": -0.04075
+              },
+              {
+                "display": ".",
+                "loto": -0.00544
+              }
+            ]
+          },
+          "gloss": "Wrong scene (crowded beach)."
+        }
+      },
+      "visual_ablation": {
+        "full": {
+          "en": 0.08545,
+          "local": 0.13674
+        },
+        "mask_top12_fg": {
+          "en": 0.08896,
+          "local": 0.1374,
+          "en_drop": -0.00351,
+          "local_drop": -0.00066
+        },
+        "mask_bottom50_bg": {
+          "en": 0.08799,
+          "local": 0.14367,
+          "en_drop": -0.00255,
+          "local_drop": -0.00694
+        },
+        "mask_outer_border": {
+          "en": 0.09176,
+          "local": 0.13523,
+          "en_drop": -0.00631,
+          "local_drop": 0.00151
+        }
+      }
+    },
+    {
+      "image_id": "ce11d9840137927b",
+      "image_idx": 2720,
+      "title": "Chinese Stir-Fried Clams — Exact Dish vs 'Food Item'",
+      "local_lang": "zh",
+      "local_lang_name": "Chinese",
+      "hypothesis": "Chinese named 'spicy stir-fried clams' (Rank 1) while English said generic 'Food item in the white plate' (Rank 27).",
+      "conditions": {
+        "original": {
+          "en": {
+            "text": "Food item in the white plate.",
+            "cosine": 0.09429,
+            "rank": 27,
+            "num_tokens": 7,
+            "tokens": [
+              {
+                "display": "food",
+                "loto": -0.00534
+              },
+              {
+                "display": " item",
+                "loto": 0.00204
+              },
+              {
+                "display": " in",
+                "loto": 0.01889
+              },
+              {
+                "display": " the",
+                "loto": 0.00108
+              },
+              {
+                "display": " white",
+                "loto": 0.00642
+              },
+              {
+                "display": " plate",
+                "loto": 0.00756
+              },
+              {
+                "display": ".",
+                "loto": 0.01718
+              }
+            ]
+          },
+          "local": {
+            "text": "一张白色桌子上的白色磁盘里装着烹饪好的辣炒蛤蜊",
+            "cosine": 0.15968,
+            "rank": 1,
+            "num_tokens": 14,
+            "tokens": [
+              {
+                "display": "一张",
+                "loto": 0.00268
+              },
+              {
+                "display": "白色",
+                "loto": 0.00514
+              },
+              {
+                "display": "桌子",
+                "loto": 0.01287
+              },
+              {
+                "display": "上的",
+                "loto": 0.00435
+              },
+              {
+                "display": "白色",
+                "loto": 0.00151
+              },
+              {
+                "display": "磁盘",
+                "loto": 0.00328
+              },
+              {
+                "display": "里",
+                "loto": 0.00074
+              },
+              {
+                "display": "装着",
+                "loto": 0.00106
+              },
+              {
+                "display": "烹饪",
+                "loto": -0.00599
+              },
+              {
+                "display": "好的",
+                "loto": -0.00339
+              },
+              {
+                "display": "辣",
+                "loto": 0.01445
+              },
+              {
+                "display": "炒",
+                "loto": 0.00642
+              },
+              {
+                "display": "蛤",
+                "loto": -0.00255
+              },
+              {
+                "display": "蜊",
+                "loto": 0.00394
+              }
+            ]
+          },
+          "gloss": "Original unmodified XM3600 captions."
+        },
+        "generic": {
+          "en": {
+            "text": "A plate of food on a white table.",
+            "cosine": 0.08793,
+            "rank": 12,
+            "num_tokens": 9,
+            "tokens": [
+              {
+                "display": "a",
+                "loto": 0.00273
+              },
+              {
+                "display": " plate",
+                "loto": 0.00428
+              },
+              {
+                "display": " of",
+                "loto": 0.00571
+              },
+              {
+                "display": " food",
+                "loto": -0.01728
+              },
+              {
+                "display": " on",
+                "loto": -0.00921
+              },
+              {
+                "display": " a",
+                "loto": 0.00235
+              },
+              {
+                "display": " white",
+                "loto": 0.00219
+              },
+              {
+                "display": " table",
+                "loto": 0.00371
+              },
+              {
+                "display": ".",
+                "loto": 0.00154
+              }
+            ]
+          },
+          "local": {
+            "text": "白色桌子上的一盘食物。",
+            "cosine": 0.07353,
+            "rank": 64,
+            "num_tokens": 7,
+            "tokens": [
+              {
+                "display": "白色",
+                "loto": -0.00937
+              },
+              {
+                "display": "桌",
+                "loto": -0.00302
+              },
+              {
+                "display": "子上",
+                "loto": 0.00354
+              },
+              {
+                "display": "的一",
+                "loto": 0.00365
+              },
+              {
+                "display": "盘",
+                "loto": 0.00187
+              },
+              {
+                "display": "食物",
+                "loto": 0.02275
+              },
+              {
+                "display": "。",
+                "loto": 0.00491
+              }
+            ]
+          },
+          "gloss": "A plate of food on a white table."
+        },
+        "specific": {
+          "en": {
+            "text": "Spicy stir-fried clams with chili peppers on a white plate.",
+            "cosine": 0.19242,
+            "rank": 1,
+            "num_tokens": 13,
+            "tokens": [
+              {
+                "display": "spicy",
+                "loto": -0.00519
+              },
+              {
+                "display": " stir",
+                "loto": -0.00254
+              },
+              {
+                "display": "-",
+                "loto": 0.01074
+              },
+              {
+                "display": "fried",
+                "loto": -0.00221
+              },
+              {
+                "display": " clams",
+                "loto": 0.06811
+              },
+              {
+                "display": " with",
+                "loto": -0.00074
+              },
+              {
+                "display": " chili",
+                "loto": -0.01182
+              },
+              {
+                "display": " peppers",
+                "loto": 0.00845
+              },
+              {
+                "display": " on",
+                "loto": -0.01136
+              },
+              {
+                "display": " a",
+                "loto": -0.00674
+              },
+              {
+                "display": " white",
+                "loto": -0.00676
+              },
+              {
+                "display": " plate",
+                "loto": 0.02558
+              },
+              {
+                "display": ".",
+                "loto": 0.0132
+              }
+            ]
+          },
+          "local": {
+            "text": "白色盘子里装着带辣椒的辣炒蛤蜊。",
+            "cosine": 0.16142,
+            "rank": 1,
+            "num_tokens": 12,
+            "tokens": [
+              {
+                "display": "白色",
+                "loto": 0.0027
+              },
+              {
+                "display": "盘",
+                "loto": 0.00321
+              },
+              {
+                "display": "子里",
+                "loto": -0.0015
+              },
+              {
+                "display": "装着",
+                "loto": 0.00042
+              },
+              {
+                "display": "带",
+                "loto": -0.00614
+              },
+              {
+                "display": "辣椒",
+                "loto": 0.00573
+              },
+              {
+                "display": "的",
+                "loto": -0.00468
+              },
+              {
+                "display": "辣",
+                "loto": 0.00333
+              },
+              {
+                "display": "炒",
+                "loto": 0.00343
+              },
+              {
+                "display": "蛤",
+                "loto": 0.00291
+              },
+              {
+                "display": "蜊",
+                "loto": -0.00171
+              },
+              {
+                "display": "。",
+                "loto": -0.0029
+              }
+            ]
+          },
+          "gloss": "Spicy stir-fried clams with chili peppers on a white plate."
+        },
+        "wrong_attr": {
+          "en": {
+            "text": "Fresh green salad with strawberries on a white plate.",
+            "cosine": -0.03027,
+            "rank": 327,
+            "num_tokens": 10,
+            "tokens": [
+              {
+                "display": "fresh",
+                "loto": 0.00258
+              },
+              {
+                "display": " green",
+                "loto": -0.02286
+              },
+              {
+                "display": " salad",
+                "loto": -0.05469
+              },
+              {
+                "display": " with",
+                "loto": -0.03455
+              },
+              {
+                "display": " strawberries",
+                "loto": -0.0676
+              },
+              {
+                "display": " on",
+                "loto": -0.00619
+              },
+              {
+                "display": " a",
+                "loto": -0.00507
+              },
+              {
+                "display": " white",
+                "loto": 0.00173
+              },
+              {
+                "display": " plate",
+                "loto": 0.01433
+              },
+              {
+                "display": ".",
+                "loto": 0.01732
+              }
+            ]
+          },
+          "local": {
+            "text": "白色盘子里装着带草莓的新鲜绿色沙拉。",
+            "cosine": 0.02813,
+            "rank": 472,
+            "num_tokens": 11,
+            "tokens": [
+              {
+                "display": "白色",
+                "loto": 0.00384
+              },
+              {
+                "display": "盘",
+                "loto": 0.00794
+              },
+              {
+                "display": "子里",
+                "loto": 0.01078
+              },
+              {
+                "display": "装着",
+                "loto": -0.00516
+              },
+              {
+                "display": "带",
+                "loto": 0.00074
+              },
+              {
+                "display": "草莓",
+                "loto": -0.02223
+              },
+              {
+                "display": "的新",
+                "loto": -0.0018
+              },
+              {
+                "display": "鲜",
+                "loto": -0.00411
+              },
+              {
+                "display": "绿色",
+                "loto": -0.00652
+              },
+              {
+                "display": "沙拉",
+                "loto": -0.01157
+              },
+              {
+                "display": "。",
+                "loto": 0.0106
+              }
+            ]
+          },
+          "gloss": "Wrong dish (strawberry green salad)."
+        },
+        "wrong_obj": {
+          "en": {
+            "text": "An empty black frying pan on a wooden stove.",
+            "cosine": -0.07064,
+            "rank": 1076,
+            "num_tokens": 10,
+            "tokens": [
+              {
+                "display": "an",
+                "loto": -0.0007
+              },
+              {
+                "display": " empty",
+                "loto": -0.03222
+              },
+              {
+                "display": " black",
+                "loto": -0.01906
+              },
+              {
+                "display": " frying",
+                "loto": -0.01704
+              },
+              {
+                "display": " pan",
+                "loto": -0.06203
+              },
+              {
+                "display": " on",
+                "loto": -0.02986
+              },
+              {
+                "display": " a",
+                "loto": -0.00854
+              },
+              {
+                "display": " wooden",
+                "loto": -7e-05
+              },
+              {
+                "display": " stove",
+                "loto": -0.0054
+              },
+              {
+                "display": ".",
+                "loto": 0.01552
+              }
+            ]
+          },
+          "local": {
+            "text": "木制炉灶上的空黑色平底锅。",
+            "cosine": 0.01427,
+            "rank": 1439,
+            "num_tokens": 11,
+            "tokens": [
+              {
+                "display": "木",
+                "loto": -0.01187
+              },
+              {
+                "display": "制",
+                "loto": -0.01563
+              },
+              {
+                "display": "炉",
+                "loto": -0.00799
+              },
+              {
+                "display": "灶",
+                "loto": -0.01108
+              },
+              {
+                "display": "上的",
+                "loto": -0.00787
+              },
+              {
+                "display": "空",
+                "loto": -0.00213
+              },
+              {
+                "display": "黑色",
+                "loto": -0.00404
+              },
+              {
+                "display": "平",
+                "loto": 0.00351
+              },
+              {
+                "display": "底",
+                "loto": -0.01119
+              },
+              {
+                "display": "锅",
+                "loto": 0.01574
+              },
+              {
+                "display": "。",
+                "loto": 0.00587
+              }
+            ]
+          },
+          "gloss": "Wrong object (empty black pan)."
+        }
+      },
+      "visual_ablation": {
+        "full": {
+          "en": 0.09428,
+          "local": 0.15966
+        },
+        "mask_top12_fg": {
+          "en": 0.1138,
+          "local": 0.17106,
+          "en_drop": -0.01952,
+          "local_drop": -0.0114
+        },
+        "mask_bottom50_bg": {
+          "en": 0.12042,
+          "local": 0.17955,
+          "en_drop": -0.02614,
+          "local_drop": -0.01989
+        },
+        "mask_outer_border": {
+          "en": 0.09637,
+          "local": 0.16487,
+          "en_drop": -0.00209,
+          "local_drop": -0.00521
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 2.25
+}

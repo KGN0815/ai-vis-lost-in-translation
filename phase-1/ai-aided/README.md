@@ -38,22 +38,13 @@ The FairFace extension follows in Appendix A, with comparisons against the pool
 and English queries, subset checks and portrait examples. Its tables work
 without downloading FairFace. Regenerating the gallery requires the local images.
 
-From this folder, set up the environment if needed:
+Use the [repository's uv environment](../../README.md#run-the-notebooks-in-vs-code)
+to run this notebook in VS Code.
+
+To create an executed HTML copy from the repository root:
 
 ```bash
-python -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m ipykernel install --sys-prefix --name ai-vis-phase1 --display-name "AI Vis Phase I (.venv)"
-```
-
-In VS Code, enable the Python and Jupyter extensions, open the notebook, select
-this folder's `.venv/bin/python` as the kernel, and choose **Run All**.
-The notebook also supports execution from the repository root.
-
-To create an executed HTML copy:
-
-```bash
-.venv/bin/python -m nbconvert --to html --execute Phase_I_Experiments.ipynb --ExecutePreprocessor.timeout=300 --output-dir data/notebook-runs
+uv run jupyter nbconvert --to html --execute phase-1/ai-aided/Phase_I_Experiments.ipynb --ExecutePreprocessor.kernel_name=python3 --ExecutePreprocessor.timeout=300 --output-dir phase-1/ai-aided/data/notebook-runs
 ```
 
 For raw-data setup, recomputing results, or the optional interactive dashboard,

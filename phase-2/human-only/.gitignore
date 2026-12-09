@@ -1,0 +1,4 @@
+data
+
+# Standalone exports of plots embedded in the notebook
+fig_*.png

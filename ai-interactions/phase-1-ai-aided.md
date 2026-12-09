@@ -1,6 +1,6 @@
 # Phase I: AI-aided team interaction record
 
-**Dates:** 10–11 November 2026  
+**Dates:** 10-11 November 2026\
 **Participants and tools:** AI-aided team members working with Claude Opus 5.5 (claude.ai agent mode) and the Codex assistant (GPT-6 family).  
 **Goal:** Investigate how caption language and image locale relate to cross-modal retrieval on Crossmodal-3600 (XM3600), and document decisions and limitations of AI assistance.
 

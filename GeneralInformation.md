@@ -24,7 +24,7 @@
         
         #### Phase I: How does the model behave?
         
-        In this phase, you will treat the model as a black box; you don’t look inside it. You only look at inputs and outputs and build up a picture of its behavior from that alone. To this end, you need a dataset of inputs from which you can obtain model outputs. This dataset can be:
+        In this phase, you will treat the model as a black box; you don't look inside it. You only look at inputs and outputs and build up a picture of its behavior from that alone. To this end, you need a dataset of inputs from which you can obtain model outputs. This dataset can be:
         
         - an official test set released with the model
             
@@ -35,7 +35,7 @@
         
         The dataset needs to be large enough that any pattern you report can be shown to be systematic behavior, not a handful of cherry-picked examples.
         
-        What counts as “behavior” can include specific error patterns, biases, hallucinations, or shifts in output characteristics like diversity, confidence, style, etc. 
+        What counts as "behavior" can include specific error patterns, biases, hallucinations, or shifts in output characteristics like diversity, confidence, style, etc.
         
         If you have access to the training data, you can also explore it as a source of hypotheses. For example, exploring the training data might show that a class is underrepresented; you would then go back to the model outputs to confirm or disconfirm that this shows up as biased behavior.
         
@@ -58,11 +58,11 @@
         - **Human-only pair**: conducts the Vis4AI track without using Generative AI. They should rely on their own reasoning and coding skills. They can still use AI lightly for code completion (not generation) and for searching and understanding documentation.
             
         
-        **At the end of Phase I, the two pairs must switch roles.** 
+        **At the end of Phase I, the two pairs must switch roles.**
         
         Both pairs must work on the same model and task. At the beginning of each phase, the group should also agree on a common direction. This should include, for example:
         
-        - The main question(s) to investigate 
+        - The main question(s) to investigate
             
         - The data to use
             
@@ -75,7 +75,7 @@
         
         After agreeing on the common direction, the two pairs should conduct their investigations separately. The two pairs may also communicate and align throughout the assignment. However, the goal of this communication should not be to make the two pipelines identical. For example, when one pair discovers an interesting result, the other pair does not automatically need to reproduce the same analysis. Instead, the group should preserve differences in how the two approaches develop, while maintaining a shared overall direction, so these differences can be meaningfully discussed later.
         
-        At the end of each phase, the two pairs should come together to compare their processes and findings. The aim is not to determine a winner but to identify what changes when Generative AI becomes part of the visualization pipeline. Therefore, you should, for example,  examine:
+        At the end of each phase, the two pairs should come together to compare their processes and findings. The aim is not to determine a winner but to identify what changes when Generative AI becomes part of the visualization pipeline. Therefore, you should, for example, examine:
         
         - Were there insights found by the human-only pair that the AI-aided pair overlooked, or vice versa?
             
@@ -83,7 +83,7 @@
             
         - Did AI assistance change the breadth or depth of the investigation?
             
-        - Did it help the AI-aided pair move more quickly, or did verifying and correcting AI suggestions introduce additional work? 
+        - Did it help the AI-aided pair move more quickly, or did verifying and correcting AI suggestions introduce additional work?
             
         - How did the two pairs differ in their confidence in their conclusions, and what evidence justified that confidence?
             
@@ -116,13 +116,13 @@
         
         Please form groups of four with your colleagues to work on the assignments. The same group will work on both Phase I and Phase II. You can use the Discussion Forum to find group members. One member must register the group by making an entry [here](https://moodle.jku.at/mod/data/view.php?id=13885583).
         
-        **Deadline: 21.10.2026 23:59**
+        **Deadline: 21.10.2026 23:59**
         
         #### Task Selection
         
         Decide on a task, model, and input dataset. Let one of your group members register it by making an entry here.
         
-        **Deadline: 28.10.2026 23.59**
+        **Deadline: 28.10.2026 23.59**
         
         #### Midpoint Submission - End of Phase I
         
@@ -141,7 +141,7 @@
         
         Update video structure: Briefly introduce the problem, summarize what each pair did and found, and show key visualizations in slides, a notebook, or the UI.
         
-        **Deadline: 11.11.2026 23:59**
+        **Deadline: 11.11.2026 23:59**
         
         #### Final Submission - End of Phase II
         
@@ -158,7 +158,7 @@
         
         **Live presentation:** The last two lab sessions will be dedicated to live presentations, with three lab slots available for each session. A random subset of projects will be selected for live presentation during these slots. If your project is selected, you will present it live instead of having your recorded presentation played during the session. The whole group or a single member can give the presentation. This should allow each group to find a suitable slot.
         
-        **Deadline: 09.12.2026 23:59**
+        **Deadline: 09.12.2026 23:59**
         
     - ### Grading
         

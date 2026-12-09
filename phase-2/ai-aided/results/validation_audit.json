@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "phase1_untouched",
+      "passed": true,
+      "detail": "SHA-256=d556d3c98b2042e1..."
+    },
+    {
+      "check": "full_dataset_counts",
+      "passed": true,
+      "detail": "3600 imgs x 36 langs = 261375 caps"
+    },
+    {
+      "check": "phase1_34_of_36_match",
+      "passed": true,
+      "detail": "34/36 positive, mean=+0.01325"
+    },
+    {
+      "check": "fairlady_exact_repro",
+      "passed": true,
+      "detail": "EN=0.128707 [1, 5], JA=0.18256 [1, 1]"
+    },
+    {
+      "check": "offset_alignment_cv",
+      "passed": true,
+      "detail": "CV positive=34/36, CV r=0.8617"
+    },
+    {
+      "check": "heldout_centroid_gain",
+      "passed": true,
+      "detail": "JA R@1 0.3772 -> 0.4339; matchΔ 0.01224 -> 0.00155"
+    },
+    {
+      "check": "layer_trajectory_complete",
+      "passed": true,
+      "detail": "text=13, vision=13, map_heads=12"
+    },
+    {
+      "check": "circuits_48_blocks",
+      "passed": true,
+      "detail": "text=24, vision=24"
+    },
+    {
+      "check": "text_attn_l10_convergence",
+      "passed": true,
+      "detail": "Causal=+0.00517 vs DLA=+0.00539, R@1_drop=-0.73pt"
+    },
+    {
+      "check": "vision_mlp_l12_fairlady",
+      "passed": true,
+      "detail": "Fairlady gap drop=+0.0559, matchΔ drop=+0.00496"
+    },
+    {
+      "check": "register_sink_knockout",
+      "passed": true,
+      "detail": "Max/Med norm=17.71x, R@1 62.20% -> 63.09%"
+    },
+    {
+      "check": "pixel_ig_completeness_100pct",
+      "passed": true,
+      "detail": "360/360 pass, max |res|=0.001971"
+    },
+    {
+      "check": "latent_ig_completeness_100pct",
+      "passed": true,
+      "detail": "max |res|=0.0"
+    },
+    {
+      "check": "all_48_case_files",
+      "passed": true,
+      "detail": "Found 48 case JSONs"
+    },
+    {
+      "check": "all_1920_maps_finite_16x16",
+      "passed": true,
+      "detail": "Verified 48 x 10 x 4 = 1,920 16x16 maps finite"
+    },
+    {
+      "check": "counterfactual_cases",
+      "passed": true,
+      "detail": "8 controlled counterfactual cases"
+    },
+    {
+      "check": "figures_generated",
+      "passed": true,
+      "detail": "8 PNG + 8 SVG figures"
+    },
+    {
+      "check": "deliverables_present",
+      "passed": true,
+      "detail": "HTML=11.33MB, PDF=926KB, NB=7327KB"
+    },
+    {
+      "check": "notebook_clean_execution",
+      "passed": true,
+      "detail": "7 code cells executed, 0 errors"
+    }
+  ]
+}

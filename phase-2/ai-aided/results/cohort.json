@@ -1,0 +1,386 @@
+[
+  {
+    "image_idx": 1953,
+    "image_id": "9e747c390b4ab847",
+    "locale": "ja",
+    "group": "spotlight_12",
+    "tag": "Phase I Anchor — Fairlady Z (JA >> EN)",
+    "focus_langs": [
+      "ja",
+      "en"
+    ]
+  },
+  {
+    "image_idx": 1480,
+    "image_id": "81215d676e654a93",
+    "locale": "ja",
+    "group": "spotlight_12",
+    "tag": "JA-locale Reversal (EN Rank 1, JA fails)",
+    "focus_langs": [
+      "en",
+      "ja"
+    ]
+  },
+  {
+    "image_idx": 909,
+    "image_id": "5902905cc28f32de",
+    "locale": "ja",
+    "group": "spotlight_12",
+    "tag": "JA Local Advantage (JA Rank 1, EN misses)",
+    "focus_langs": [
+      "ja",
+      "en"
+    ]
+  },
+  {
+    "image_idx": 103,
+    "image_id": "0c78eab0bc0b64cb",
+    "locale": "fr",
+    "group": "spotlight_12",
+    "tag": "FR Negative Counterexample (EN beats local FR)",
+    "focus_langs": [
+      "fr",
+      "en"
+    ]
+  },
+  {
+    "image_idx": 3245,
+    "image_id": "ed7e4bdc0445d0c1",
+    "locale": "hi",
+    "group": "spotlight_12",
+    "tag": "HI Negative Counterexample (EN beats local HI)",
+    "focus_langs": [
+      "hi",
+      "en"
+    ]
+  },
+  {
+    "image_idx": 1255,
+    "image_id": "7156fe1da054a44d",
+    "locale": "ar",
+    "group": "spotlight_12",
+    "tag": "Arabic Local Win (AR beats EN)",
+    "focus_langs": [
+      "ar",
+      "en"
+    ]
+  },
+  {
+    "image_idx": 2720,
+    "image_id": "ce11d9840137927b",
+    "locale": "zh",
+    "group": "spotlight_12",
+    "tag": "Chinese Local Win (ZH beats EN)",
+    "focus_langs": [
+      "zh",
+      "en"
+    ]
+  },
+  {
+    "image_idx": 202,
+    "image_id": "18b961db008490be",
+    "locale": "de",
+    "group": "spotlight_12",
+    "tag": "German Precision Win (DE beats EN)",
+    "focus_langs": [
+      "de",
+      "en"
+    ]
+  },
+  {
+    "image_idx": 2127,
+    "image_id": "a9578e7ac9cf39cb",
+    "locale": "ko",
+    "group": "spotlight_12",
+    "tag": "Korean Local Win (KO beats EN)",
+    "focus_langs": [
+      "ko",
+      "en"
+    ]
+  },
+  {
+    "image_idx": 68,
+    "image_id": "07f240fea1a3fc77",
+    "locale": "ru",
+    "group": "spotlight_12",
+    "tag": "Russian Local Win (RU beats EN)",
+    "focus_langs": [
+      "ru",
+      "en"
+    ]
+  },
+  {
+    "image_idx": 1486,
+    "image_id": "81ab58367d46760e",
+    "locale": "es",
+    "group": "spotlight_12",
+    "tag": "Spanish Local Win (ES beats EN)",
+    "focus_langs": [
+      "es",
+      "en"
+    ]
+  },
+  {
+    "image_idx": 3182,
+    "image_id": "e9b2d60fdb7243df",
+    "locale": "uk",
+    "group": "spotlight_12",
+    "tag": "Universal Consensus (All 10 langs Rank 1)",
+    "focus_langs": [
+      "en",
+      "ja"
+    ]
+  },
+  {
+    "image_idx": 3552,
+    "image_id": "fdad26924c83e619",
+    "locale": "ar",
+    "group": "random_36",
+    "tag": "Random sample (Arabic locale)"
+  },
+  {
+    "image_idx": 2354,
+    "image_id": "b7ca61da43c7882a",
+    "locale": "bn",
+    "group": "random_36",
+    "tag": "Random sample (Bengali locale)"
+  },
+  {
+    "image_idx": 923,
+    "image_id": "59acd4646a0920a3",
+    "locale": "cs",
+    "group": "random_36",
+    "tag": "Random sample (Czech locale)"
+  },
+  {
+    "image_idx": 3560,
+    "image_id": "fe07ebd88da2449b",
+    "locale": "da",
+    "group": "random_36",
+    "tag": "Random sample (Danish locale)"
+  },
+  {
+    "image_idx": 3114,
+    "image_id": "e5beb0f4821158c7",
+    "locale": "de",
+    "group": "random_36",
+    "tag": "Random sample (German locale)"
+  },
+  {
+    "image_idx": 3168,
+    "image_id": "e91b6df885aee9ee",
+    "locale": "el",
+    "group": "random_36",
+    "tag": "Random sample (Greek locale)"
+  },
+  {
+    "image_idx": 141,
+    "image_id": "109c8cd4db8fbf4b",
+    "locale": "en",
+    "group": "random_36",
+    "tag": "Random sample (English locale)"
+  },
+  {
+    "image_idx": 2366,
+    "image_id": "b88cf5f622092699",
+    "locale": "es",
+    "group": "random_36",
+    "tag": "Random sample (Spanish locale)"
+  },
+  {
+    "image_idx": 311,
+    "image_id": "262ccd0eb0787e50",
+    "locale": "fa",
+    "group": "random_36",
+    "tag": "Random sample (Persian locale)"
+  },
+  {
+    "image_idx": 210,
+    "image_id": "19f2eb995bbd52f0",
+    "locale": "fi",
+    "group": "random_36",
+    "tag": "Random sample (Finnish locale)"
+  },
+  {
+    "image_idx": 2874,
+    "image_id": "d6aa3bb3151faf3b",
+    "locale": "fil",
+    "group": "random_36",
+    "tag": "Random sample (Filipino locale)"
+  },
+  {
+    "image_idx": 3290,
+    "image_id": "efba96cff013fe27",
+    "locale": "fr",
+    "group": "random_36",
+    "tag": "Random sample (French locale)"
+  },
+  {
+    "image_idx": 2064,
+    "image_id": "a62bd3c35a887902",
+    "locale": "he",
+    "group": "random_36",
+    "tag": "Random sample (Hebrew locale)"
+  },
+  {
+    "image_idx": 1320,
+    "image_id": "75b5b9d5bc675c99",
+    "locale": "hi",
+    "group": "random_36",
+    "tag": "Random sample (Hindi locale)"
+  },
+  {
+    "image_idx": 1704,
+    "image_id": "9062daf97a40e5ea",
+    "locale": "hr",
+    "group": "random_36",
+    "tag": "Random sample (Croatian locale)"
+  },
+  {
+    "image_idx": 1070,
+    "image_id": "64b07a97f4765adb",
+    "locale": "hu",
+    "group": "random_36",
+    "tag": "Random sample (Hungarian locale)"
+  },
+  {
+    "image_idx": 1289,
+    "image_id": "7388db7207a3d9cb",
+    "locale": "id",
+    "group": "random_36",
+    "tag": "Random sample (Indonesian locale)"
+  },
+  {
+    "image_idx": 505,
+    "image_id": "38bfae6e178c2ca8",
+    "locale": "it",
+    "group": "random_36",
+    "tag": "Random sample (Italian locale)"
+  },
+  {
+    "image_idx": 757,
+    "image_id": "4cd819bad039dbd8",
+    "locale": "ja",
+    "group": "random_36",
+    "tag": "Random sample (Japanese locale)"
+  },
+  {
+    "image_idx": 1152,
+    "image_id": "6a66c7251d56d52c",
+    "locale": "ko",
+    "group": "random_36",
+    "tag": "Random sample (Korean locale)"
+  },
+  {
+    "image_idx": 703,
+    "image_id": "482c1b62496261cb",
+    "locale": "mi",
+    "group": "random_36",
+    "tag": "Random sample (Māori locale)"
+  },
+  {
+    "image_idx": 63,
+    "image_id": "06e61ebc07e5eebc",
+    "locale": "nl",
+    "group": "random_36",
+    "tag": "Random sample (Dutch locale)"
+  },
+  {
+    "image_idx": 1552,
+    "image_id": "86272b97d6ce8713",
+    "locale": "no",
+    "group": "random_36",
+    "tag": "Random sample (Norwegian locale)"
+  },
+  {
+    "image_idx": 2681,
+    "image_id": "cbd0bb0c55e7ac92",
+    "locale": "pl",
+    "group": "random_36",
+    "tag": "Random sample (Polish locale)"
+  },
+  {
+    "image_idx": 300,
+    "image_id": "24eff9ae81897718",
+    "locale": "pt",
+    "group": "random_36",
+    "tag": "Random sample (Portuguese locale)"
+  },
+  {
+    "image_idx": 2255,
+    "image_id": "b19f122b0cec758b",
+    "locale": "quz",
+    "group": "random_36",
+    "tag": "Random sample (Cusco Quechua locale)"
+  },
+  {
+    "image_idx": 3518,
+    "image_id": "fc539ef0ba423083",
+    "locale": "ro",
+    "group": "random_36",
+    "tag": "Random sample (Romanian locale)"
+  },
+  {
+    "image_idx": 3197,
+    "image_id": "ea92f34514f950c1",
+    "locale": "ru",
+    "group": "random_36",
+    "tag": "Random sample (Russian locale)"
+  },
+  {
+    "image_idx": 3155,
+    "image_id": "e87b437858d9dd28",
+    "locale": "sv",
+    "group": "random_36",
+    "tag": "Random sample (Swedish locale)"
+  },
+  {
+    "image_idx": 2811,
+    "image_id": "d32439050c35b5e2",
+    "locale": "sw",
+    "group": "random_36",
+    "tag": "Random sample (Swahili locale)"
+  },
+  {
+    "image_idx": 3055,
+    "image_id": "e23576bde0240d2c",
+    "locale": "te",
+    "group": "random_36",
+    "tag": "Random sample (Telugu locale)"
+  },
+  {
+    "image_idx": 235,
+    "image_id": "1d237d04ea78e0bc",
+    "locale": "th",
+    "group": "random_36",
+    "tag": "Random sample (Thai locale)"
+  },
+  {
+    "image_idx": 774,
+    "image_id": "4ded985c48c6ceb2",
+    "locale": "tr",
+    "group": "random_36",
+    "tag": "Random sample (Turkish locale)"
+  },
+  {
+    "image_idx": 3145,
+    "image_id": "e7a7eb2f76a87c2b",
+    "locale": "uk",
+    "group": "random_36",
+    "tag": "Random sample (Ukrainian locale)"
+  },
+  {
+    "image_idx": 1426,
+    "image_id": "7ce3fc821585fe0e",
+    "locale": "vi",
+    "group": "random_36",
+    "tag": "Random sample (Vietnamese locale)"
+  },
+  {
+    "image_idx": 3435,
+    "image_id": "f74c91352bc538b7",
+    "locale": "zh",
+    "group": "random_36",
+    "tag": "Random sample (Chinese locale)"
+  }
+]

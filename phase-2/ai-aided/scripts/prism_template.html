@@ -1,0 +1,3768 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISM — Inside SigLIP 2's Multilingual Mind (Phase II)</title>
+<style>
+:root {
+  --bg: #070a10;
+  --bg-elev: #0d121c;
+  --bg-card: #121826;
+  --bg-hover: #192234;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --text: #f1f5f9;
+  --text-2: #cbd5e1;
+  --muted: #8b9bb4;
+  --accent: #38bdf8;
+  --accent-2: #2dd4bf;
+  --ja: #38bdf8;
+  --en: #fb923c;
+  --pos: #2dd4bf;
+  --neg: #fb7185;
+  --violet: #a78bfa;
+  --amber: #f59e0b;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme="light"] {
+  --bg: #f6f8fb;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-hover: #eef2f7;
+  --border: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted: #64748b;
+  --accent: #0284c7;
+  --accent-2: #0d9488;
+  --ja: #0284c7;
+  --en: #ea580c;
+  --pos: #0d9488;
+  --neg: #e11d48;
+  --violet: #7c3aed;
+  --amber: #d97706;
+  --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Sticky Top Telemetry Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 11px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 0.88rem;
+}
+.brand-sub {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  font-size: 0.78rem;
+  display: inline-block;
+  margin-left: 6px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+.nav-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  margin-right: 4px;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+.dot-live {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--pos);
+  box-shadow: 0 0 8px var(--pos);
+}
+.btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s;
+  text-decoration: none;
+}
+.btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+.btn-primary {
+  background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+  border-color: transparent;
+  color: #031118;
+}
+.btn-primary:hover { filter: brightness(1.08); border-color: transparent; }
+.btn-sm { padding: 5px 10px; font-size: 0.75rem; }
+.btn.active, .seg-btn.active {
+  background: var(--accent);
+  color: #04131c;
+  border-color: var(--accent);
+}
+[data-theme="light"] .btn.active, [data-theme="light"] .seg-btn.active {
+  color: #ffffff;
+}
+
+/* Main Container & Sections */
+.container {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+section.act {
+  padding: 64px 0 48px;
+  border-bottom: 1px solid var(--border);
+}
+.act-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h1.hero-title {
+  margin: 0 0 18px;
+  font-size: clamp(2.4rem, 4.4vw, 3.85rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+h1.hero-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(95deg, #38bdf8, #2dd4bf, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="light"] h1.hero-title em {
+  background: linear-gradient(95deg, #0284c7, #0d9488, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+h2.act-title {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.act-lead {
+  max-width: 540px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Cards & Grids */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.card-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.card-sub {
+  margin: 0 0 14px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+.span-5 { grid-column: span 5; min-width: 0; }
+.span-7 { grid-column: span 7; min-width: 0; }
+.span-4 { grid-column: span 4; min-width: 0; }
+.span-8 { grid-column: span 8; min-width: 0; }
+
+/* Segmented Controls & Inputs */
+.seg {
+  display: inline-flex;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.seg-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.seg-btn:hover { color: var(--text); background: var(--bg-hover); }
+select.ctrl-select, input.ctrl-input {
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  outline: none;
+}
+select.ctrl-select:focus, input.ctrl-input:focus { border-color: var(--accent); }
+input[type="range"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.row-gap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* Hero Section */
+.hero-sec {
+  position: relative;
+  padding: 52px 0 44px;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(620px 420px at 78% 36%, rgba(56, 189, 248, 0.10), transparent 70%),
+    radial-gradient(500px 380px at 20% 15%, rgba(45, 212, 191, 0.06), transparent 65%);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 36px;
+  align-items: center;
+}
+.hero-lead {
+  font-size: 1.02rem;
+  color: var(--text-2);
+  max-width: 580px;
+  margin: 0 0 22px;
+}
+.hero-callout {
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  margin-bottom: 24px;
+  font-size: 0.86rem;
+  color: var(--text-2);
+}
+.hero-callout strong { color: var(--text); }
+.aperture-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#hero-aperture {
+  width: 100%;
+  max-width: 490px;
+  aspect-ratio: 1 / 1;
+  display: block;
+  cursor: crosshair;
+}
+.aperture-readout {
+  width: 100%;
+  max-width: 490px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+}
+.kpi-strip {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.kpi {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+}
+.kpi-val span.hl { color: var(--accent); }
+.kpi-val span.hl2 { color: var(--pos); }
+.kpi-lbl {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* Script Legend Pills */
+.script-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.script-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.73rem; font-weight: 600;
+  padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-2);
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+.script-pill.off { opacity: 0.35; }
+.script-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+/* Gauge boxes for Causal Intervention */
+.gauge-row {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0;
+}
+.gauge {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.gauge-num { font-family: var(--font-mono); font-size: 1.2rem; font-weight: 700; }
+.gauge-lbl { font-size: 0.72rem; color: var(--muted); }
+.delta-up { color: var(--pos); font-size: 0.75rem; font-family: var(--font-mono); }
+.delta-down { color: var(--neg); font-size: 0.75rem; font-family: var(--font-mono); }
+
+/* 36x36 Matrix */
+.matrix-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+#matrix36-canvas {
+  width: 100%;
+  max-width: 660px;
+  aspect-ratio: 1 / 1;
+  display: block;
+  border-radius: 8px;
+  cursor: crosshair;
+}
+
+/* Layer Atlas */
+#constellation-canvas {
+  width: 100%;
+  height: 430px;
+  display: block;
+  border-radius: 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  cursor: crosshair;
+}
+.layer-scrubber-bar {
+  display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap;
+}
+.layer-badge {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 48px;
+}
+.map-heads-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.head-tile {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.12s;
+  text-align: center;
+}
+.head-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+.head-tile.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.head-tile canvas { width: 100%; aspect-ratio: 1 / 1; border-radius: 6px; display: block; }
+.head-meta { margin-top: 5px; font-size: 0.7rem; color: var(--muted); }
+.head-meta strong { color: var(--text); font-family: var(--font-mono); }
+
+/* Microscope Layout */
+.microscope-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.cohort-sidebar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 920px;
+  min-width: 0;
+  overflow: hidden;
+}
+.cohort-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+  max-height: 760px;
+  min-width: 0;
+  max-width: 100%;
+}
+.case-btn {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 7px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: var(--bg-elev);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.case-btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+.case-btn.active {
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-elev));
+  border-color: var(--accent);
+}
+.case-btn img {
+  width: 46px; height: 46px; object-fit: cover; border-radius: 6px; display: block;
+}
+.case-tag {
+  font-size: 0.68rem; font-family: var(--font-mono);
+  color: var(--accent); font-weight: 700;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-cap {
+  font-size: 0.74rem; color: var(--text-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.spot-pill {
+  font-size: 0.62rem; padding: 1px 5px; border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 20%, transparent);
+  color: var(--amber);
+}
+
+.stage-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.viewport-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 11px;
+  min-width: 0;
+}
+.vp-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px;
+}
+.vp-canvas-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+}
+.vp-canvas-box canvas {
+  width: 100%; height: 100%; display: block; cursor: crosshair;
+}
+.rank-chip {
+  position: absolute; top: 8px; right: 8px;
+  padding: 3px 8px; border-radius: 6px;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+  background: rgba(7, 10, 16, 0.84);
+  color: #f8fafc;
+  border: 1px solid rgba(255,255,255,0.18);
+  pointer-events: none;
+}
+.rank-chip.r1 { border-color: #2dd4bf; color: #5eead4; }
+.rank-chip.rmiss { border-color: #fb7185; color: #fda4af; }
+.ground-chip {
+  position: absolute; bottom: 8px; left: 8px; right: 8px;
+  padding: 5px 9px; border-radius: 6px;
+  font-size: 0.72rem; font-weight: 600;
+  background: rgba(7, 10, 16, 0.88);
+  color: #38bdf8;
+  border: 1px solid #38bdf8;
+  pointer-events: none;
+  display: none;
+}
+.ground-chip.show { display: block; }
+.caption-box {
+  margin-top: 9px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text);
+  min-height: 40px;
+}
+.token-strip {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tok-pill {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  padding: 3px 7px; border-radius: 6px;
+  font-size: 0.76rem;
+  border: 1px solid var(--border);
+  cursor: default;
+  transition: transform 0.1s, border-color 0.1s;
+}
+.tok-pill.interactive { cursor: pointer; }
+.tok-pill.interactive:hover, .tok-pill.pinned {
+  transform: translateY(-1px);
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.tok-val { font-family: var(--font-mono); font-size: 0.65rem; opacity: 0.85; }
+.patch-telemetry {
+  margin-top: 12px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Visual Confusers Strip */
+.confuser-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.conf-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-card);
+  font-size: 0.68rem;
+}
+.conf-item.target { border-color: var(--pos); box-shadow: 0 0 0 1px var(--pos); }
+.conf-item img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.conf-meta { padding: 4px 6px; font-family: var(--font-mono); display: flex; justify-content: space-between; }
+
+/* Counterfactual Lab */
+.cf-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+.cf-cond-row {
+  display: grid;
+  grid-template-columns: 115px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: border-color 0.14s;
+}
+.cf-cond-row:hover, .cf-cond-row.active { border-color: var(--accent); }
+.bar-track {
+  height: 11px; border-radius: 6px;
+  background: color-mix(in srgb, var(--muted) 16%, transparent);
+  overflow: hidden; position: relative;
+}
+.bar-fill { height: 100%; border-radius: 6px; transition: width 0.25s ease; }
+
+/* Tooltip */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  background: rgba(9, 13, 22, 0.95);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 0.76rem;
+  max-width: 310px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.tooltip.show { opacity: 1; }
+
+/* Tables & Footer */
+table.sci-table {
+  width: 100%; border-collapse: collapse; font-size: 0.8rem;
+}
+table.sci-table th, table.sci-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+table.sci-table th {
+  color: var(--muted); font-weight: 600; font-size: 0.72rem;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+footer {
+  padding: 40px 0 64px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+svg text { user-select: none; }
+
+@media (max-width: 1120px) {
+  .hero-grid, .matrix-layout, .grid-2, .grid-12 { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid > *, .aperture-wrap { min-width: 0; max-width: 100%; }
+  .span-5, .span-7, .span-4, .span-8 { grid-column: span 1; }
+  .microscope-shell { grid-template-columns: 1fr; }
+  .cohort-list { flex-direction: row; overflow-x: auto; max-height: none; padding-bottom: 6px; }
+  .case-btn { min-width: 210px; }
+  .stage-3 { grid-template-columns: 1fr; }
+  .map-heads-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .topbar-inner { padding: 10px 14px; }
+  .container { padding: 0 14px; }
+  .nav-links { display: none; }
+  .brand-sub { display: none; }
+  .kpi-strip { grid-template-columns: 1fr; }
+  .map-heads-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .confuser-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gauge-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <polygon points="12,2 22,20 2,20" stroke="url(#pg)" stroke-width="2" fill="rgba(56,189,248,0.12)"/>
+        <line x1="12" y1="9" x2="21" y2="14" stroke="#38bdf8" stroke-width="1.6"/>
+        <line x1="12" y1="11" x2="22" y2="17" stroke="#2dd4bf" stroke-width="1.6"/>
+        <line x1="12" y1="13" x2="20" y2="20" stroke="#fb923c" stroke-width="1.6"/>
+        <defs><linearGradient id="pg" x1="2" y1="2" x2="22" y2="20"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs>
+      </svg>
+      <span>PRISM</span>
+      <span class="brand-sub">SigLIP 2 Mechanistic Observatory</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#landscape"><span class="nav-num">01</span>Geometry</a>
+      <a href="#layers"><span class="nav-num">02</span>12 Layers</a>
+      <a href="#circuits"><span class="nav-num">03</span>Circuits</a>
+      <a href="#microscope"><span class="nav-num">04</span>Microscope</a>
+      <a href="#counterfactuals"><span class="nav-num">05</span>Counterfactuals</a>
+      <a href="#faithfulness"><span class="nav-num">06</span>Faithfulness</a>
+    </nav>
+    <div class="topbar-actions">
+      <span class="pill-badge"><span class="dot-live"></span>SIGLIP 2 · PHASE II</span>
+      <button id="theme-toggle" class="btn btn-sm" type="button" title="Toggle Obsidian Dark / Projector Light">☀ Projector Light</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ACT 0: HERO -->
+  <section class="hero-sec">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">LOST IN TRANSLATION · AI-AIDED PHASE II · JKU AI &amp; VISUALIZATION</div>
+          <h1 class="hero-title">Inside SigLIP 2's <em>Multilingual</em> Mind.</h1>
+          <p class="hero-lead">
+            In Phase I we saw <strong>34 of 36 languages</strong> score higher on matching-locale images — and watched Japanese crush English on the Fairlady Z. Now we crack open all <strong>12 text layers, 12 vision layers, 12 attention-pooling heads, and 261,375 captions</strong> to reveal <em>what SigLIP 2 actually learned</em>.
+          </p>
+          <div class="hero-callout">
+            <strong>Core Mechanistic Discovery:</strong> <strong>80.4%</strong> of the Phase I matching-locale advantage is a linear geometric tilt aligning each language's text cone with its locale's visual centroid (<span class="mono">r = 0.879</span>, born abruptly in <strong>Vision L11–L12</strong> &amp; <strong>Text L10–L12</strong>). Removing that held-out offset erases <strong>87–91%</strong> of the locale shortcut while <strong>boosting Japanese Recall@1 by +5.7 pts</strong>.
+          </div>
+          <div class="row-gap">
+            <a class="btn btn-primary" href="#microscope">Launch Cross-Modal Microscope →</a>
+            <a class="btn" href="#circuits">Explore 48-Block Causal Circuits</a>
+            <a class="btn" href="#layers">Scrub 12 Transformer Layers</a>
+          </div>
+        </div>
+
+        <div class="aperture-wrap">
+          <div class="row-between" style="width:100%;max-width:490px;margin-bottom:6px;">
+            <span class="kicker" style="margin:0;">SPECTRAL LANGUAGE APERTURE (36 ORIGINAL CAPTIONS)</span>
+            <select id="hero-case-select" class="ctrl-select" style="font-size:0.74rem;padding:4px 8px;"></select>
+          </div>
+          <canvas id="hero-aperture" width="980" height="980"></canvas>
+          <div class="aperture-readout" id="hero-readout">
+            <div>Hover any of the 36 radial language rays to inspect its original caption, cosine score, and gallery rank.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-strip" id="hero-kpis"></div>
+    </div>
+  </section>
+
+  <!-- ACT 1: FULL 3,600 x 36 LANDSCAPE & CAUSAL GEOMETRIC INTERVENTION -->
+  <section id="landscape" class="act">
+    <div class="container">
+      <div class="act-header">
+        <div>
+          <div class="kicker">01 / FULL 3,600 × 36 REPRESENTATION GEOMETRY (261,375 CAPTIONS)</div>
+          <h2 class="act-title">Why 34/36 Locales Win — and Why Low-Resource Scripts Collapse</h2>
+        </div>
+        <p class="act-lead">
+          Full-dataset geometry separates three mechanisms: <strong>cone anisotropy</strong> drives 93% of multilingual retrieval disparity (<span class="mono">ρ = −0.927</span>), <strong>cross-modal centroid alignment</strong> drives 80% of the locale advantage, and <strong>raw lexical IDF</strong> fails globally (<span class="mono">ρ = −0.037</span>).
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <!-- Diagnostic Scatter -->
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <h3 class="card-title">36-Language Mechanistic Diagnostic Scatter</h3>
+              <p class="card-sub" id="scatter-desc" style="margin:0;">Cross-modal centroid dot product vs Phase I matching-locale advantage.</p>
+            </div>
+            <span class="pill-badge mono" id="scatter-corr-badge">r = 0.879</span>
+          </div>
+          <div class="seg" id="scatter-presets" style="margin-bottom:10px;">
+            <button class="seg-btn active" data-preset="offset">Centroid Tilt (r=0.88)</button>
+            <button class="seg-btn" data-preset="aniso">Cone Collapse (ρ=−0.93)</button>
+            <button class="seg-btn" data-preset="fert">Tokenizer Tax (ρ=−0.63)</button>
+            <button class="seg-btn" data-preset="idf">IDF Null Test (ρ=−0.04)</button>
+          </div>
+          <div class="script-legend" id="landscape-script-filter" style="margin-bottom:8px;"></div>
+          <svg id="landscape-scatter" viewBox="0 0 600 355" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+
+        <!-- Held-Out Causal Intervention -->
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <h3 class="card-title">Held-Out Causal Intervention (1,800 Fit / 1,800 Test)</h3>
+              <p class="card-sub" style="margin:0;">Subtracting each language's held-out offset removes the locale bias AND improves retrieval.</p>
+            </div>
+            <div class="seg" id="ablation-mode">
+              <button class="seg-btn active" data-mode="centroid">Centroid Shift (α)</button>
+              <button class="seg-btn" data-mode="subspace">Subspace Projection (k)</button>
+            </div>
+          </div>
+          <div class="row-gap" style="margin-bottom:10px;background:var(--bg-elev);padding:10px 12px;border-radius:9px;border:1px solid var(--border);">
+            <span class="mono" style="font-size:0.78rem;color:var(--muted);" id="ablation-slider-lbl">Strength α = 0.00</span>
+            <input id="ablation-slider" type="range" min="0" max="4" step="1" value="0" style="flex:1;min-width:140px;">
+            <button id="ablation-opt-btn" class="btn btn-sm" type="button">Jump to Optimal</button>
+          </div>
+          <div class="gauge-row" id="ablation-gauges"></div>
+          <svg id="ablation-svg" viewBox="0 0 600 245" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+      </div>
+
+      <!-- 36x36 Matrix Explorer -->
+      <div class="card">
+        <div class="row-between" style="margin-bottom:14px;">
+          <div>
+            <h3 class="card-title">36 × 36 Cross-Modal Matrix Atlas</h3>
+            <p class="card-sub" id="mat36-sub" style="margin:0;">Inspect how each language's text centroid offset aligns with all 36 visual locale centroids (35/36 positive diagonal!).</p>
+          </div>
+          <div class="seg" id="mat36-mode">
+            <button class="seg-btn active" data-mat="offset_align">Text↔Visual Offset Alignment</button>
+            <button class="seg-btn" data-mat="phase1_z">Phase I Row-Z Cosine</button>
+            <button class="seg-btn" data-mat="cross_lang">Cross-Lingual Similarity</button>
+          </div>
+        </div>
+        <div class="matrix-layout">
+          <div style="display:flex;justify-content:center;">
+            <canvas id="matrix36-canvas" width="760" height="760"></canvas>
+          </div>
+          <div>
+            <div class="card" style="background:var(--bg-elev);box-shadow:none;margin-bottom:14px;" id="mat36-inspector">
+              <div class="kicker" style="margin-bottom:6px;">CELL INSPECTOR</div>
+              <div style="font-size:0.86rem;color:var(--text-2);">Hover or click any cell in the 36×36 matrix to compare row language vs column locale/language.</div>
+            </div>
+            <div class="card" style="background:var(--bg-elev);box-shadow:none;">
+              <div class="kicker" style="margin-bottom:6px;">3,600 × 36 VARIANCE DECOMPOSITION</div>
+              <div id="var-decomp-bars"></div>
+              <p class="card-sub" style="margin:10px 0 0;">
+                Over <strong>one-fifth (21.8%)</strong> of all unit-sphere embedding variance across 129,600 captions is pure linear language-identity offset — nearly as large as the <strong>25.5%</strong> shared image-semantic signal!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 2: 12-LAYER MECHANISTIC ATLAS -->
+  <section id="layers" class="act">
+    <div class="container">
+      <div class="act-header">
+        <div>
+          <div class="kicker">02 / INSIDE ALL 12 TEXT + 12 VISION TRANSFORMER LAYERS &amp; 12 MAP HEADS</div>
+          <h2 class="act-title">When Does SigLIP 2 Learn Language, Meaning, and Locale?</h2>
+        </div>
+        <p class="act-lead">
+          Scrub from Embedding Layer 0 to Output Layer 12. The text encoder locks in <strong>96.3% language identity at Layer 1</strong> and never forgets it (<strong>97.3% at L12</strong>). Meanwhile, the Vision Transformer recognizes generic objects by L9 — then builds the locale boost and the <strong>Fairlady Z gap</strong> abruptly in <strong>L11–L12</strong>.
+        </p>
+      </div>
+
+      <div class="grid-12" style="margin-bottom:20px;">
+        <!-- Layer-Morphing Constellation -->
+        <div class="card span-5">
+          <div class="row-between" style="margin-bottom:8px;">
+            <div>
+              <h3 class="card-title">Layer-Morphing 36-Language Constellation</h3>
+              <p class="card-sub" style="margin:0;">Procrustes-aligned PCA across 360 images × 36 languages (L0 → L12).</p>
+            </div>
+            <span class="pill-badge mono" id="const-evr-badge">L12 · 41% var</span>
+          </div>
+          <canvas id="constellation-canvas" width="900" height="860"></canvas>
+          <div class="layer-scrubber-bar">
+            <button id="layer-play" class="btn btn-sm btn-primary" type="button">▶ Play L0→L12</button>
+            <span class="layer-badge" id="layer-badge">L12</span>
+            <input id="layer-slider" type="range" min="0" max="12" step="1" value="12" style="flex:1;min-width:130px;">
+            <label style="font-size:0.75rem;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer;">
+              <input id="trails-toggle" type="checkbox" checked> Trails
+            </label>
+          </div>
+          <div class="row-between" style="margin-top:8px;font-size:0.75rem;color:var(--muted);">
+            <span id="const-selected-note">Click any language node to highlight its 13-layer path.</span>
+            <button id="const-clear-btn" class="btn btn-sm" type="button" style="display:none;">Clear</button>
+          </div>
+        </div>
+
+        <!-- Synchronized Layer Telemetry -->
+        <div class="card span-7">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <h3 class="card-title">Synchronized Layer-by-Layer Emergence Curves</h3>
+              <p class="card-sub" style="margin:0;">Vertical cursor tracks the active layer on the left. Click any layer column to scrub.</p>
+            </div>
+            <div class="seg" id="layer-encoder-tab">
+              <button class="seg-btn active" data-enc="text">Text Encoder (L0–L12)</button>
+              <button class="seg-btn" data-enc="vision">Vision Encoder + Fairlady Crossover</button>
+            </div>
+          </div>
+          <div class="gauge-row" id="layer-live-gauges" style="grid-template-columns:repeat(4,minmax(0,1fr));"></div>
+          <div class="grid-2" style="gap:14px;">
+            <div>
+              <div class="kicker" id="lt-c1-title" style="margin-bottom:4px;">LANGUAGE-ID PROBE &amp; POOLING ATTENTION</div>
+              <svg id="layer-chart-1" viewBox="0 0 420 230" style="width:100%;height:auto;display:block;"></svg>
+            </div>
+            <div>
+              <div class="kicker" id="lt-c2-title" style="margin-bottom:4px;">TRUE LOGIT LENS: RECALL@1 &amp; LOCALE Δ</div>
+              <svg id="layer-chart-2" viewBox="0 0 420 230" style="width:100%;height:auto;display:block;"></svg>
+            </div>
+          </div>
+          <div class="hero-callout" id="layer-insight-box" style="margin:14px 0 0;font-size:0.82rem;"></div>
+        </div>
+      </div>
+
+      <!-- 12-Head MAP Vision Pooling Head Gallery -->
+      <div class="card">
+        <div class="row-between" style="margin-bottom:14px;">
+          <div>
+            <h3 class="card-title">Inside SigLIP 2's 12-Head MAP Vision Pooling Probe — Emergent ViT Register Patches</h3>
+            <p class="card-sub" style="margin:0;">SigLIP 2 has no [CLS] token: a learned 12-head attention probe pools all 256 (16×16) patch tokens. Notice the intense attention spikes on fixed border/corner slots across all 12 heads — emergent high-norm <strong>ViT register patches</strong> (Darcet et al., ICLR 2024), which <strong>Act 3 causally tests</strong> and unmasks as disposable softmax attention sinks rather than semantic buffers, explaining why white-box ViT maps (Latent IG &amp; Chefer-MAP, <span class="mono">ρ = 0.65</span>) diverge from pixel-space gradients (<span class="mono">ρ = 0.05</span>).</p>
+          </div>
+          <div class="seg" id="map-head-mode">
+            <button class="seg-btn active" data-hm="mean">360-Image Mean</button>
+            <button class="seg-btn" data-hm="fairlady">Fairlady Z Heads</button>
+          </div>
+        </div>
+        <div class="map-heads-grid" id="map-heads-grid"></div>
+        <div class="row-between" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);gap:20px;align-items:center;">
+          <div style="min-width:230px;" id="head-detail-text"></div>
+          <svg id="head-lang-svg" viewBox="0 0 640 116" style="flex:1;min-width:260px;height:auto;display:block;"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 3: CAUSAL CIRCUITS & REGISTER-SINK LAB -->
+  <section id="circuits" class="act">
+    <div class="container">
+      <div class="act-header">
+        <div>
+          <div class="kicker">03 / 48-BLOCK CAUSAL MEAN-ABLATION &amp; EMERGENT REGISTER-SINK KNOCK-OUT</div>
+          <h2 class="act-title">Pinpointing Exact Circuits &amp; Unmasking Attention Sinks</h2>
+        </div>
+        <p class="act-lead">
+          Mean-ablating all 48 individual Attention and MLP blocks reveals surgically localized circuits: <strong>Text ATTN L10</strong> alone writes <strong>47%</strong> of the 36-locale bias (ablating it <em>gains</em> +0.73 pt R@1!), while <strong>Vision MLP L12</strong> drives <strong>104%</strong> of the Fairlady Z gap. Meanwhile, knocking out 17.7×-norm border register patches removes <strong>46.5%</strong> of MAP attention yet <strong>improves retrieval (+0.89 pt)</strong>.
+        </p>
+      </div>
+
+      <!-- Dual-Tower Transformer Circuit Blueprint + Specialization Quadrant -->
+      <div class="grid-12" style="margin-bottom:20px;">
+        <div class="card span-7">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <h3 class="card-title">Dual-Encoder Causal Circuit Blueprint (48 Blocks)</h3>
+              <p class="card-sub" style="margin:0;">Signal flows upward L01 → L12 into the contrastive cosine bridge. Click or hover any ATTN/MLP block.</p>
+            </div>
+            <div class="seg" id="circuit-metric-seg">
+              <button class="seg-btn active" data-cm="match">Locale Bias (Δ)</button>
+              <button class="seg-btn" data-cm="fairlady">Fairlady (JA−EN)</button>
+              <button class="seg-btn" data-cm="r1">Semantics (R@1)</button>
+            </div>
+          </div>
+          <svg id="circuit-blueprint-svg" viewBox="0 0 740 464" style="width:100%;height:auto;display:block;"></svg>
+          <div class="row-between" style="margin-top:8px;font-size:0.74rem;color:var(--muted);">
+            <span id="circuit-legend-line">Glow intensity scales with causal drop on mean-ablation · Emerald border = ablating IMPROVES Recall@1</span>
+            <span class="mono" style="color:var(--accent);">n = 360 imgs × 36 langs</span>
+          </div>
+        </div>
+
+        <div class="card span-5" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div class="row-between" style="margin-bottom:6px;">
+              <div>
+                <h3 class="card-title">Causal Specialization Quadrant</h3>
+                <p class="card-sub" style="margin:0;">Semantic Necessity (R@1 drop) vs. Locale Causality (Δ drop).</p>
+              </div>
+              <span class="pill-badge mono">48 blocks</span>
+            </div>
+            <div class="row-gap" style="margin-bottom:6px;font-size:0.71rem;color:var(--text-2);">
+              <span><span style="color:#38bdf8;">●</span> Text ATTN</span>
+              <span><span style="color:#f59e0b;">●</span> Text MLP</span>
+              <span><span style="color:#a78bfa;">●</span> Vision ATTN</span>
+              <span><span style="color:#fb7185;">●</span> Vision MLP</span>
+            </div>
+            <svg id="circuit-quadrant-svg" viewBox="0 0 460 305" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+
+          <div style="background:var(--bg-elev);border:1px solid var(--border-strong);border-radius:11px;padding:13px;" id="circuit-block-inspector"></div>
+        </div>
+      </div>
+
+      <!-- Emergent Register-Sink Inspector & Live Causal MAP Knock-Out Simulator -->
+      <div class="grid-12">
+        <div class="card span-5">
+          <div class="row-between" style="margin-bottom:8px;">
+            <div>
+              <h3 class="card-title">17.7× Outlier ViT Register Inspector</h3>
+              <p class="card-sub" style="margin:0;">Hover any of the 256 patches · Cyan boxes = Top-8 sinks · Rose × = masked.</p>
+            </div>
+          </div>
+          <div class="seg" id="reg-map-mode" style="margin-bottom:10px;">
+            <button class="seg-btn active" data-rm="norm">L12 L2 Norm (17.7×)</button>
+            <button class="seg-btn" data-rm="attn">MAP Attn (40.7%)</button>
+            <button class="seg-btn" data-rm="latent">Latent IG Mass</button>
+            <button class="seg-btn" data-rm="fairlady">Fairlady Norms</button>
+          </div>
+          <div style="display:flex;justify-content:center;">
+            <canvas id="register-map-canvas" width="384" height="384" style="width:100%;max-width:340px;aspect-ratio:1/1;border-radius:10px;border:1px solid var(--border);cursor:crosshair;display:block;"></canvas>
+          </div>
+          <div class="patch-telemetry" id="reg-patch-readout" style="margin-top:10px;font-size:0.72rem;">
+            Hover any patch to inspect L2 norm vs median (49.5) and MAP attention share.
+          </div>
+          <div style="margin-top:10px;">
+            <div class="kicker" style="margin-bottom:3px;font-size:0.66rem;">BIMODAL PATCH L2 NORM DISTRIBUTION (LOG COUNT · MAX = 877.1)</div>
+            <svg id="reg-hist-svg" viewBox="0 0 430 96" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+        </div>
+
+        <div class="card span-7">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <h3 class="card-title">Causal MAP-Head Register Knock-Out Simulator</h3>
+              <p class="card-sub" style="margin:0;">Mask top-k fixed border sinks inside <span class="mono">vision_model.head.attention</span> vs. equal random normal patches.</p>
+            </div>
+            <button id="reg-ko-max-btn" class="btn btn-sm btn-primary" type="button">Knock Out Top-32 (−46.5% Attn)</button>
+          </div>
+
+          <div class="row-gap" style="margin-bottom:10px;background:var(--bg-elev);padding:10px 12px;border-radius:9px;border:1px solid var(--border);">
+            <span class="mono" style="font-size:0.78rem;color:var(--accent);font-weight:700;min-width:118px;" id="reg-ko-lbl">Masked k = 0 / 256</span>
+            <input id="reg-ko-slider" type="range" min="0" max="8" step="1" value="6" style="flex:1;min-width:140px;">
+            <button id="reg-ko-reset-btn" class="btn btn-sm" type="button">Reset k=0</button>
+          </div>
+
+          <div class="gauge-row" id="reg-ko-gauges" style="grid-template-columns:repeat(4,minmax(0,1fr));"></div>
+
+          <svg id="reg-ko-curve-svg" viewBox="0 0 640 225" style="width:100%;height:auto;display:block;"></svg>
+
+          <div class="grid-2" style="margin-top:12px;gap:14px;align-items:center;padding-top:12px;border-top:1px solid var(--border);">
+            <div>
+              <div class="kicker" style="margin-bottom:6px;font-size:0.66rem;">SIGNAL SIPHONED INTO TOP-16 BORDER SLOTS (6.25% AREA)</div>
+              <div id="reg-share-bars"></div>
+            </div>
+            <div style="background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:10px;">
+              <div class="row-between" style="margin-bottom:6px;">
+                <span class="kicker" style="margin:0;font-size:0.64rem;">FAIRLADY LATENT IG</span>
+                <div class="seg" id="reg-fl-toggle">
+                  <button class="seg-btn active" data-flm="raw" style="padding:2px 7px;font-size:0.68rem;">Raw</button>
+                  <button class="seg-btn" data-flm="sup" style="padding:2px 7px;font-size:0.68rem;">No Sinks</button>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <canvas id="reg-fairlady-canvas" width="256" height="256" style="width:110px;height:110px;border-radius:8px;flex-shrink:0;"></canvas>
+                <div style="font-size:0.74rem;color:var(--text-2);line-height:1.45;" id="reg-fl-note">
+                  Raw Latent IG includes a bright border sink spike at top-right <span class="mono">(3,15)</span>. Toggle <b>No Sinks</b> to zero the 16 fixed register slots and reveal the clean Fairlady silhouette.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 4: CROSS-MODAL MECHANISTIC MICROSCOPE -->
+  <section id="microscope" class="act">
+    <div class="container">
+      <div class="act-header">
+        <div>
+          <div class="kicker">04 / 48 IMAGES × 10 LANGUAGES × 4 VISUAL XAI + TEXT TOKENS + VISUAL CONFUSERS</div>
+          <h2 class="act-title">Cross-Modal Mechanistic Microscope</h2>
+        </div>
+        <p class="act-lead">
+          Inspect native <strong>16×16 ViT patch attributions</strong> side-by-side with exact <strong>spatial divergence (A − B)</strong>, <strong>Gemma subword token attributions</strong>, and <strong>Top-5 retrieved gallery confusers</strong>. On the 12 Spotlight cases, <strong>hover or click any caption token</strong> to see the exact image patches driven by that single word.
+        </p>
+      </div>
+
+      <div class="microscope-shell">
+        <!-- Left Cohort Filmstrip -->
+        <aside class="cohort-sidebar">
+          <div class="seg" id="cohort-filter" style="width:100%;justify-content:space-between;">
+            <button class="seg-btn active" data-grp="spotlight_12" style="flex:1;">Spotlight (12)</button>
+            <button class="seg-btn" data-grp="random_36" style="flex:1;">Random (36)</button>
+            <button class="seg-btn" data-grp="all" style="flex:1;">All (48)</button>
+          </div>
+          <input id="cohort-search" class="ctrl-input" type="search" placeholder="Filter by locale, ID, caption...">
+          <div class="cohort-list" id="cohort-list"></div>
+        </aside>
+
+        <!-- Main Microscope Bench -->
+        <div class="card" style="padding:18px;">
+          <!-- Controls Ribbon -->
+          <div class="row-between" style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+            <div class="seg" id="xai-method-seg">
+              <button class="seg-btn active" data-m="latent_ig">Latent Patch IG (ViT)</button>
+              <button class="seg-btn" data-m="chefer_map">Chefer-MAP Attention</button>
+              <button class="seg-btn" data-m="pixel_ig">Pixel IG (16×16)</button>
+              <button class="seg-btn" data-m="grid_lime">Grid LIME (8×8)</button>
+            </div>
+            <div class="row-gap">
+              <div class="seg" id="render-mode-seg">
+                <button class="seg-btn active" data-r="contour">Smooth Contour</button>
+                <button class="seg-btn" data-r="grid">16×16 Patches</button>
+                <button class="seg-btn" data-r="map">Map Only</button>
+              </div>
+              <label class="row-gap" style="font-size:0.75rem;color:var(--muted);">
+                Opacity
+                <input id="overlay-opacity" type="range" min="0" max="100" value="72" style="width:82px;">
+                <span class="mono" id="opacity-val">72%</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Case Title & Attribution Header -->
+          <div class="row-between" style="margin-bottom:12px;">
+            <div>
+              <span class="mono" style="font-size:0.76rem;color:var(--accent);" id="case-header-meta"></span>
+              <div style="font-size:1.05rem;font-weight:700;" id="case-header-title"></div>
+            </div>
+            <div class="row-gap">
+              <button id="swap-langs-btn" class="btn btn-sm" type="button">⇄ Swap A / B</button>
+              <a id="case-credit-link" class="pill-badge" target="_blank" rel="noopener" style="text-decoration:none;"></a>
+            </div>
+          </div>
+
+          <!-- 3-Viewport Spatial Stage -->
+          <div class="stage-3">
+            <!-- Viewport A -->
+            <div class="viewport-card">
+              <div class="vp-head">
+                <span class="kicker" style="margin:0;color:var(--ja);">LENS A</span>
+                <select id="lang-a-select" class="ctrl-select" style="font-size:0.76rem;padding:4px 8px;"></select>
+              </div>
+              <div class="vp-canvas-box">
+                <canvas id="vp-a" width="512" height="512"></canvas>
+                <div class="rank-chip" id="rank-a">RANK 1</div>
+                <div class="ground-chip" id="ground-chip-a"></div>
+              </div>
+              <div class="caption-box" id="cap-a"></div>
+              <div class="kicker" style="display:block;margin:8px 0 4px;font-size:0.65rem;">TOKEN ATTRIBUTION (LOTO · <span id="tok-hint-a"></span>)</div>
+              <div class="token-strip" id="tokens-a"></div>
+            </div>
+
+            <!-- Viewport B -->
+            <div class="viewport-card">
+              <div class="vp-head">
+                <span class="kicker" style="margin:0;color:var(--en);">LENS B</span>
+                <select id="lang-b-select" class="ctrl-select" style="font-size:0.76rem;padding:4px 8px;"></select>
+              </div>
+              <div class="vp-canvas-box">
+                <canvas id="vp-b" width="512" height="512"></canvas>
+                <div class="rank-chip" id="rank-b">RANK 1</div>
+                <div class="ground-chip" id="ground-chip-b"></div>
+              </div>
+              <div class="caption-box" id="cap-b"></div>
+              <div class="kicker" style="display:block;margin:8px 0 4px;font-size:0.65rem;">TOKEN ATTRIBUTION (LOTO · <span id="tok-hint-b"></span>)</div>
+              <div class="token-strip" id="tokens-b"></div>
+            </div>
+
+            <!-- Viewport C: Spatial Divergence A - B -->
+            <div class="viewport-card">
+              <div class="vp-head">
+                <span class="kicker" style="margin:0;">SPATIAL DIVERGENCE (A − B)</span>
+                <span class="mono" style="font-size:0.73rem;color:var(--muted);" id="div-corr-badge">ρ = 0.00</span>
+              </div>
+              <div class="vp-canvas-box">
+                <canvas id="vp-diff" width="512" height="512"></canvas>
+                <div class="rank-chip" id="delta-chip">Δ +0.000</div>
+              </div>
+              <div style="margin-top:9px;font-size:0.77rem;color:var(--text-2);line-height:1.45;">
+                <span style="color:var(--ja);font-weight:700;">■ Cobalt Blue</span> = stronger support for <strong>Lens A</strong><br>
+                <span style="color:var(--en);font-weight:700;">■ Amber Orange</span> = stronger support for <strong>Lens B</strong>
+              </div>
+              <div style="margin-top:10px;padding:9px;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);font-size:0.74rem;" id="case-quality-box"></div>
+            </div>
+          </div>
+
+          <!-- Synchronized Patch Telemetry Bar -->
+          <div class="patch-telemetry" id="patch-telemetry">
+            <span>Move pointer over any of the 3 viewports for synchronized 16×16 ViT patch readout across all 4 XAI methods.</span>
+            <span id="legend-scale-txt">Teal (+) supports cosine · Rose (−) opposes cosine</span>
+          </div>
+
+          <!-- Visual Confusers (Top-5 Retrieved Gallery Neighbors) -->
+          <div class="grid-2" style="margin-top:16px;gap:14px;">
+            <div style="background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:11px;">
+              <div class="row-between">
+                <span class="kicker" style="margin:0;color:var(--ja);" id="conf-a-title">TOP-5 GALLERY RETRIEVALS — LENS A</span>
+                <span class="mono" style="font-size:0.7rem;color:var(--muted);">3,600-image gallery</span>
+              </div>
+              <div class="confuser-grid" id="conf-a-grid"></div>
+            </div>
+            <div style="background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:11px;">
+              <div class="row-between">
+                <span class="kicker" style="margin:0;color:var(--en);" id="conf-b-title">TOP-5 GALLERY RETRIEVALS — LENS B</span>
+                <span class="mono" style="font-size:0.7rem;color:var(--muted);">3,600-image gallery</span>
+              </div>
+              <div class="confuser-grid" id="conf-b-grid"></div>
+            </div>
+          </div>
+
+          <!-- All 36 Languages Bar Profile -->
+          <div style="margin-top:16px;background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:12px;">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="kicker" style="margin:0;">ALL 36 LANGUAGES ON THIS IMAGE (CLICK ANY BAR TO READ ITS ORIGINAL CAPTION)</span>
+              <span class="mono" style="font-size:0.74rem;color:var(--text-2);" id="bar36-detail">Hover or click any bar</span>
+            </div>
+            <svg id="case-bars36" viewBox="0 0 920 120" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 5: CAUSAL COUNTERFACTUAL PROBE LAB -->
+  <section id="counterfactuals" class="act">
+    <div class="container">
+      <div class="act-header">
+        <div>
+          <div class="kicker">05 / CONTROLLED TEXT &amp; VISUAL COUNTERFACTUAL PROBE LAB</div>
+          <h2 class="act-title">Separating Caption Detail, Typos &amp; OCR From True Language Gaps</h2>
+        </div>
+        <p class="act-lead">
+          Native XM3600 captions differ wildly in specificity. Across 8 multi-cultural spotlight cases, we hold meaning constant with matched parallel prompts, fix real caption typos (French <em>"Bete" → "Bette"</em>), test cross-lingual OCR (Russian <em>"BTA"</em>), and ablate foreground vs background patches.
+        </p>
+      </div>
+
+      <div class="cf-tabs" id="cf-tabs"></div>
+
+      <div class="grid-12">
+        <div class="card span-7">
+          <div class="row-gap" style="margin-bottom:14px;align-items:flex-start;">
+            <img id="cf-photo" alt="Counterfactual target photo" style="width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--border);">
+            <div style="flex:1;min-width:200px;">
+              <h3 class="card-title" id="cf-title" style="font-size:1.12rem;"></h3>
+              <p class="card-sub" id="cf-hyp" style="margin:4px 0 8px;"></p>
+              <button id="cf-jump-micro" class="btn btn-sm" type="button">Inspect in Microscope ↑</button>
+            </div>
+          </div>
+          <div id="cf-conditions-list"></div>
+          <p class="card-sub" style="margin:10px 0 0;font-size:0.74rem;">
+            Disclosure: Controlled prompts (Generic / Specific / Wrong Attribute / Wrong Object) are AI-assisted experimental probes kept strictly separate from original XM3600 captions. Click any condition row to inspect its exact subword LOTO attributions.
+          </p>
+        </div>
+
+        <div class="card span-5">
+          <h3 class="card-title">Selected Condition — Token-Level Anatomy</h3>
+          <p class="card-sub" id="cf-cond-gloss" style="margin-bottom:12px;"></p>
+          <div style="margin-bottom:14px;">
+            <div class="kicker" style="color:var(--ja);margin-bottom:4px;" id="cf-tok-loc-lbl">LOCAL PROMPT TOKENS</div>
+            <div style="font-size:0.86rem;margin-bottom:6px;" id="cf-tok-loc-txt"></div>
+            <div class="token-strip" id="cf-tok-loc-pills"></div>
+          </div>
+          <div style="margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border);">
+            <div class="kicker" style="color:var(--en);margin-bottom:4px;">ENGLISH PROMPT TOKENS</div>
+            <div style="font-size:0.86rem;margin-bottom:6px;" id="cf-tok-en-txt"></div>
+            <div class="token-strip" id="cf-tok-en-pills"></div>
+          </div>
+          <h3 class="card-title" style="font-size:0.92rem;">Visual Region Ablation (Original Captions)</h3>
+          <p class="card-sub" style="margin-bottom:10px;">Cosine drop when masking Top-12.5% Foreground vs Bottom-50% Background vs Outer Border.</p>
+          <svg id="cf-vis-ablation-svg" viewBox="0 0 440 165" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 6: XAI FAITHFULNESS, AGREEMENT & SCIENTIFIC HONESTY -->
+  <section id="faithfulness" class="act">
+    <div class="container">
+      <div class="act-header">
+        <div>
+          <div class="kicker">06 / UNBIASED 36-IMAGE × 10-LANGUAGE FAITHFULNESS &amp; HONESTY BENCHMARK (N = 360)</div>
+          <h2 class="act-title">How Much Should We Trust Each Explanation Method?</h2>
+        </div>
+        <p class="act-lead">
+          All quantitative XAI diagnostics below use <strong>strictly the 36 unbiased random-locale images</strong> (excluding Spotlight cases). Progressive Deletion &amp; Insertion curves test all four methods under both <strong>Blur</strong> and <strong>Gray</strong> fills against random patch masks.
+        </p>
+      </div>
+
+      <!-- Full Deletion & Insertion Curves -->
+      <div class="card" style="margin-bottom:20px;">
+        <div class="row-between" style="margin-bottom:12px;">
+          <div>
+            <h3 class="card-title">Progressive Deletion &amp; Insertion Faithfulness Curves (0% → 37.5% Area)</h3>
+            <p class="card-sub" style="margin:0;">Lower Deletion curve &amp; higher Insertion curve indicate stronger causal fidelity to SigLIP 2's score.</p>
+          </div>
+          <div class="row-gap">
+            <div class="seg" id="faith-fill-seg">
+              <button class="seg-btn active" data-fill="blur">Blur Fill (OOD-Safer)</button>
+              <button class="seg-btn" data-fill="gray">Gray Fill (Baseline)</button>
+            </div>
+            <select id="faith-lang-select" class="ctrl-select" style="font-size:0.78rem;"></select>
+          </div>
+        </div>
+        <div class="grid-4" id="faith-auc-badges" style="margin-bottom:14px;"></div>
+        <div class="grid-2">
+          <div>
+            <div class="kicker" style="margin-bottom:4px;">DELETION CURVE (REMOVE TOP-ATTRIBUTED PATCHES · LOWER = BETTER)</div>
+            <svg id="curve-del-svg" viewBox="0 0 580 265" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+          <div>
+            <div class="kicker" style="margin-bottom:4px;">INSERTION CURVE (REVEAL TOP-ATTRIBUTED PATCHES · HIGHER = BETTER)</div>
+            <svg id="curve-ins-svg" viewBox="0 0 580 265" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matrices + Linked Scatter -->
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <h3 class="card-title">Cross-Method &amp; Cross-Language Spatial Agreement</h3>
+              <p class="card-sub" style="margin:0;">Exact Spearman rank correlations across the 36 unbiased random images.</p>
+            </div>
+            <div class="seg" id="agree-mat-seg">
+              <button class="seg-btn active" data-am="methods">4×4 Methods</button>
+              <button class="seg-btn" data-am="latent_ig">10×10 Latent IG</button>
+              <button class="seg-btn" data-am="chefer_map">10×10 Chefer-MAP</button>
+              <button class="seg-btn" data-am="grid_lime">10×10 LIME</button>
+            </div>
+          </div>
+          <svg id="agree-matrix-svg" viewBox="0 0 520 350" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <h3 class="card-title">Linked Diagnostic Scatter (All 360 Random Targets)</h3>
+              <p class="card-sub" style="margin:0;">Click any dot to jump directly to that image &amp; language in the Microscope above!</p>
+            </div>
+            <select id="diag-y-select" class="ctrl-select" style="font-size:0.75rem;">
+              <option value="del_adv_latent">Y: Latent IG Del-AUC</option>
+              <option value="del_adv_lime">Y: Grid LIME Del-AUC</option>
+              <option value="del_adv_chefer">Y: Chefer-MAP Del-AUC</option>
+              <option value="del_adv_pixel_ig">Y: Pixel IG Del-AUC</option>
+            </select>
+          </div>
+          <svg id="diag-scatter-svg" viewBox="0 0 560 330" style="width:100%;height:auto;display:block;"></svg>
+          <div class="row-between" style="margin-top:6px;font-size:0.75rem;color:var(--muted);">
+            <span><span style="color:var(--pos);">●</span> Rank 1 Retrieval Success &nbsp;&nbsp; <span style="color:var(--neg);">●</span> Retrieval Miss (Rank &gt; 1)</span>
+            <span class="mono" id="quality-summary-line"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Honest Limitations & Summary Table -->
+      <div class="card">
+        <h3 class="card-title">Verification Ledger &amp; Explicit Scientific Limitations</h3>
+        <div class="grid-2" style="margin-top:12px;">
+          <div style="overflow-x:auto;min-width:0;"><table class="sci-table" id="quality-table"></table></div>
+          <div style="font-size:0.83rem;color:var(--text-2);line-height:1.6;">
+            <p style="margin-top:0;"><strong>What this investigation establishes:</strong> Exact reproduction of Phase I (34/36 positive locales, Fairlady EN 0.1287 vs JA 0.1826), geometric proof that cross-modal centroid alignment accounts for 80.4% of the locale boost (verified by held-out causal removal), late-layer emergence in Vision L11–L12 &amp; Text L10–L12, and multi-method white-box vs black-box faithfulness comparison.</p>
+            <p style="margin-bottom:0;"><strong>What remains bounded / confounded:</strong> XM3600 captions are independently authored rather than exact translations; image locale is a dataset sampling label (Hindi images were sampled globally); occlusion creates out-of-distribution artifacts; controlled counterfactual prompts are AI-assisted experimental probes; and Grid LIME shares the gray mask distribution with gray-fill deletion (motivating Blur-fill and Insertion controls).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="row-between">
+      <div>
+        <strong>PRISM — Lost in Translation · Phase II (AI-Aided Track)</strong><br>
+        Jakob Schwarzmaier (K12325928) &amp; William Johann Strouhal (K12240477) · AI and Visualization (364.037), JKU Linz.<br>
+        Model: <span class="mono">google/siglip2-base-patch16-256</span> (<span class="mono">3f9f96cb...</span>) · Dataset: XM3600 (Captions © Google LLC, CC BY 4.0; Photos retain individual CC licenses).
+      </div>
+      <button id="credits-toggle" class="btn btn-sm" type="button">View Photo Credits (48 Cohort Images)</button>
+    </div>
+    <div id="credits-panel" style="display:none;margin-top:16px;max-height:280px;overflow:auto;border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg-card);">
+      <table class="sci-table" id="credits-table"></table>
+    </div>
+  </div>
+</footer>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script id="prism-data" type="application/json">/*__PRISM_DATA__*/</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById('prism-data').textContent);
+  const { landscape, layers, circuits, microscope, counterfactuals, cases, images, confuserThumbs, meta } = DATA;
+  const SCRIPT_COLORS = meta.script_colors;
+  const LANG_META = meta.lang_meta;
+  const ALL_LANGS = meta.all_langs;
+  const DEEP_LANGS = meta.deep_langs;
+  const METHOD_META = {
+    latent_ig: { label: 'Latent Patch IG (ViT)', short: 'Latent IG', color: '#38bdf8', signed: true },
+    chefer_map: { label: 'Chefer-MAP Attention', short: 'Chefer-MAP', color: '#a78bfa', signed: false },
+    pixel_ig: { label: 'Pixel IG (16×16)', short: 'Pixel IG', color: '#2dd4bf', signed: true },
+    grid_lime: { label: 'Grid LIME (8×8)', short: 'Grid LIME', color: '#f59e0b', signed: true },
+    random: { label: 'Random Baseline', short: 'Random', color: '#94a3b8', signed: false },
+  };
+
+  // Preload cohort HTMLImageElements (never invoke cb synchronously when already complete!)
+  const imgCache = {};
+  function getImg(id, onLoadCb) {
+    let im = imgCache[id];
+    if (!im) {
+      im = new Image();
+      im.src = images[id] || confuserThumbs[id] || '';
+      imgCache[id] = im;
+    }
+    if (onLoadCb && !(im.complete && im.naturalWidth > 0)) {
+      im.addEventListener('load', () => onLoadCb(im), { once: true });
+    }
+    return im;
+  }
+
+  // Tooltip helper
+  const tipEl = document.getElementById('tooltip');
+  function showTip(ev, html) {
+    tipEl.innerHTML = html;
+    tipEl.classList.add('show');
+    const pad = 14;
+    let x = ev.clientX + pad, y = ev.clientY + pad;
+    const r = tipEl.getBoundingClientRect();
+    if (x + r.width > window.innerWidth - 10) x = ev.clientX - r.width - pad;
+    if (y + r.height > window.innerHeight - 10) y = ev.clientY - r.height - pad;
+    tipEl.style.left = Math.max(8, x) + 'px';
+    tipEl.style.top = Math.max(8, y) + 'px';
+  }
+  function hideTip() { tipEl.classList.remove('show'); }
+
+  // Theme Toggle
+  const themeBtn = document.getElementById('theme-toggle');
+  let currentTheme = 'dark';
+  function getCss(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  themeBtn.addEventListener('click', () => {
+    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    themeBtn.textContent = currentTheme === 'dark' ? '☀ Projector Light' : '☾ Obsidian Dark';
+    renderAllCanvases();
+  });
+
+  // Global State
+  const state = {
+    heroCaseIdx: 0,
+    heroHoverLang: null,
+    scatterPreset: 'offset',
+    activeScripts: new Set(Object.keys(SCRIPT_COLORS)),
+    ablationMode: 'centroid',
+    ablationStep: 0,
+    mat36Mode: 'offset_align',
+    mat36Hover: null,
+    layerTarget: 12,
+    layerAnim: 12,
+    layerPlaying: false,
+    layerTrails: true,
+    layerSelectedLang: null,
+    layerEncoderTab: 'text',
+    mapHeadMode: 'mean',
+    selectedMapHead: 0,
+    circuitMetric: 'match',
+    selectedBlock: 'text:attn:10',
+    regMapMode: 'norm',
+    regKoIdx: 6,
+    regHover: null,
+    regFlMode: 'raw',
+    cohortGroup: 'spotlight_12',
+    cohortQuery: '',
+    caseIdx: 0,
+    langA: 'ja',
+    langB: 'en',
+    method: 'latent_ig',
+    renderMode: 'contour',
+    opacity: 0.72,
+    hoverPatch: null,
+    activeTokenA: null,
+    pinnedTokenA: null,
+    activeTokenB: null,
+    pinnedTokenB: null,
+    cfIdx: 0,
+    cfCond: 'specific',
+    faithFill: 'blur',
+    faithLang: 'all',
+    agreeMode: 'methods',
+    diagY: 'del_adv_latent',
+  };
+
+  // =========================================================================
+  // ACT 0: HERO KPIs & LIVE SPECTRAL APERTURE
+  // =========================================================================
+  function renderHeroKpis() {
+    const oa = landscape.offset_alignment_discovery;
+    const cs = landscape.centroid_shift_ablation;
+    const jaGain = ((cs[3].ja_r1 - cs[0].ja_r1) * 100).toFixed(1);
+    const l12 = layers.text_layers[12];
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi"><div class="kpi-val"><span class="hl">${oa.explained_share_pct}%</span></div><div class="kpi-lbl">Phase I locale boost explained by centroid tilt (<span class="mono">r = ${oa.dot_vs_match_pearson_r.toFixed(3)}</span>)</div></div>
+      <div class="kpi"><div class="kpi-val"><span class="hl2">+${jaGain} pt</span></div><div class="kpi-lbl">Held-out Japanese Recall@1 gain from language-offset centering</div></div>
+      <div class="kpi"><div class="kpi-val">${(l12.lang_probe_acc_pos_last * 100).toFixed(1)}%</div><div class="kpi-lbl">Language-ID linear probe accuracy surviving at Layer 12</div></div>
+      <div class="kpi"><div class="kpi-val">${landscape.total_captions.toLocaleString()}</div><div class="kpi-lbl">Captions analyzed across 3,600 images, 36 langs &amp; 480 deep XAI maps</div></div>
+    `;
+  }
+
+  const heroSel = document.getElementById('hero-case-select');
+  cases.slice(0, 12).forEach((c, idx) => {
+    const opt = document.createElement('option');
+    opt.value = idx;
+    opt.textContent = `${c.locale.toUpperCase()} · ${c.tag.split('—')[0].trim()}`;
+    heroSel.appendChild(opt);
+  });
+  heroSel.addEventListener('change', () => {
+    state.heroCaseIdx = +heroSel.value;
+    state.heroHoverLang = null;
+    drawHeroAperture();
+  });
+
+  const heroCanvas = document.getElementById('hero-aperture');
+  const heroCtx = heroCanvas.getContext('2d');
+  let heroRayGeom = [];
+
+  function drawHeroAperture() {
+    const c = cases[state.heroCaseIdx];
+    const W = heroCanvas.width, H = heroCanvas.height;
+    const cx = W / 2, cy = H / 2;
+    const rImg = 215, rBase = 248, rMaxBar = 370, rLbl = 408;
+    heroCtx.clearRect(0, 0, W, H);
+
+    // Subtle concentric guide rings
+    const ringCol = currentTheme === 'dark' ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.10)';
+    [rBase, 310, rMaxBar].forEach((r, idx) => {
+      heroCtx.beginPath();
+      heroCtx.arc(cx, cy, r, 0, Math.PI * 2);
+      heroCtx.strokeStyle = ringCol;
+      heroCtx.lineWidth = idx === 0 ? 2 : 1.2;
+      heroCtx.setLineDash(idx === 1 ? [6, 6] : []);
+      heroCtx.stroke();
+    });
+    heroCtx.setLineDash([]);
+
+    // Draw circular clipped photo cleanly INSIDE rImg
+    const im = getImg(c.image_id, () => drawHeroAperture());
+    if (im.complete && im.naturalWidth > 0) {
+      heroCtx.save();
+      heroCtx.beginPath();
+      heroCtx.arc(cx, cy, rImg, 0, Math.PI * 2);
+      heroCtx.clip();
+      const s = Math.min(im.naturalWidth, im.naturalHeight);
+      const sx = (im.naturalWidth - s) / 2, sy = (im.naturalHeight - s) / 2;
+      heroCtx.drawImage(im, sx, sy, s, s, cx - rImg, cy - rImg, rImg * 2, rImg * 2);
+      heroCtx.restore();
+    }
+    heroCtx.beginPath();
+    heroCtx.arc(cx, cy, rImg, 0, Math.PI * 2);
+    heroCtx.strokeStyle = currentTheme === 'dark' ? 'rgba(56,189,248,0.45)' : 'rgba(2,132,199,0.45)';
+    heroCtx.lineWidth = 3;
+    heroCtx.stroke();
+
+    // Draw 36 radial bars strictly OUTSIDE the photo
+    const maxCos = Math.max(...c.all36.map(x => x.cosine), 0.18);
+    const minCos = Math.min(...c.all36.map(x => x.cosine), 0.0);
+    heroRayGeom = [];
+    const n = c.all36.length;
+    c.all36.forEach((entry, i) => {
+      const ang = -Math.PI / 2 + (i / n) * Math.PI * 2;
+      const norm = Math.max(0.06, (entry.cosine - Math.min(0, minCos)) / (maxCos - Math.min(0, minCos)));
+      const rEnd = rBase + norm * (rMaxBar - rBase);
+      const col = SCRIPT_COLORS[LANG_META[entry.code].script] || '#94a3b8';
+      const isHover = state.heroHoverLang === entry.code;
+      const isMatch = entry.code === c.locale;
+
+      heroCtx.save();
+      heroCtx.beginPath();
+      heroCtx.moveTo(cx + Math.cos(ang) * rBase, cy + Math.sin(ang) * rBase);
+      heroCtx.lineTo(cx + Math.cos(ang) * rEnd, cy + Math.sin(ang) * rEnd);
+      heroCtx.strokeStyle = isHover ? '#ffffff' : col;
+      heroCtx.lineWidth = isHover ? 11 : (isMatch ? 9 : 6.5);
+      heroCtx.lineCap = 'round';
+      heroCtx.globalAlpha = isHover ? 1.0 : (isMatch ? 0.98 : 0.78);
+      heroCtx.stroke();
+
+      // Label cleanly outside
+      const lx = cx + Math.cos(ang) * rLbl;
+      const ly = cy + Math.sin(ang) * rLbl;
+      heroCtx.fillStyle = isHover ? getCss('--accent') : (isMatch ? getCss('--text') : getCss('--muted'));
+      heroCtx.font = `${(isHover || isMatch) ? '700 21px' : '500 18px'} ${getCss('--font-mono')}`;
+      heroCtx.textAlign = 'center';
+      heroCtx.textBaseline = 'middle';
+      heroCtx.globalAlpha = 1;
+      heroCtx.fillText(entry.code, lx, ly);
+      heroCtx.restore();
+
+      heroRayGeom.push({ code: entry.code, ang, rBase, rEnd, entry });
+    });
+
+    // Update readout
+    const active = state.heroHoverLang
+      ? c.all36.find(x => x.code === state.heroHoverLang)
+      : c.all36.find(x => x.code === c.locale) || c.all36[0];
+    if (active) {
+      const m = LANG_META[active.code];
+      document.getElementById('hero-readout').innerHTML = `
+        <div style="min-width:0;flex:1;">
+          <div class="mono" style="font-size:0.72rem;color:var(--accent);">${m.name} (${active.code.toUpperCase()}) · ${m.script} ${active.code === c.locale ? '· MATCHING LOCALE' : ''}</div>
+          <div style="font-size:0.84rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" dir="${m.dir}">${escHtml(active.caption)}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div class="mono" style="font-weight:700;color:var(--text);">${active.cosine.toFixed(4)}</div>
+          <div class="mono" style="font-size:0.72rem;color:${active.rank === 1 ? 'var(--pos)' : 'var(--muted)'};">Rank ${active.rank} / 3,600</div>
+        </div>
+      `;
+    }
+  }
+
+  heroCanvas.addEventListener('mousemove', ev => {
+    const rect = heroCanvas.getBoundingClientRect();
+    const x = (ev.clientX - rect.left) * (heroCanvas.width / rect.width) - heroCanvas.width / 2;
+    const y = (ev.clientY - rect.top) * (heroCanvas.height / rect.height) - heroCanvas.height / 2;
+    const dist = Math.hypot(x, y);
+    if (dist > 220 && dist < 460) {
+      let ang = Math.atan2(y, x);
+      let best = null, bestD = 9;
+      for (const r of heroRayGeom) {
+        let d = Math.abs(Math.atan2(Math.sin(ang - r.ang), Math.cos(ang - r.ang)));
+        if (d < bestD) { bestD = d; best = r.code; }
+      }
+      if (best !== state.heroHoverLang) { state.heroHoverLang = best; drawHeroAperture(); }
+    } else if (state.heroHoverLang) {
+      state.heroHoverLang = null; drawHeroAperture();
+    }
+  });
+  heroCanvas.addEventListener('click', () => {
+    const c = cases[state.heroCaseIdx];
+    selectMicroscopeCase(state.heroCaseIdx, state.heroHoverLang && DEEP_LANGS.includes(state.heroHoverLang) ? state.heroHoverLang : null);
+    document.getElementById('microscope').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // =========================================================================
+  // ACT 1: LANDSCAPE SCATTER, CAUSAL INTERVENTION & 36x36 MATRIX
+  // =========================================================================
+  const SCATTER_PRESETS = {
+    offset: {
+      xKey: 'text_vis_offset_dot', yKey: 'match_cos_delta',
+      xLabel: 'Cross-Modal Centroid Dot Product (t_off · v_off)',
+      yLabel: 'Phase I Matching-Locale Advantage (Δ cosine)',
+      desc: 'Cross-modal centroid dot product accounts for 80.4% of the Phase I matching-locale boost across 36 languages.',
+      stat: () => `r = ${landscape.offset_alignment_discovery.dot_vs_match_pearson_r.toFixed(3)} · ρ = ${landscape.offset_alignment_discovery.dot_vs_match_spearman_rho.toFixed(3)}`,
+      yMult: 1, xFmt: v => v.toFixed(4), yFmt: v => (v >= 0 ? '+' : '') + v.toFixed(4),
+      identity: true,
+    },
+    aniso: {
+      xKey: 'anisotropy', yKey: 'r1',
+      xLabel: 'Within-Language Cone Anisotropy (Mean Pairwise Cosine, 3,600 imgs)',
+      yLabel: 'Retrieval Recall@1 (%)',
+      desc: 'Narrow embedding cones (high anisotropy) tightly predict low retrieval accuracy across all 36 languages.',
+      stat: () => `ρ = ${landscape.cross_language_correlations.anisotropy_vs_r1_spearman.toFixed(3)}`,
+      yMult: 100, xFmt: v => v.toFixed(3), yFmt: v => v.toFixed(1) + '%',
+    },
+    fert: {
+      xKey: 'tokens_per_word', yKey: 'r1',
+      xLabel: 'Gemma SentencePiece Tokenizer Fertility (Tokens / Word)',
+      yLabel: 'Retrieval Recall@1 (%)',
+      desc: 'Languages shattered into more subwords per word suffer systematically lower zero-shot image retrieval.',
+      stat: () => `ρ = ${landscape.cross_language_correlations.fertility_vs_r1_spearman.toFixed(3)}`,
+      yMult: 100, xFmt: v => v.toFixed(2), yFmt: v => v.toFixed(1) + '%',
+    },
+    idf: {
+      xKey: 'idf_match_delta', yKey: 'match_cos_delta',
+      xLabel: 'Matching-Locale Mean Token IDF Difference (Δ IDF)',
+      yLabel: 'Phase I Matching-Locale Advantage (Δ cosine)',
+      desc: 'Honest null test: raw corpus-wide lexical rarity does NOT explain cross-language variation in the locale advantage.',
+      stat: () => `ρ = ${landscape.cross_language_correlations.idf_delta_vs_match_cos_delta_spearman.toFixed(3)} (null)`,
+      yMult: 1, xFmt: v => (v >= 0 ? '+' : '') + v.toFixed(3), yFmt: v => (v >= 0 ? '+' : '') + v.toFixed(4),
+    },
+  };
+
+  function initScriptFilter() {
+    const box = document.getElementById('landscape-script-filter');
+    box.innerHTML = '';
+    Object.entries(SCRIPT_COLORS).forEach(([sc, col]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'script-pill';
+      btn.innerHTML = `<span class="script-dot" style="background:${col}"></span>${sc}`;
+      btn.addEventListener('click', () => {
+        if (state.activeScripts.has(sc)) {
+          if (state.activeScripts.size > 1) state.activeScripts.delete(sc);
+        } else {
+          state.activeScripts.add(sc);
+        }
+        btn.classList.toggle('off', !state.activeScripts.has(sc));
+        renderLandscapeScatter();
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  document.querySelectorAll('#scatter-presets .seg-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#scatter-presets .seg-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      state.scatterPreset = b.dataset.preset;
+      renderLandscapeScatter();
+    });
+  });
+
+  function renderLandscapeScatter() {
+    const cfg = SCATTER_PRESETS[state.scatterPreset];
+    document.getElementById('scatter-desc').textContent = cfg.desc;
+    document.getElementById('scatter-corr-badge').textContent = cfg.stat();
+    const svg = document.getElementById('landscape-scatter');
+    const W = 600, H = 355, pl = 70, pr = 22, pt = 18, pb = 46;
+    const langs = landscape.languages.filter(l => state.activeScripts.has(l.script));
+    const xs = langs.map(l => l[cfg.xKey]);
+    const ys = langs.map(l => l[cfg.yKey] * cfg.yMult);
+    const xMin = Math.min(...xs), xMax = Math.max(...xs);
+    const yMin = Math.min(...ys), yMax = Math.max(...ys);
+    const xPad = (xMax - xMin || 0.1) * 0.10, yPad = (yMax - yMin || 0.1) * 0.12;
+    const sx = v => pl + ((v - (xMin - xPad)) / ((xMax + xPad) - (xMin - xPad))) * (W - pl - pr);
+    const sy = v => H - pb - ((v - (yMin - yPad)) / ((yMax + yPad) - (yMin - yPad))) * (H - pt - pb);
+
+    const gridCol = getCss('--border');
+    const txtCol = getCss('--muted');
+    const inkCol = getCss('--text');
+    let out = '';
+
+    // Gridlines
+    for (let i = 0; i <= 4; i++) {
+      const yv = (yMin - yPad) + (i / 4) * ((yMax + yPad) - (yMin - yPad));
+      const yp = sy(yv);
+      out += `<line x1="${pl}" y1="${yp}" x2="${W - pr}" y2="${yp}" stroke="${gridCol}" stroke-width="1"/>`;
+      out += `<text x="${pl - 8}" y="${yp + 4}" text-anchor="end" fill="${txtCol}" font-size="10.5" font-family="var(--font-mono)">${cfg.yFmt(yv)}</text>`;
+      const xv = (xMin - xPad) + (i / 4) * ((xMax + xPad) - (xMin - xPad));
+      const xp = sx(xv);
+      out += `<line x1="${xp}" y1="${pt}" x2="${xp}" y2="${H - pb}" stroke="${gridCol}" stroke-width="1"/>`;
+      out += `<text x="${xp}" y="${H - pb + 16}" text-anchor="middle" fill="${txtCol}" font-size="10.5" font-family="var(--font-mono)">${cfg.xFmt(xv)}</text>`;
+    }
+
+    // Zero references if inside range
+    if (yMin - yPad < 0 && yMax + yPad > 0) {
+      out += `<line x1="${pl}" y1="${sy(0)}" x2="${W - pr}" y2="${sy(0)}" stroke="${txtCol}" stroke-dasharray="4 4" opacity="0.5"/>`;
+    }
+    if (xMin - xPad < 0 && xMax + xPad > 0) {
+      out += `<line x1="${sx(0)}" y1="${pt}" x2="${sx(0)}" y2="${H - pb}" stroke="${txtCol}" stroke-dasharray="4 4" opacity="0.5"/>`;
+    }
+
+    // OLS trend line
+    if (langs.length >= 3) {
+      const mx = xs.reduce((a, b) => a + b, 0) / xs.length;
+      const my = ys.reduce((a, b) => a + b, 0) / ys.length;
+      let num = 0, den = 0;
+      for (let i = 0; i < xs.length; i++) { num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) ** 2; }
+      const sl = den > 1e-12 ? num / den : 0, ic = my - sl * mx;
+      const x1 = xMin - xPad * 0.5, x2 = xMax + xPad * 0.5;
+      out += `<line x1="${sx(x1)}" y1="${sy(sl * x1 + ic)}" x2="${sx(x2)}" y2="${sy(sl * x2 + ic)}" stroke="${getCss('--accent')}" stroke-width="2" stroke-dasharray="6 4" opacity="0.75"/>`;
+    }
+
+    // Points & labels
+    const labelSet = new Set(['ja', 'en', 'fr', 'hi', 'de', 'ar', 'zh', 'ko', 'ru', 'es', 'sw', 'quz', 'mi', 'th']);
+    langs.forEach(l => {
+      const cx = sx(l[cfg.xKey]), cy = sy(l[cfg.yKey] * cfg.yMult);
+      const col = SCRIPT_COLORS[l.script];
+      const r = l.is_deep ? 6.5 : 5;
+      out += `<circle class="lscat-pt" data-code="${l.code}" cx="${cx}" cy="${cy}" r="${r}" fill="${col}" stroke="${getCss('--bg')}" stroke-width="1.5" style="cursor:pointer;"/>`;
+      if (labelSet.has(l.code)) {
+        out += `<text x="${cx + 8}" y="${cy + 3.5}" fill="${inkCol}" font-size="10.5" font-weight="700" font-family="var(--font-mono)" pointer-events="none">${l.code}</text>`;
+      }
+    });
+
+    out += `<text x="${(pl + W - pr) / 2}" y="${H - 8}" text-anchor="middle" fill="${txtCol}" font-size="11">${cfg.xLabel}</text>`;
+    out += `<text x="14" y="${(pt + H - pb) / 2}" text-anchor="middle" fill="${txtCol}" font-size="11" transform="rotate(-90 14 ${(pt + H - pb) / 2})">${cfg.yLabel}</text>`;
+    svg.innerHTML = out;
+
+    svg.querySelectorAll('.lscat-pt').forEach(ptEl => {
+      const l = landscape.languages.find(x => x.code === ptEl.dataset.code);
+      ptEl.addEventListener('mousemove', ev => showTip(ev, `
+        <div class="mono" style="color:#38bdf8;font-weight:700;">${l.name} (${l.code.toUpperCase()}) · ${l.script}</div>
+        <div>Recall@1: <b>${(l.r1 * 100).toFixed(1)}%</b> · Mean cos: <b>${l.mean_cos.toFixed(4)}</b></div>
+        <div>Matching-locale Δ: <b>${l.match_cos_delta >= 0 ? '+' : ''}${l.match_cos_delta.toFixed(4)}</b></div>
+        <div>Text↔Vis Offset Dot: <b>${l.text_vis_offset_dot >= 0 ? '+' : ''}${l.text_vis_offset_dot.toFixed(4)}</b> (cos ${l.text_vis_offset_cos.toFixed(2)})</div>
+        <div>Anisotropy: <b>${l.anisotropy.toFixed(3)}</b> · Fertility: <b>${l.tokens_per_word.toFixed(2)} tok/w</b></div>
+      `));
+      ptEl.addEventListener('mouseleave', hideTip);
+    });
+  }
+
+  // Causal Intervention Slider & Chart
+  const abSlider = document.getElementById('ablation-slider');
+  document.querySelectorAll('#ablation-mode .seg-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#ablation-mode .seg-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      state.ablationMode = b.dataset.mode;
+      const arr = state.ablationMode === 'centroid' ? landscape.centroid_shift_ablation : landscape.subspace_ablation;
+      abSlider.max = arr.length - 1;
+      state.ablationStep = state.ablationMode === 'centroid' ? 3 : arr.length - 1;
+      abSlider.value = state.ablationStep;
+      renderAblation();
+    });
+  });
+  abSlider.addEventListener('input', () => { state.ablationStep = +abSlider.value; renderAblation(); });
+  document.getElementById('ablation-opt-btn').addEventListener('click', () => {
+    const arr = state.ablationMode === 'centroid' ? landscape.centroid_shift_ablation : landscape.subspace_ablation;
+    state.ablationStep = state.ablationMode === 'centroid' ? 3 : arr.length - 1;
+    abSlider.value = state.ablationStep;
+    renderAblation();
+  });
+
+  function renderAblation() {
+    const isCent = state.ablationMode === 'centroid';
+    const arr = isCent ? landscape.centroid_shift_ablation : landscape.subspace_ablation;
+    const base = arr[0];
+    const cur = arr[Math.min(state.ablationStep, arr.length - 1)];
+
+    document.getElementById('ablation-slider-lbl').textContent = isCent
+      ? `Offset Removal α = ${cur.alpha.toFixed(2)}`
+      : `Removed Language PCs k = ${cur.k_removed} / 35`;
+
+    const dR1 = (cur.mean_r1 - base.mean_r1) * 100;
+    const dJa = (cur.ja_r1 - base.ja_r1) * 100;
+    const pctBiasLeft = Math.round(100 * (1 - cur.mean_match_delta / base.mean_match_delta));
+    document.getElementById('ablation-gauges').innerHTML = `
+      <div class="gauge">
+        <div class="gauge-num">${(cur.mean_r1 * 100).toFixed(2)}% <span class="${dR1 >= 0 ? 'delta-up' : 'delta-down'}">${dR1 >= 0 ? '+' : ''}${dR1.toFixed(2)}</span></div>
+        <div class="gauge-lbl">36-Lang Held-Out Recall@1</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-num" style="color:var(--ja);">${(cur.ja_r1 * 100).toFixed(2)}% <span class="${dJa >= 0 ? 'delta-up' : 'delta-down'}">${dJa >= 0 ? '+' : ''}${dJa.toFixed(2)}</span></div>
+        <div class="gauge-lbl">Japanese Held-Out Recall@1</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-num" style="color:var(--neg);">${cur.mean_match_delta >= 0 ? '+' : ''}${cur.mean_match_delta.toFixed(4)}</div>
+        <div class="gauge-lbl">Locale Δ (${cur.positive_match_locales}/36 · ${pctBiasLeft > 0 ? '−' + pctBiasLeft + '% erased' : 'baseline'})</div>
+      </div>
+    `;
+
+    const svg = document.getElementById('ablation-svg');
+    const W = 600, H = 245, pl = 52, pr = 56, pt = 18, pb = 38;
+    const sx = i => pl + (i / (arr.length - 1)) * (W - pl - pr);
+    const rVals = arr.flatMap(d => [d.mean_r1 * 100, d.ja_r1 * 100]);
+    const rMin = Math.floor(Math.min(...rVals) - 1.5), rMax = Math.ceil(Math.max(...rVals) + 1.5);
+    const syR = v => H - pb - ((v - rMin) / (rMax - rMin)) * (H - pt - pb);
+    const mMax = 0.0145, mMin = 0.0;
+    const syM = v => H - pb - ((v - mMin) / (mMax - mMin)) * (H - pt - pb);
+
+    const gridCol = getCss('--border'), txtCol = getCss('--muted');
+    let out = '';
+    for (let t = 0; t <= 4; t++) {
+      const y = pt + (t / 4) * (H - pt - pb);
+      const rv = rMax - (t / 4) * (rMax - rMin);
+      const mv = mMax - (t / 4) * (mMax - mMin);
+      out += `<line x1="${pl}" y1="${y}" x2="${W - pr}" y2="${y}" stroke="${gridCol}"/>`;
+      out += `<text x="${pl - 7}" y="${y + 4}" text-anchor="end" fill="${txtCol}" font-size="10" font-family="var(--font-mono)">${rv.toFixed(0)}%</text>`;
+      out += `<text x="${W - pr + 7}" y="${y + 4}" text-anchor="start" fill="var(--neg)" font-size="10" font-family="var(--font-mono)">+${mv.toFixed(3)}</text>`;
+    }
+
+    // Active vertical cursor
+    const cxCur = sx(state.ablationStep);
+    out += `<line x1="${cxCur}" y1="${pt}" x2="${cxCur}" y2="${H - pb}" stroke="${getCss('--accent')}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+
+    const pathOf = (fn) => arr.map((d, i) => `${i === 0 ? 'M' : 'L'}${sx(i).toFixed(1)},${fn(d).toFixed(1)}`).join(' ');
+    out += `<path d="${pathOf(d => syR(d.mean_r1 * 100))}" fill="none" stroke="${getCss('--accent')}" stroke-width="2.5"/>`;
+    out += `<path d="${pathOf(d => syR(d.ja_r1 * 100))}" fill="none" stroke="${getCss('--pos')}" stroke-width="2.5"/>`;
+    out += `<path d="${pathOf(d => syM(d.mean_match_delta))}" fill="none" stroke="${getCss('--neg')}" stroke-width="2.3" stroke-dasharray="6 4"/>`;
+
+    arr.forEach((d, i) => {
+      const x = sx(i);
+      const lbl = isCent ? d.alpha.toFixed(2) : `k=${d.k_removed}`;
+      out += `<text x="${x}" y="${H - pb + 16}" text-anchor="middle" fill="${i === state.ablationStep ? getCss('--text') : txtCol}" font-weight="${i === state.ablationStep ? '700' : '400'}" font-size="10" font-family="var(--font-mono)">${lbl}</text>`;
+      out += `<circle cx="${x}" cy="${syR(d.mean_r1 * 100)}" r="${i === state.ablationStep ? 5.5 : 3.5}" fill="${getCss('--accent')}"/>`;
+      out += `<circle cx="${x}" cy="${syR(d.ja_r1 * 100)}" r="${i === state.ablationStep ? 5.5 : 3.5}" fill="${getCss('--pos')}"/>`;
+      out += `<circle cx="${x}" cy="${syM(d.mean_match_delta)}" r="${i === state.ablationStep ? 5.5 : 3.5}" fill="${getCss('--neg')}"/>`;
+    });
+
+    // Legend top
+    out += `<g font-size="10.5" font-family="var(--font-sans)">
+      <circle cx="${pl + 12}" cy="10" r="4" fill="${getCss('--accent')}"/><text x="${pl + 20}" y="13" fill="${getCss('--text-2')}">36-Lang R@1</text>
+      <circle cx="${pl + 112}" cy="10" r="4" fill="${getCss('--pos')}"/><text x="${pl + 120}" y="13" fill="${getCss('--text-2')}">Japanese R@1</text>
+      <circle cx="${pl + 225}" cy="10" r="4" fill="${getCss('--neg')}"/><text x="${pl + 233}" y="13" fill="${getCss('--text-2')}">Matching-Locale Δ (right axis)</text>
+    </g>`;
+    svg.innerHTML = out;
+  }
+
+  // 36x36 Matrix Canvas
+  const mat36Canvas = document.getElementById('matrix36-canvas');
+  const mat36Ctx = mat36Canvas.getContext('2d');
+  document.querySelectorAll('#mat36-mode .seg-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#mat36-mode .seg-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      state.mat36Mode = b.dataset.mat;
+      const subs = {
+        offset_align: 'Cosine similarity between row language text offset and column visual locale offset (35/36 positive diagonal!).',
+        phase1_z: 'Phase I row-standardized Language × Image-Locale mean cosine matrix across all 3,600 images.',
+        cross_lang: 'Mean same-image cosine similarity between every pair of caption languages across all 3,600 images.',
+      };
+      document.getElementById('mat36-sub').textContent = subs[state.mat36Mode];
+      drawMatrix36();
+    });
+  });
+
+  function divColor(val, vmax) {
+    const t = Math.max(-1, Math.min(1, val / vmax));
+    if (t >= 0) {
+      const r = Math.round(18 + (56 - 18) * t);
+      const g = Math.round(28 + (212 - 28) * t);
+      const b = Math.round(44 + (191 - 44) * t);
+      return `rgb(${r},${g},${b})`;
+    } else {
+      const a = -t;
+      const r = Math.round(18 + (244 - 18) * a);
+      const g = Math.round(28 + (63 - 28) * a);
+      const b = Math.round(44 + (94 - 44) * a);
+      return `rgb(${r},${g},${b})`;
+    }
+  }
+  function seqColor(val, vmin, vmax) {
+    const t = Math.max(0, Math.min(1, (val - vmin) / (vmax - vmin)));
+    // Deep slate -> Sapphire -> Electric Cyan -> Mint
+    const stops = [
+      [0.00, 17, 25, 41],
+      [0.35, 22, 68, 114],
+      [0.70, 14, 152, 189],
+      [1.00, 94, 234, 212],
+    ];
+    for (let i = 0; i < stops.length - 1; i++) {
+      const [t0, r0, g0, b0] = stops[i], [t1, r1, g1, b1] = stops[i + 1];
+      if (t <= t1) {
+        const u = (t - t0) / (t1 - t0);
+        return `rgb(${Math.round(r0 + (r1 - r0) * u)},${Math.round(g0 + (g1 - g0) * u)},${Math.round(b0 + (b1 - b0) * u)})`;
+      }
+    }
+    return 'rgb(94,234,212)';
+  }
+
+  function getMat36() {
+    if (state.mat36Mode === 'offset_align') return { mat: landscape.offset_alignment_discovery.align_cos_matrix_36x36, kind: 'div', vmax: 0.38 };
+    if (state.mat36Mode === 'phase1_z') return { mat: landscape.locale_matrix_z, kind: 'div', vmax: 3.0 };
+    return { mat: landscape.cross_lang_cos, kind: 'seq', vmin: 0.40, vmax: 0.96 };
+  }
+
+  function drawMatrix36() {
+    const { mat, kind, vmax, vmin } = getMat36();
+    const W = mat36Canvas.width, pad = 42, cell = (W - pad - 8) / 36;
+    mat36Ctx.clearRect(0, 0, W, W);
+    const txtCol = getCss('--muted');
+    mat36Ctx.font = `600 13px ${getCss('--font-mono')}`;
+    for (let i = 0; i < 36; i++) {
+      for (let j = 0; j < 36; j++) {
+        const v = mat[i][j];
+        mat36Ctx.fillStyle = kind === 'div' ? divColor(v, vmax) : seqColor(v, vmin, vmax);
+        mat36Ctx.fillRect(pad + j * cell, pad + i * cell, cell - 0.8, cell - 0.8);
+        if (i === j) {
+          mat36Ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+          mat36Ctx.lineWidth = 1.2;
+          mat36Ctx.strokeRect(pad + j * cell + 0.5, pad + i * cell + 0.5, cell - 1.8, cell - 1.8);
+        }
+      }
+      mat36Ctx.fillStyle = (state.mat36Hover && state.mat36Hover.r === i) ? getCss('--accent') : txtCol;
+      mat36Ctx.textAlign = 'right'; mat36Ctx.textBaseline = 'middle';
+      mat36Ctx.fillText(ALL_LANGS[i], pad - 5, pad + (i + 0.5) * cell);
+
+      mat36Ctx.save();
+      mat36Ctx.translate(pad + (i + 0.5) * cell, pad - 5);
+      mat36Ctx.rotate(-Math.PI / 2);
+      mat36Ctx.fillStyle = (state.mat36Hover && state.mat36Hover.c === i) ? getCss('--accent') : txtCol;
+      mat36Ctx.textAlign = 'left'; mat36Ctx.textBaseline = 'middle';
+      mat36Ctx.fillText(ALL_LANGS[i], 0, 0);
+      mat36Ctx.restore();
+    }
+    if (state.mat36Hover) {
+      const { r, c } = state.mat36Hover;
+      mat36Ctx.strokeStyle = '#ffffff';
+      mat36Ctx.lineWidth = 2.4;
+      mat36Ctx.strokeRect(pad + c * cell, pad + r * cell, cell - 0.8, cell - 0.8);
+    }
+  }
+
+  mat36Canvas.addEventListener('mousemove', ev => {
+    const rect = mat36Canvas.getBoundingClientRect();
+    const x = (ev.clientX - rect.left) * (mat36Canvas.width / rect.width);
+    const y = (ev.clientY - rect.top) * (mat36Canvas.height / rect.height);
+    const pad = 42, cell = (mat36Canvas.width - pad - 8) / 36;
+    const c = Math.floor((x - pad) / cell), r = Math.floor((y - pad) / cell);
+    if (r >= 0 && r < 36 && c >= 0 && c < 36) {
+      state.mat36Hover = { r, c };
+      drawMatrix36();
+      const lR = landscape.languages[r], lC = landscape.languages[c];
+      const { mat } = getMat36();
+      const val = mat[r][c];
+      const diag = r === c ? '<span class="spot-pill" style="margin-left:6px;">MATCHING LOCALE</span>' : '';
+      document.getElementById('mat36-inspector').innerHTML = `
+        <div class="kicker" style="margin-bottom:4px;">ROW LANGUAGE × COLUMN LOCALE ${diag}</div>
+        <div style="font-size:1.05rem;font-weight:700;margin-bottom:6px;">${lR.name} (${lR.code}) × ${lC.name} (${lC.code})</div>
+        <div class="mono" style="font-size:1.3rem;font-weight:700;color:var(--accent);margin-bottom:8px;">${val >= 0 && state.mat36Mode !== 'cross_lang' ? '+' : ''}${val.toFixed(3)}</div>
+        <div style="font-size:0.78rem;color:var(--text-2);">
+          Raw Phase I mean cosine: <b class="mono">${landscape.locale_matrix_raw[r][c].toFixed(4)}</b><br>
+          ${lR.name} overall Recall@1: <b class="mono">${(lR.r1 * 100).toFixed(1)}%</b> · Locale Δ: <b class="mono">${lR.match_cos_delta >= 0 ? '+' : ''}${lR.match_cos_delta.toFixed(4)}</b>
+        </div>
+      `;
+    }
+  });
+
+  function renderVarDecomp() {
+    const vd = landscape.variance_decomposition;
+    const rows = [
+      ['Shared Image Semantics', vd.image_semantic_pct, 'var(--pos)'],
+      ['Pure Language Identity Offset', vd.language_identity_pct, 'var(--accent)'],
+      ['Image × Language Interaction', vd.interaction_residual_pct, 'var(--violet)'],
+    ];
+    document.getElementById('var-decomp-bars').innerHTML = rows.map(([lbl, pct, col]) => `
+      <div style="margin-bottom:9px;">
+        <div class="row-between" style="font-size:0.77rem;margin-bottom:3px;">
+          <span>${lbl}</span><strong class="mono">${pct.toFixed(1)}%</strong>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col};"></div></div>
+      </div>
+    `).join('');
+  }
+
+  // =========================================================================
+  // ACT 2: 12-LAYER CONSTELLATION, TELEMETRY & 12 MAP HEADS
+  // =========================================================================
+  const constCanvas = document.getElementById('constellation-canvas');
+  const constCtx = constCanvas.getContext('2d');
+  const layerSlider = document.getElementById('layer-slider');
+  const layerPlayBtn = document.getElementById('layer-play');
+  let constPointsScreen = [];
+
+  function setLayer(l) {
+    state.layerTarget = Math.max(0, Math.min(12, l));
+    layerSlider.value = state.layerTarget;
+    document.getElementById('layer-badge').textContent = `L${String(state.layerTarget).padStart(2, '0')}`;
+    renderLayerTelemetry();
+    animateConstellation();
+  }
+  layerSlider.addEventListener('input', () => { state.layerPlaying = false; layerPlayBtn.textContent = '▶ Play L0→L12'; setLayer(+layerSlider.value); });
+  document.getElementById('trails-toggle').addEventListener('change', e => { state.layerTrails = e.target.checked; drawConstellation(state.layerAnim); });
+  document.getElementById('const-clear-btn').addEventListener('click', () => {
+    state.layerSelectedLang = null;
+    document.getElementById('const-clear-btn').style.display = 'none';
+    document.getElementById('const-selected-note').textContent = 'Click any language node to highlight its 13-layer path.';
+    drawConstellation(state.layerAnim);
+  });
+
+  let playTimer = null;
+  layerPlayBtn.addEventListener('click', () => {
+    state.layerPlaying = !state.layerPlaying;
+    layerPlayBtn.textContent = state.layerPlaying ? '⏸ Pause' : '▶ Play L0→L12';
+    if (state.layerPlaying) {
+      if (state.layerTarget >= 12) setLayer(0);
+      const step = () => {
+        if (!state.layerPlaying) return;
+        if (state.layerTarget < 12) {
+          setLayer(state.layerTarget + 1);
+          playTimer = setTimeout(step, 750);
+        } else {
+          state.layerPlaying = false;
+          layerPlayBtn.textContent = '▶ Play L0→L12';
+        }
+      };
+      playTimer = setTimeout(step, 700);
+    } else if (playTimer) clearTimeout(playTimer);
+  });
+
+  let animFrameId = null;
+  function animateConstellation() {
+    if (animFrameId) cancelAnimationFrame(animFrameId);
+    const tick = () => {
+      const diff = state.layerTarget - state.layerAnim;
+      if (Math.abs(diff) < 0.015) {
+        state.layerAnim = state.layerTarget;
+        drawConstellation(state.layerAnim);
+        animFrameId = null;
+        return;
+      }
+      state.layerAnim += diff * 0.22;
+      drawConstellation(state.layerAnim);
+      animFrameId = requestAnimationFrame(tick);
+    };
+    animFrameId = requestAnimationFrame(tick);
+  }
+
+  function interpCoord(langIdx, fLayer) {
+    const l0 = Math.floor(fLayer), l1 = Math.min(12, l0 + 1), t = fLayer - l0;
+    const p0 = layers.constellation_layers[l0].coords_2d[langIdx];
+    const p1 = layers.constellation_layers[l1].coords_2d[langIdx];
+    return [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t];
+  }
+
+  function drawConstellation(fLayer) {
+    const W = constCanvas.width, H = constCanvas.height;
+    const pad = 64;
+    constCtx.clearRect(0, 0, W, H);
+    const lInt = Math.round(fLayer);
+    const cl = layers.constellation_layers[lInt];
+    document.getElementById('const-evr-badge').textContent = `L${String(lInt).padStart(2, '0')} · ${((cl.evr_2d[0] + cl.evr_2d[1]) * 100).toFixed(1)}% var`;
+
+    // Fixed global range across all 13 layers so motion is true & stable
+    const scale = Math.min(W - pad * 2, H - pad * 2) / 3.9;
+    const toX = x => W / 2 + x * scale;
+    const toY = y => H / 2 - y * scale;
+
+    // Crosshair axes
+    constCtx.strokeStyle = currentTheme === 'dark' ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.10)';
+    constCtx.lineWidth = 1.5;
+    constCtx.beginPath();
+    constCtx.moveTo(pad / 2, H / 2); constCtx.lineTo(W - pad / 2, H / 2);
+    constCtx.moveTo(W / 2, pad / 2); constCtx.lineTo(W / 2, H - pad / 2);
+    constCtx.stroke();
+
+    // Nearest-neighbor edges at current integer layer
+    cl.edges.forEach(([a, b]) => {
+      const pa = interpCoord(a, fLayer), pb = interpCoord(b, fLayer);
+      const isFocus = state.layerSelectedLang === null || state.layerSelectedLang === a || state.layerSelectedLang === b;
+      constCtx.beginPath();
+      constCtx.moveTo(toX(pa[0]), toY(pa[1]));
+      constCtx.lineTo(toX(pb[0]), toY(pb[1]));
+      constCtx.strokeStyle = isFocus
+        ? (currentTheme === 'dark' ? 'rgba(148,163,184,0.28)' : 'rgba(15,23,42,0.20)')
+        : 'rgba(148,163,184,0.06)';
+      constCtx.lineWidth = isFocus ? 1.8 : 1;
+      constCtx.stroke();
+    });
+
+    // Trajectory comet trails from L0 -> fLayer
+    if (state.layerTrails && fLayer > 0.05) {
+      for (let i = 0; i < 36; i++) {
+        const focused = state.layerSelectedLang === null || state.layerSelectedLang === i;
+        const col = SCRIPT_COLORS[LANG_META[ALL_LANGS[i]].script];
+        constCtx.beginPath();
+        for (let k = 0; k <= Math.floor(fLayer); k++) {
+          const p = layers.constellation_layers[k].coords_2d[i];
+          if (k === 0) constCtx.moveTo(toX(p[0]), toY(p[1]));
+          else constCtx.lineTo(toX(p[0]), toY(p[1]));
+        }
+        const cur = interpCoord(i, fLayer);
+        constCtx.lineTo(toX(cur[0]), toY(cur[1]));
+        constCtx.strokeStyle = col;
+        constCtx.globalAlpha = focused ? (state.layerSelectedLang === i ? 0.9 : 0.25) : 0.05;
+        constCtx.lineWidth = state.layerSelectedLang === i ? 3.5 : 1.5;
+        constCtx.stroke();
+      }
+      constCtx.globalAlpha = 1;
+    }
+
+    // Nodes & Labels
+    constPointsScreen = [];
+    for (let i = 0; i < 36; i++) {
+      const code = ALL_LANGS[i];
+      const p = interpCoord(i, fLayer);
+      const sx = toX(p[0]), sy = toY(p[1]);
+      const col = SCRIPT_COLORS[LANG_META[code].script];
+      const isSel = state.layerSelectedLang === i;
+      const dim = state.layerSelectedLang !== null && !isSel;
+      const r = isSel ? 13 : (DEEP_LANGS.includes(code) ? 9.5 : 7);
+
+      constCtx.save();
+      constCtx.globalAlpha = dim ? 0.22 : 1;
+      if (isSel || DEEP_LANGS.includes(code)) {
+        constCtx.beginPath();
+        constCtx.arc(sx, sy, r + 5, 0, Math.PI * 2);
+        constCtx.fillStyle = col;
+        constCtx.globalAlpha = dim ? 0.05 : 0.22;
+        constCtx.fill();
+        constCtx.globalAlpha = dim ? 0.22 : 1;
+      }
+      constCtx.beginPath();
+      constCtx.arc(sx, sy, r, 0, Math.PI * 2);
+      constCtx.fillStyle = col;
+      constCtx.fill();
+      constCtx.strokeStyle = getCss('--bg');
+      constCtx.lineWidth = 2.2;
+      constCtx.stroke();
+
+      constCtx.fillStyle = getCss('--text');
+      constCtx.font = `${(DEEP_LANGS.includes(code) || isSel) ? '700 18px' : '500 15px'} ${getCss('--font-mono')}`;
+      constCtx.textAlign = 'left'; constCtx.textBaseline = 'middle';
+      constCtx.fillText(code, sx + r + 5, sy);
+      constCtx.restore();
+
+      constPointsScreen.push({ i, code, sx, sy });
+    }
+  }
+
+  constCanvas.addEventListener('click', ev => {
+    const rect = constCanvas.getBoundingClientRect();
+    const mx = (ev.clientX - rect.left) * (constCanvas.width / rect.width);
+    const my = (ev.clientY - rect.top) * (constCanvas.height / rect.height);
+    let hit = null, bestD = 32;
+    for (const pt of constPointsScreen) {
+      const d = Math.hypot(mx - pt.sx, my - pt.sy);
+      if (d < bestD) { bestD = d; hit = pt; }
+    }
+    if (hit) {
+      state.layerSelectedLang = hit.i;
+      document.getElementById('const-clear-btn').style.display = 'inline-flex';
+      document.getElementById('const-selected-note').textContent = `Tracking ${LANG_META[hit.code].name} (${hit.code.toUpperCase()}) · ${LANG_META[hit.code].script} trajectory across L0 → L12.`;
+      drawConstellation(state.layerAnim);
+    }
+  });
+
+  document.querySelectorAll('#layer-encoder-tab .seg-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#layer-encoder-tab .seg-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      state.layerEncoderTab = b.dataset.enc;
+      renderLayerTelemetry();
+    });
+  });
+
+  function renderLayerTelemetry() {
+    const l = state.layerTarget;
+    const isText = state.layerEncoderTab === 'text';
+    const tl = layers.text_layers, vl = layers.vision_layers;
+
+    if (isText) {
+      const r = tl[l];
+      document.getElementById('layer-live-gauges').innerHTML = `
+        <div class="gauge"><div class="gauge-num" style="color:var(--violet);">${(r.lang_probe_acc_pos_last * 100).toFixed(1)}%</div><div class="gauge-lbl">Lang-ID Probe (pos −1)</div></div>
+        <div class="gauge"><div class="gauge-num" style="color:var(--accent);">${(r.logit_lens_r1 * 100).toFixed(1)}%</div><div class="gauge-lbl">Logit Lens R@1</div></div>
+        <div class="gauge"><div class="gauge-num" style="color:var(--neg);">${r.logit_lens_match_delta >= 0 ? '+' : ''}${r.logit_lens_match_delta.toFixed(4)}</div><div class="gauge-lbl">Locale Δ (${r.logit_lens_pos_locales}/36)</div></div>
+        <div class="gauge"><div class="gauge-num" style="color:var(--pos);">${(r.pos_last_attn_to_active * 100).toFixed(1)}%</div><div class="gauge-lbl">Pool Slot Attn→Content</div></div>
+      `;
+      document.getElementById('lt-c1-title').textContent = 'LANGUAGE-ID PROBE (%) & CONTENT ATTENTION (%)';
+      document.getElementById('lt-c2-title').textContent = 'TEXT LOGIT LENS: RECALL@1 (%) & LOCALE Δ';
+      drawMultiLineSvg('layer-chart-1', tl.map(d => d.layer), [
+        { name: 'Lang-ID (pos −1)', vals: tl.map(d => d.lang_probe_acc_pos_last * 100), col: '#a78bfa' },
+        { name: 'Lang-ID (active)', vals: tl.map(d => d.lang_probe_acc_active * 100), col: '#60a5fa', dash: '4 3' },
+        { name: 'Attn→Content', vals: tl.map(d => d.pos_last_attn_to_active * 100), col: '#2dd4bf' },
+      ], 0, 105, v => v.toFixed(0) + '%', l);
+      drawDualAxisLayerSvg('layer-chart-2', tl.map(d => d.layer),
+        { name: 'Logit Lens R@1', vals: tl.map(d => d.logit_lens_r1 * 100), col: '#38bdf8', max: 45, fmt: v => v.toFixed(0) + '%' },
+        { name: 'Locale Δ', vals: tl.map(d => d.logit_lens_match_delta), col: '#fb7185', min: -0.002, max: 0.018, fmt: v => (v >= 0 ? '+' : '') + v.toFixed(3) },
+        l
+      );
+      document.getElementById('layer-insight-box').innerHTML =
+        `<strong>Text Transformer at Layer ${l}:</strong> At L0 the pooling token (<span class="mono">pos −1</span>) is literally a <span class="mono">&lt;pad&gt;</span> slot (2.8% chance accuracy). In <strong>one single layer (L1)</strong> it pulls 75.4% attention from content words, hitting 96.3% language-ID separability — and keeps <strong>97.3% at L12</strong>. Cross-modal retrieval and the 3× matching-locale jump ignite abruptly in <strong>L10–L12</strong>.`;
+    } else {
+      const r = vl[l];
+      document.getElementById('layer-live-gauges').innerHTML = `
+        <div class="gauge"><div class="gauge-num" style="color:var(--pos);">${(r.r1_360 * 100).toFixed(1)}%</div><div class="gauge-lbl">Vision Lens R@1 (360)</div></div>
+        <div class="gauge"><div class="gauge-num" style="color:var(--neg);">${r.match_delta >= 0 ? '+' : ''}${r.match_delta.toFixed(4)}</div><div class="gauge-lbl">Locale Δ (${r.pos_locales}/36)</div></div>
+        <div class="gauge"><div class="gauge-num" style="color:var(--ja);">${r.fairlady_ja_cos.toFixed(4)}</div><div class="gauge-lbl">Fairlady JA Cosine</div></div>
+        <div class="gauge"><div class="gauge-num" style="color:var(--en);">${r.fairlady_en_cos.toFixed(4)}</div><div class="gauge-lbl">Fairlady EN Cosine</div></div>
+      `;
+      document.getElementById('lt-c1-title').textContent = 'VISION LOGIT LENS: R@1 (%) VS LOCALE Δ';
+      document.getElementById('lt-c2-title').textContent = 'FAIRLADY Z INSIDE VISION LAYERS (JA VS EN COSINE)';
+      drawDualAxisLayerSvg('layer-chart-1', vl.map(d => d.layer),
+        { name: 'Vision R@1 (360)', vals: vl.map(d => d.r1_360 * 100), col: '#2dd4bf', max: 70, fmt: v => v.toFixed(0) + '%' },
+        { name: 'Locale Δ', vals: vl.map(d => d.match_delta), col: '#fb7185', min: -0.004, max: 0.013, fmt: v => (v >= 0 ? '+' : '') + v.toFixed(3) },
+        l
+      );
+      drawMultiLineSvg('layer-chart-2', vl.map(d => d.layer), [
+        { name: 'Fairlady JA', vals: vl.map(d => d.fairlady_ja_cos), col: '#38bdf8' },
+        { name: 'Fairlady EN', vals: vl.map(d => d.fairlady_en_cos), col: '#fb923c' },
+      ], -0.025, 0.20, v => v.toFixed(2), l);
+      document.getElementById('layer-insight-box').innerHTML =
+        `<strong>Vision Transformer Breakthrough:</strong> By <strong>Vision Layer 9</strong>, SigLIP 2 already achieves <strong>51.9% R@1</strong> with <strong>ZERO locale advantage (Δ = −0.0006)</strong> — and on the Fairlady Z, <strong>English actually beats Japanese at L9 (0.0418 vs 0.0245)</strong>! Only in the <strong>final two Vision layers (L11–L12)</strong> does the locale advantage surge 5.5× and Japanese pull +0.054 ahead of English.`;
+    }
+  }
+
+  function drawMultiLineSvg(id, xs, series, yMin, yMax, yFmt, activeX) {
+    const svg = document.getElementById(id);
+    const W = 420, H = 230, pl = 46, pr = 14, pt = 22, pb = 30;
+    const sx = x => pl + (x / 12) * (W - pl - pr);
+    const sy = v => H - pb - ((v - yMin) / (yMax - yMin)) * (H - pt - pb);
+    const gCol = getCss('--border'), tCol = getCss('--muted');
+    let out = '';
+    for (let i = 0; i <= 4; i++) {
+      const v = yMin + (i / 4) * (yMax - yMin), y = sy(v);
+      out += `<line x1="${pl}" y1="${y}" x2="${W - pr}" y2="${y}" stroke="${gCol}"/>`;
+      out += `<text x="${pl - 6}" y="${y + 3.5}" text-anchor="end" fill="${tCol}" font-size="9.5" font-family="var(--font-mono)">${yFmt(v)}</text>`;
+    }
+    out += `<line x1="${sx(activeX)}" y1="${pt}" x2="${sx(activeX)}" y2="${H - pb}" stroke="${getCss('--accent')}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    series.forEach((s, si) => {
+      const d = xs.map((x, i) => `${i === 0 ? 'M' : 'L'}${sx(x).toFixed(1)},${sy(s.vals[i]).toFixed(1)}`).join(' ');
+      out += `<path d="${d}" fill="none" stroke="${s.col}" stroke-width="2.3" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''}/>`;
+      out += `<circle cx="${sx(activeX)}" cy="${sy(s.vals[activeX])}" r="4.5" fill="${s.col}" stroke="${getCss('--bg')}" stroke-width="1.5"/>`;
+      out += `<circle cx="${pl + si * 124}" cy="10" r="3.5" fill="${s.col}"/><text x="${pl + si * 124 + 8}" y="13" fill="${getCss('--text-2')}" font-size="9.5">${s.name}</text>`;
+    });
+    for (let x = 0; x <= 12; x += 2) {
+      out += `<text x="${sx(x)}" y="${H - 10}" text-anchor="middle" fill="${x === activeX ? getCss('--text') : tCol}" font-size="9.5" font-family="var(--font-mono)">L${x}</text>`;
+    }
+    // Clickable invisible columns to scrub layer!
+    for (let x = 0; x <= 12; x++) {
+      out += `<rect class="layer-hit" data-l="${x}" x="${sx(x) - 14}" y="${pt}" width="28" height="${H - pt - pb}" fill="transparent" style="cursor:pointer;"/>`;
+    }
+    svg.innerHTML = out;
+    svg.querySelectorAll('.layer-hit').forEach(r => r.addEventListener('click', () => setLayer(+r.dataset.l)));
+  }
+
+  function drawDualAxisLayerSvg(id, xs, s1, s2, activeX) {
+    const svg = document.getElementById(id);
+    const W = 420, H = 230, pl = 44, pr = 48, pt = 22, pb = 30;
+    const sx = x => pl + (x / 12) * (W - pl - pr);
+    const sy1 = v => H - pb - (v / s1.max) * (H - pt - pb);
+    const sy2 = v => H - pb - ((v - s2.min) / (s2.max - s2.min)) * (H - pt - pb);
+    const gCol = getCss('--border'), tCol = getCss('--muted');
+    let out = '';
+    for (let i = 0; i <= 4; i++) {
+      const y = pt + (i / 4) * (H - pt - pb);
+      const v1 = s1.max * (1 - i / 4);
+      const v2 = s2.max - (i / 4) * (s2.max - s2.min);
+      out += `<line x1="${pl}" y1="${y}" x2="${W - pr}" y2="${y}" stroke="${gCol}"/>`;
+      out += `<text x="${pl - 6}" y="${y + 3.5}" text-anchor="end" fill="${s1.col}" font-size="9.5" font-family="var(--font-mono)">${s1.fmt(v1)}</text>`;
+      out += `<text x="${W - pr + 6}" y="${y + 3.5}" text-anchor="start" fill="${s2.col}" font-size="9.5" font-family="var(--font-mono)">${s2.fmt(v2)}</text>`;
+    }
+    out += `<line x1="${sx(activeX)}" y1="${pt}" x2="${sx(activeX)}" y2="${H - pb}" stroke="${getCss('--accent')}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    const d1 = xs.map((x, i) => `${i === 0 ? 'M' : 'L'}${sx(x).toFixed(1)},${sy1(s1.vals[i]).toFixed(1)}`).join(' ');
+    const d2 = xs.map((x, i) => `${i === 0 ? 'M' : 'L'}${sx(x).toFixed(1)},${sy2(s2.vals[i]).toFixed(1)}`).join(' ');
+    out += `<path d="${d1}" fill="none" stroke="${s1.col}" stroke-width="2.4"/>`;
+    out += `<path d="${d2}" fill="none" stroke="${s2.col}" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+    out += `<circle cx="${sx(activeX)}" cy="${sy1(s1.vals[activeX])}" r="4.5" fill="${s1.col}" stroke="${getCss('--bg')}" stroke-width="1.5"/>`;
+    out += `<circle cx="${sx(activeX)}" cy="${sy2(s2.vals[activeX])}" r="4.5" fill="${s2.col}" stroke="${getCss('--bg')}" stroke-width="1.5"/>`;
+    out += `<circle cx="${pl}" cy="10" r="3.5" fill="${s1.col}"/><text x="${pl + 8}" y="13" fill="${getCss('--text-2')}" font-size="9.5">${s1.name}</text>`;
+    out += `<circle cx="${pl + 145}" cy="10" r="3.5" fill="${s2.col}"/><text x="${pl + 153}" y="13" fill="${getCss('--text-2')}" font-size="9.5">${s2.name} (right)</text>`;
+    for (let x = 0; x <= 12; x += 2) {
+      out += `<text x="${sx(x)}" y="${H - 10}" text-anchor="middle" fill="${x === activeX ? getCss('--text') : tCol}" font-size="9.5" font-family="var(--font-mono)">L${x}</text>`;
+    }
+    for (let x = 0; x <= 12; x++) {
+      out += `<rect class="layer-hit" data-l="${x}" x="${sx(x) - 14}" y="${pt}" width="28" height="${H - pt - pb}" fill="transparent" style="cursor:pointer;"/>`;
+    }
+    svg.innerHTML = out;
+    svg.querySelectorAll('.layer-hit').forEach(r => r.addEventListener('click', () => setLayer(+r.dataset.l)));
+  }
+
+  // 12-Head MAP Vision Pooling Gallery
+  function magmaRgb(t) {
+    t = Math.max(0, Math.min(1, t));
+    // Smooth perceptual magma ramp
+    const stops = [
+      [0.00, 10, 8, 28],
+      [0.25, 86, 18, 122],
+      [0.52, 198, 52, 118],
+      [0.78, 249, 146, 56],
+      [1.00, 253, 246, 178],
+    ];
+    for (let i = 0; i < stops.length - 1; i++) {
+      const [t0, r0, g0, b0] = stops[i], [t1, r1, g1, b1] = stops[i + 1];
+      if (t <= t1) {
+        const u = (t - t0) / (t1 - t0);
+        return [Math.round(r0 + (r1 - r0) * u), Math.round(g0 + (g1 - g0) * u), Math.round(b0 + (b1 - b0) * u)];
+      }
+    }
+    return [253, 246, 178];
+  }
+
+  document.querySelectorAll('#map-head-mode .seg-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#map-head-mode .seg-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      state.mapHeadMode = b.dataset.hm;
+      renderMapHeads();
+    });
+  });
+
+  function renderMapHeads() {
+    const grid = document.getElementById('map-heads-grid');
+    grid.innerHTML = '';
+    layers.map_heads.forEach((h, hi) => {
+      const tile = document.createElement('div');
+      tile.className = 'head-tile' + (hi === state.selectedMapHead ? ' active' : '');
+      tile.innerHTML = `<canvas width="64" height="64"></canvas><div class="head-meta"><strong>H${hi}</strong> · ${h.role.split(' ')[0]}<br>H=${h.mean_entropy_norm.toFixed(2)}</div>`;
+      const cvs = tile.querySelector('canvas');
+      const ctx = cvs.getContext('2d');
+      const m = state.mapHeadMode === 'mean' ? h.mean_map_16x16 : h.fairlady_map_16x16;
+      const flat = m.flat();
+      const vmax = Math.max(...flat, 1e-6);
+      const idata = ctx.createImageData(64, 64);
+      for (let py = 0; py < 64; py++) {
+        for (let px = 0; px < 64; px++) {
+          const gy = (py / 63) * 15, gx = (px / 63) * 15;
+          const v = bilinear16(m, gy, gx) / vmax;
+          const [r, g, b] = magmaRgb(Math.pow(v, 0.72));
+          const off = (py * 64 + px) * 4;
+          idata.data[off] = r; idata.data[off + 1] = g; idata.data[off + 2] = b; idata.data[off + 3] = 255;
+        }
+      }
+      ctx.putImageData(idata, 0, 0);
+      tile.addEventListener('click', () => { state.selectedMapHead = hi; renderMapHeads(); });
+      grid.appendChild(tile);
+    });
+
+    const sh = layers.map_heads[state.selectedMapHead];
+    document.getElementById('head-detail-text').innerHTML = `
+      <div class="kicker" style="margin-bottom:4px;">MAP POOLING HEAD H${sh.head} · ${sh.role.toUpperCase()}</div>
+      <div style="font-size:0.82rem;color:var(--text-2);">
+        Norm. Entropy: <b class="mono">${sh.mean_entropy_norm.toFixed(3)}</b> · Center 25%: <b class="mono">${(sh.center_mass_25pct * 100).toFixed(1)}%</b> · Border: <b class="mono">${(sh.border_mass_44pct * 100).toFixed(1)}%</b>
+      </div>
+    `;
+    const svg = document.getElementById('head-lang-svg');
+    const W = 640, H = 112, pl = 10, pr = 10, pt = 32, pb = 22;
+    const vals = DEEP_LANGS.map(l => sh.lang_grad_importance[l]);
+    const vmax = Math.max(...vals, 1e-5);
+    const bw = (W - pl - pr) / DEEP_LANGS.length;
+    let out = `<text x="${pl}" y="12" fill="${getCss('--muted')}" font-size="10" font-family="var(--font-mono)">MEAN GRADIENT IMPORTANCE OF HEAD H${sh.head} ACROSS 10 DEEP LANGUAGES (36 IMAGES)</text>`;
+    DEEP_LANGS.forEach((l, i) => {
+      const hBar = (vals[i] / vmax) * (H - pt - pb);
+      const x = pl + i * bw + 6, w = bw - 12, y = H - pb - hBar;
+      const col = SCRIPT_COLORS[LANG_META[l].script];
+      out += `<rect x="${x}" y="${y}" width="${w}" height="${hBar}" rx="4" fill="${col}" opacity="0.88"/>`;
+      out += `<text x="${x + w / 2}" y="${H - 6}" text-anchor="middle" fill="${getCss('--text')}" font-size="10.5" font-weight="700" font-family="var(--font-mono)">${l.toUpperCase()}</text>`;
+      out += `<text x="${x + w / 2}" y="${y - 4}" text-anchor="middle" fill="${getCss('--muted')}" font-size="9" font-family="var(--font-mono)">${(vals[i] * 1000).toFixed(1)}</text>`;
+    });
+    svg.innerHTML = out;
+  }
+
+  // =========================================================================
+  // ACT 3: 48-BLOCK CAUSAL CIRCUITS & EMERGENT REGISTER-SINK LAB
+  // =========================================================================
+  const allBlocks = [];
+  const textDlaByComp = Object.fromEntries(circuits.text_circuits.dla.map(d => [d.component, d]));
+  const visDlaByComp = Object.fromEntries(circuits.vision_circuits.fairlady_grad_dla.map(d => [d.component, d]));
+  circuits.text_circuits.ablations.forEach(r => {
+    const comp = `${r.kind}_${r.layer}`;
+    allBlocks.push({
+      id: `text:${r.kind}:${r.layer}`,
+      enc: 'text',
+      ...r,
+      dla: textDlaByComp[comp] || null,
+    });
+  });
+  circuits.vision_circuits.ablations.forEach(r => {
+    const comp = `${r.kind}_${r.layer}`;
+    allBlocks.push({
+      id: `vision:${r.kind}:${r.layer}`,
+      enc: 'vision',
+      ...r,
+      dla: visDlaByComp[comp] || null,
+    });
+  });
+  const blockById = Object.fromEntries(allBlocks.map(b => [b.id, b]));
+
+  function blockArchetype(b) {
+    if (b.id === 'text:attn:1') return { tag: 'POOLING GATEWAY', col: '#38bdf8', desc: 'Transfers caption words into the <pad> pooling slot at pos 63; ablating collapses R@1 by 62.0 pts.' };
+    if (b.id === 'vision:mlp:1') return { tag: 'EARLY VISUAL BOTTLENECK', col: '#fb7185', desc: 'Foundational patch feature extractor; ablating collapses 360-way retrieval by 43.4 pts.' };
+    if (b.id === 'text:attn:10') return { tag: 'PURE LOCALE SHORTCUT CIRCUIT', col: '#f43f5e', desc: 'Writes 47% of the 36-locale bias (Causal +0.00517 ≈ Linear DLA +0.00539) — yet ablating it GAINS +0.73 pt Recall@1!' };
+    if (b.id === 'vision:mlp:12') return { tag: 'CULTURAL / ENTITY MEMORY', col: '#e11d48', desc: 'Final Vision MLP causally drives 104% of the Fairlady Z JA−EN gap (+0.0559 drop) and 45% of global locale bias!' };
+    if (b.id === 'text:attn:12') return { tag: 'FINE-GRAINED READOUT', col: '#0ea5e9', desc: 'Final text attention pulls specific lexical tokens into the output; ablating drops R@1 by 7.2 pts and Fairlady gap by +0.023.' };
+    if (b.id === 'text:mlp:12') return { tag: 'COUNTER-BALANCING MLP', col: '#f59e0b', desc: 'Partially suppresses the Fairlady JA advantage (DLA −0.027, Causal −0.023) without hurting global Recall@1.' };
+    if (b.enc === 'vision' && b.kind === 'attn' && b.layer >= 10) return { tag: 'OVER-SMOOTHING LATE ATTN', col: '#2dd4bf', desc: `Mean-ablating Vision ATTN L${b.layer} actually IMPROVES 360-way Recall@1 by +${(-b.r1_drop * 100).toFixed(2)} pts!` };
+    if (b.r1_drop < -0.002) return { tag: 'ABLATION IMPROVES R@1', col: '#2dd4bf', desc: `Replacing this block with its dataset mean slightly improves retrieval (+${(-b.r1_drop * 100).toFixed(2)} pts).` };
+    if (b.match_delta_drop > 0.004) return { tag: 'STRONG LOCALE CONTRIBUTOR', col: '#fb7185', desc: 'Substantially amplifies matching-locale cosine alignment across the 36 locales.' };
+    return { tag: 'DISTRIBUTED TRANSFORMER BLOCK', col: '#94a3b8', desc: 'Contributes smoothly to hierarchical multilingual or visual feature routing.' };
+  }
+
+  function getCircuitMetricVal(b) {
+    if (state.circuitMetric === 'match') return b.match_delta_drop * 1000; // x1e-3 cos
+    if (state.circuitMetric === 'fairlady') return b.fairlady_gap_drop * 1000; // x1e-3 cos
+    return b.r1_drop * 100; // pct pts
+  }
+
+  function circuitNodeFill(val, vmax, metric) {
+    const isLight = currentTheme === 'light';
+    const norm = Math.max(-1, Math.min(1, val / vmax));
+    const u = Math.abs(norm);
+    if (metric === 'r1') {
+      if (norm >= 0) {
+        return isLight
+          ? `rgba(2, 132, 199, ${(0.08 + u * 0.80).toFixed(2)})`
+          : `rgba(56, 189, 248, ${(0.10 + u * 0.78).toFixed(2)})`;
+      }
+      return `rgba(16, 185, 129, ${(0.22 + u * 0.70).toFixed(2)})`;
+    }
+    if (metric === 'fairlady') {
+      if (norm >= 0) return `rgba(56, 189, 248, ${(0.10 + u * 0.80).toFixed(2)})`;
+      return `rgba(245, 158, 11, ${(0.14 + u * 0.76).toFixed(2)})`;
+    }
+    // Locale bias drop (positive = removes bias -> vivid rose/crimson!)
+    if (norm >= 0) return `rgba(244, 63, 94, ${(0.08 + u * 0.82).toFixed(2)})`;
+    return `rgba(45, 212, 191, ${(0.12 + u * 0.65).toFixed(2)})`;
+  }
+
+  document.querySelectorAll('#circuit-metric-seg .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#circuit-metric-seg .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    state.circuitMetric = b.dataset.cm;
+    if (state.circuitMetric === 'fairlady') state.selectedBlock = 'vision:mlp:12';
+    else if (state.circuitMetric === 'match') state.selectedBlock = 'text:attn:10';
+    else state.selectedBlock = 'text:attn:1';
+    renderCircuitStudio();
+  }));
+
+  function renderCircuitBlueprint() {
+    const svg = document.getElementById('circuit-blueprint-svg');
+    const isLight = currentTheme === 'light';
+    const txt = getCss('--text'), muted = getCss('--muted'), border = getCss('--border-strong');
+    const metric = state.circuitMetric;
+    const vmax = metric === 'match' ? 8.5 : (metric === 'fairlady' ? 60.0 : 18.0);
+    const colT = isLight ? '#0284c7' : '#38bdf8';
+    const colV = isLight ? '#e11d48' : '#fb7185';
+    const colGain = isLight ? '#059669' : '#2dd4bf';
+    const selStroke = isLight ? '#0f172a' : '#ffffff';
+
+    const legendMap = {
+      match: 'Crimson intensity = Matching-Locale Δ drop (×10⁻³ cos) on mean-ablation · Notice Text ATTN L10 (−47%) & Vision MLP L12 (−45%)!',
+      fairlady: 'Cyan = ablating shrinks JA>EN Fairlady gap · Amber = ablating widens gap · Notice Vision MLP L12 (−104%!) & Text ATTN L12.',
+      r1: 'Cyan = ablating hurts Recall@1 (Gateways L01!) · Emerald = ablating IMPROVES Recall@1 (Text ATTN L10, Vision ATTN L10–L12!).',
+    };
+    document.getElementById('circuit-legend-line').textContent = legendMap[metric];
+
+    // Compact vertical layout so ALL 12 layers (L01 -> L12) + Cosine Bridge fit cleanly in one 1440x900 viewport!
+    const yOfLayer = l => 432 - (l - 1) * 28.5;
+    let out = `
+      <defs>
+        <linearGradient id="bridgeGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="${colT}"/><stop offset="50%" stop-color="${colGain}"/><stop offset="100%" stop-color="${colV}"/>
+        </linearGradient>
+        <linearGradient id="spineT" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="${colT}" stop-opacity="0.25"/><stop offset="100%" stop-color="${colT}" stop-opacity="0.92"/>
+        </linearGradient>
+        <linearGradient id="spineV" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="${colV}" stop-opacity="0.25"/><stop offset="100%" stop-color="${colV}" stop-opacity="0.92"/>
+        </linearGradient>
+      </defs>
+    `;
+
+    // Arched Contrastive Cosine Bridge cleanly ABOVE both Tower Headers
+    out += `<path d="M 190 60 C 190 12, 550 12, 550 60" fill="none" stroke="url(#bridgeGrad)" stroke-width="2.8" stroke-dasharray="6 4"/>`;
+    out += `<rect x="276" y="7" width="188" height="30" rx="15" fill="${getCss('--bg-elev')}" stroke="url(#bridgeGrad)" stroke-width="1.6"/>`;
+    out += `<text x="370" y="26" text-anchor="middle" fill="${txt}" font-size="11" font-weight="700" font-family="var(--font-mono)">⟨v, t⟩ COSINE BRIDGE</text>`;
+
+    // Clean Pill Headers for Text & Vision Towers
+    out += `<rect x="78" y="54" width="224" height="23" rx="11.5" fill="${getCss('--bg-elev')}" stroke="${isLight ? 'rgba(2,132,199,0.5)' : 'rgba(56,189,248,0.45)'}" stroke-width="1.2"/>`;
+    out += `<text x="190" y="69.5" text-anchor="middle" fill="${colT}" font-size="10.2" font-weight="700" font-family="var(--font-mono)">TEXT TRANSFORMER (pos −1)</text>`;
+    out += `<rect x="430" y="54" width="240" height="23" rx="11.5" fill="${getCss('--bg-elev')}" stroke="${isLight ? 'rgba(225,29,72,0.45)' : 'rgba(251,113,133,0.45)'}" stroke-width="1.2"/>`;
+    out += `<text x="550" y="69.5" text-anchor="middle" fill="${colV}" font-size="10.2" font-weight="700" font-family="var(--font-mono)">VISION TRANSFORMER (256→MAP)</text>`;
+
+    out += `<text x="112" y="94" text-anchor="middle" fill="${muted}" font-size="8.8" font-family="var(--font-mono)">SELF-ATTN</text>`;
+    out += `<text x="268" y="94" text-anchor="middle" fill="${muted}" font-size="8.8" font-family="var(--font-mono)">MLP</text>`;
+    out += `<text x="472" y="94" text-anchor="middle" fill="${muted}" font-size="8.8" font-family="var(--font-mono)">SELF-ATTN</text>`;
+    out += `<text x="628" y="94" text-anchor="middle" fill="${muted}" font-size="8.8" font-family="var(--font-mono)">MLP</text>`;
+
+    // Residual Spines
+    out += `<line x1="190" y1="444" x2="190" y2="79" stroke="url(#spineT)" stroke-width="3.2" stroke-linecap="round"/>`;
+    out += `<line x1="550" y1="444" x2="550" y2="79" stroke="url(#spineV)" stroke-width="3.2" stroke-linecap="round"/>`;
+    out += `<text x="190" y="458" text-anchor="middle" fill="${muted}" font-size="8.8" font-family="var(--font-mono)">↑ Gemma 256k Embeddings</text>`;
+    out += `<text x="550" y="458" text-anchor="middle" fill="${muted}" font-size="8.8" font-family="var(--font-mono)">↑ 16×16 Patch Conv2d</text>`;
+
+    // Draw all 48 blocks!
+    for (let l = 1; l <= 12; l++) {
+      const y = yOfLayer(l);
+      out += `<text x="370" y="${y + 3.5}" text-anchor="middle" fill="${muted}" font-size="9.5" font-weight="700" font-family="var(--font-mono)">L${String(l).padStart(2, '0')}</text>`;
+      out += `<line x1="334" y1="${y}" x2="352" y2="${y}" stroke="${getCss('--border')}" stroke-width="1"/>`;
+      out += `<line x1="388" y1="${y}" x2="406" y2="${y}" stroke="${getCss('--border')}" stroke-width="1"/>`;
+
+      const specs = [
+        { b: blockById[`text:attn:${l}`], x: 54, w: 116, sx: 170, spineX: 190 },
+        { b: blockById[`text:mlp:${l}`], x: 210, w: 116, sx: 210, spineX: 190 },
+        { b: blockById[`vision:attn:${l}`], x: 414, w: 116, sx: 530, spineX: 550 },
+        { b: blockById[`vision:mlp:${l}`], x: 570, w: 116, sx: 570, spineX: 550 },
+      ];
+
+      specs.forEach(({ b, x, w, sx, spineX }) => {
+        const val = getCircuitMetricVal(b);
+        const isSel = state.selectedBlock === b.id;
+        const gainsR1 = b.r1_drop < -0.005;
+        const fill = circuitNodeFill(val, vmax, metric);
+        const stroke = isSel ? selStroke : (gainsR1 ? colGain : border);
+        const sw = isSel ? 2.6 : (gainsR1 ? 1.5 : 1.0);
+        const fmt = metric === 'r1'
+          ? `${val >= 0 ? '−' : '+'}${Math.abs(val).toFixed(1)}pt`
+          : `${val >= 0 ? '+' : ''}${val.toFixed(1)}`;
+        const tagShort = b.kind === 'attn' ? 'ATTN' : 'MLP';
+        const normAbs = Math.abs(val) / vmax;
+        const textCol = !isLight
+          ? (normAbs > 0.45 ? '#ffffff' : txt)
+          : (normAbs > 0.88 ? '#ffffff' : '#0f172a');
+
+        out += `<line x1="${sx}" y1="${y}" x2="${spineX}" y2="${y}" stroke="${isSel ? colT : border}" stroke-width="${isSel ? 2.2 : 1.1}"/>`;
+        out += `<circle cx="${spineX}" cy="${y}" r="2.8" fill="${b.enc === 'text' ? colT : colV}"/>`;
+        out += `<g class="cblk" data-id="${b.id}" style="cursor:pointer;">
+          <rect x="${x}" y="${y - 10.5}" width="${w}" height="21" rx="6.5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+          <text x="${x + 8}" y="${y + 3.2}" fill="${textCol}" font-size="9.2" font-weight="700" font-family="var(--font-mono)">${tagShort}</text>
+          <text x="${x + w - 8}" y="${y + 3.2}" text-anchor="end" fill="${textCol}" font-size="9.2" font-weight="700" font-family="var(--font-mono)">${fmt}</text>
+        </g>`;
+      });
+    }
+
+    // Highlight callout chips on the two flagship circuits!
+    const callouts = [
+      { id: 'text:attn:10', x: 8, y: yOfLayer(10), txt: '★' },
+      { id: 'vision:mlp:12', x: 696, y: yOfLayer(12), txt: '★' },
+    ];
+    callouts.forEach(c => {
+      out += `<text x="${c.x + 14}" y="${c.y + 4}" text-anchor="middle" fill="${isLight ? '#d97706' : '#f59e0b'}" font-size="13" font-weight="700" pointer-events="none">${c.txt}</text>`;
+    });
+
+    svg.innerHTML = out;
+    svg.querySelectorAll('.cblk').forEach(g => {
+      const b = blockById[g.dataset.id];
+      g.addEventListener('click', () => { state.selectedBlock = b.id; renderCircuitStudio(); });
+      g.addEventListener('mousemove', ev => showTip(ev, `
+        <div class="mono" style="color:${colT};font-weight:700;">${b.enc.toUpperCase()} ${b.kind.toUpperCase()} L${String(b.layer).padStart(2, '0')}</div>
+        <div>Recall@1 change on ablation: <b>${b.r1_drop >= 0 ? '−' : '+'}${Math.abs(b.r1_drop * 100).toFixed(2)} pt</b></div>
+        <div>Matching-Locale Δ drop: <b>${b.match_delta_drop >= 0 ? '+' : ''}${b.match_delta_drop.toFixed(5)}</b></div>
+        <div>Fairlady JA−EN gap drop: <b>${b.fairlady_gap_drop >= 0 ? '+' : ''}${b.fairlady_gap_drop.toFixed(4)}</b></div>
+      `));
+      g.addEventListener('mouseleave', hideTip);
+    });
+  }
+
+  function renderCircuitQuadrant() {
+    const svg = document.getElementById('circuit-quadrant-svg');
+    const isLight = currentTheme === 'light';
+    const W = 460, H = 305, pl = 52, pr = 16, pt = 18, pb = 38;
+    // Symlog X helper matching Python symlog(linthresh=3.0)
+    const linT = 3.0;
+    const sym = v => Math.sign(v) * (Math.abs(v) <= linT ? Math.abs(v) / linT : 1 + Math.log10(Math.abs(v) / linT));
+    const xMin = sym(-3.2), xMax = sym(85.0);
+    const yMin = -2.2, yMax = 12.2;
+    const sx = v => pl + ((sym(v) - xMin) / (xMax - xMin)) * (W - pl - pr);
+    const sy = v => H - pb - ((v - yMin) / (yMax - yMin)) * (H - pt - pb);
+    const gCol = getCss('--border'), tCol = getCss('--muted');
+    const selStroke = isLight ? '#0f172a' : '#ffffff';
+
+    let out = '';
+    // Shaded emerald gain region (x < 0)
+    out += `<rect x="${pl}" y="${pt}" width="${sx(0) - pl}" height="${H - pt - pb}" fill="${isLight ? 'rgba(5,150,105,0.08)' : 'rgba(45,212,191,0.09)'}"/>`;
+    out += `<text x="${pl + 5}" y="${pt + 12}" fill="var(--pos)" font-size="8.5" font-weight="700" font-family="var(--font-mono)">ABLATION GAINS R@1</text>`;
+
+    [0, 3, 6, 9, 12].forEach(yv => {
+      const y = sy(yv);
+      out += `<line x1="${pl}" y1="${y}" x2="${W - pr}" y2="${y}" stroke="${gCol}"/>`;
+      out += `<text x="${pl - 6}" y="${y + 3.5}" text-anchor="end" fill="${tCol}" font-size="9.5" font-family="var(--font-mono)">+${yv}</text>`;
+    });
+    [-2, 0, 2, 5, 15, 50].forEach(xv => {
+      const x = sx(xv);
+      out += `<line x1="${x}" y1="${pt}" x2="${x}" y2="${H - pb}" stroke="${xv === 0 ? 'var(--pos)' : gCol}" ${xv === 0 ? 'stroke-dasharray="4 3"' : ''}/>`;
+      out += `<text x="${x}" y="${H - pb + 14}" text-anchor="middle" fill="${tCol}" font-size="9.5" font-family="var(--font-mono)">${xv > 0 ? '+' + xv : xv}</text>`;
+    });
+
+    const cols = isLight
+      ? { 'text:attn': '#0284c7', 'text:mlp': '#d97706', 'vision:attn': '#7c3aed', 'vision:mlp': '#e11d48' }
+      : { 'text:attn': '#38bdf8', 'text:mlp': '#f59e0b', 'vision:attn': '#a78bfa', 'vision:mlp': '#fb7185' };
+    const keyLabels = {
+      'text:attn:10': ['T-ATTN L10', -11, -7, 'end'],
+      'vision:mlp:12': ['V-MLP L12', 11, 3, 'start'],
+      'text:attn:1': ['T-ATTN L01', -10, 14, 'end'],
+      'vision:mlp:1': ['V-MLP L01', -11, 4, 'end'],
+      'vision:attn:12': ['V-ATTN L12', 4, -10, 'start'],
+    };
+
+    allBlocks.forEach(b => {
+      const cx = sx(b.r1_drop * 100), cy = sy(b.match_delta_drop * 1000);
+      const col = cols[`${b.enc}:${b.kind}`];
+      const isSel = state.selectedBlock === b.id;
+      const r = isSel ? 7.5 : (4.2 + Math.min(Math.abs(b.fairlady_gap_drop) * 45, 3.8));
+      out += `<circle class="qpt" data-id="${b.id}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" stroke="${isSel ? selStroke : getCss('--bg')}" stroke-width="${isSel ? 2.6 : 1.2}" style="cursor:pointer;"/>`;
+      if (keyLabels[b.id]) {
+        const [lbl, dx, dy, anc] = keyLabels[b.id];
+        out += `<text x="${cx + dx}" y="${cy + dy}" text-anchor="${anc}" fill="${col}" font-size="9" font-weight="700" font-family="var(--font-mono)" pointer-events="none">${lbl}</text>`;
+      }
+    });
+
+    out += `<text x="${(pl + W - pr) / 2}" y="${H - 6}" text-anchor="middle" fill="${tCol}" font-size="9.8">Semantic Necessity: R@1 Drop on Ablation (pt, symlog)</text>`;
+    out += `<text x="13" y="${(pt + H - pb) / 2}" text-anchor="middle" fill="${tCol}" font-size="9.8" transform="rotate(-90 13 ${(pt + H - pb) / 2})">Locale Δ Drop (×10⁻³)</text>`;
+    svg.innerHTML = out;
+
+    svg.querySelectorAll('.qpt').forEach(el => {
+      const b = blockById[el.dataset.id];
+      el.addEventListener('click', () => { state.selectedBlock = b.id; renderCircuitStudio(); });
+      el.addEventListener('mousemove', ev => showTip(ev, `
+        <div class="mono" style="color:${cols[`${b.enc}:${b.kind}`]};font-weight:700;">${b.enc.toUpperCase()} ${b.kind.toUpperCase()} L${String(b.layer).padStart(2, '0')}</div>
+        <div>Recall@1 change on ablation: <b>${b.r1_drop >= 0 ? '−' : '+'}${Math.abs(b.r1_drop * 100).toFixed(2)} pt</b></div>
+        <div>Matching-Locale Δ drop: <b>${b.match_delta_drop >= 0 ? '+' : ''}${b.match_delta_drop.toFixed(5)}</b></div>
+        <div>Fairlady JA−EN gap drop: <b>${b.fairlady_gap_drop >= 0 ? '+' : ''}${b.fairlady_gap_drop.toFixed(4)}</b></div>
+      `));
+      el.addEventListener('mouseleave', hideTip);
+    });
+
+    // Update Block Inspector Card
+    const sb = blockById[state.selectedBlock];
+    const arch = blockArchetype(sb);
+    const pctBias = Math.round(100 * sb.match_delta_drop / circuits.text_circuits.clean.match_delta);
+    const pctFl = Math.round(100 * sb.fairlady_gap_drop / circuits.vision_circuits.clean.fairlady_gap);
+    const dlaLine = sb.enc === 'text' && sb.dla
+      ? `<div style="margin-top:6px;font-size:0.75rem;color:var(--text-2);"><b>Linear DLA Cross-Check:</b> Locale Δ = <span class="mono">${sb.dla.match_delta_contrib >= 0 ? '+' : ''}${sb.dla.match_delta_contrib.toFixed(5)}</span> · Fairlady Δ = <span class="mono">${sb.dla.fairlady_gap_contrib >= 0 ? '+' : ''}${sb.dla.fairlady_gap_contrib.toFixed(4)}</span></div>`
+      : (sb.enc === 'vision' && sb.dla
+        ? `<div style="margin-top:6px;font-size:0.75rem;color:var(--text-2);"><b>Grad×Delta Cross-Check:</b> Fairlady EN = <span class="mono">${sb.dla.fairlady_en_contrib.toFixed(4)}</span> · JA = <span class="mono">${sb.dla.fairlady_ja_contrib.toFixed(4)}</span></div>`
+        : '');
+
+    document.getElementById('circuit-block-inspector').innerHTML = `
+      <div class="row-between" style="margin-bottom:6px;">
+        <span class="mono" style="font-size:0.86rem;font-weight:700;color:var(--text);">${sb.enc.toUpperCase()} ${sb.kind.toUpperCase()} · LAYER ${String(sb.layer).padStart(2, '0')}</span>
+        <span class="pill-badge" style="border-color:${arch.col};color:${arch.col};font-size:0.66rem;">${arch.tag}</span>
+      </div>
+      <div style="font-size:0.78rem;color:var(--text-2);margin-bottom:10px;line-height:1.45;">${arch.desc}</div>
+      <div class="gauge-row" style="margin:0;">
+        <div class="gauge" style="padding:7px 9px;">
+          <div class="gauge-num" style="font-size:0.95rem;color:${sb.r1_drop < 0 ? 'var(--pos)' : 'var(--accent)'};">${sb.r1_drop >= 0 ? '−' : '+'}${Math.abs(sb.r1_drop * 100).toFixed(2)} pt</div>
+          <div class="gauge-lbl">R@1 Effect</div>
+        </div>
+        <div class="gauge" style="padding:7px 9px;">
+          <div class="gauge-num" style="font-size:0.95rem;color:var(--neg);">${sb.match_delta_drop >= 0 ? '−' : '+'}${Math.abs(pctBias)}%</div>
+          <div class="gauge-lbl">Locale Bias (${sb.match_delta_drop >= 0 ? '+' : ''}${(sb.match_delta_drop * 1000).toFixed(2)}e-3)</div>
+        </div>
+        <div class="gauge" style="padding:7px 9px;">
+          <div class="gauge-num" style="font-size:0.95rem;color:var(--ja);">${sb.fairlady_gap_drop >= 0 ? '−' : '+'}${Math.abs(pctFl)}%</div>
+          <div class="gauge-lbl">Fairlady Gap (${sb.fairlady_gap_drop >= 0 ? '+' : ''}${sb.fairlady_gap_drop.toFixed(4)})</div>
+        </div>
+      </div>
+      ${dlaLine}
+    `;
+  }
+
+  function renderCircuitStudio() {
+    renderCircuitBlueprint();
+    renderCircuitQuadrant();
+  }
+
+  // Register-Sink Inspector & Knock-Out Simulator
+  const regCanvas = document.getElementById('register-map-canvas');
+  const regCtx = regCanvas.getContext('2d');
+  const regSlider = document.getElementById('reg-ko-slider');
+
+  document.querySelectorAll('#reg-map-mode .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#reg-map-mode .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    state.regMapMode = b.dataset.rm;
+    renderRegisterMap();
+  }));
+  regSlider.addEventListener('input', () => { state.regKoIdx = +regSlider.value; renderRegisterLab(); });
+  document.getElementById('reg-ko-max-btn').addEventListener('click', () => { state.regKoIdx = 8; regSlider.value = 8; renderRegisterLab(); });
+  document.getElementById('reg-ko-reset-btn').addEventListener('click', () => { state.regKoIdx = 0; regSlider.value = 0; renderRegisterLab(); });
+  document.querySelectorAll('#reg-fl-toggle .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#reg-fl-toggle .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    state.regFlMode = b.dataset.flm;
+    renderRegisterFairlady();
+  }));
+
+  function renderRegisterMap() {
+    const ra = circuits.register_analysis;
+    const W = regCanvas.width, cell = W / 16;
+    const kMasked = ra.knockout_curve[state.regKoIdx].k_masked;
+    const maskedSet = new Set(
+      // Rank all 256 patches by mean MAP attention to match exact k_masked set
+      ra.mean_map_attn_16x16.flat().map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, kMasked).map(x => x[1])
+    );
+
+    let grid16, transform;
+    if (state.regMapMode === 'norm') {
+      grid16 = ra.mean_patch_norm_16x16;
+      const med = ra.median_patch_l2_norm;
+      transform = v => Math.min(1, Math.log2(Math.max(v / med, 0.5)) / 4.2);
+    } else if (state.regMapMode === 'attn') {
+      grid16 = ra.mean_map_attn_16x16;
+      const mx = Math.max(...grid16.flat());
+      transform = v => Math.pow(Math.max(0, v) / mx, 0.45);
+    } else if (state.regMapMode === 'latent') {
+      grid16 = ra.mean_latent_abs_16x16;
+      const mx = Math.max(...grid16.flat());
+      transform = v => Math.pow(Math.max(0, v) / mx, 0.55);
+    } else {
+      grid16 = ra.fairlady_patch_norm_16x16;
+      const med = ra.median_patch_l2_norm;
+      transform = v => Math.min(1, Math.log2(Math.max(v / med, 0.5)) / 4.2);
+    }
+
+    regCtx.clearRect(0, 0, W, W);
+    for (let r = 0; r < 16; r++) {
+      for (let c = 0; c < 16; c++) {
+        const t = transform(grid16[r][c]);
+        const [cr, cg, cb] = magmaRgb(t);
+        regCtx.fillStyle = `rgb(${cr},${cg},${cb})`;
+        regCtx.fillRect(c * cell, r * cell, cell, cell);
+        const idx = r * 16 + c;
+        if (maskedSet.has(idx)) {
+          regCtx.strokeStyle = 'rgba(244, 63, 94, 0.92)';
+          regCtx.lineWidth = 2.2;
+          regCtx.beginPath();
+          regCtx.moveTo(c * cell + 5, r * cell + 5); regCtx.lineTo((c + 1) * cell - 5, (r + 1) * cell - 5);
+          regCtx.moveTo((c + 1) * cell - 5, r * cell + 5); regCtx.lineTo(c * cell + 5, (r + 1) * cell - 5);
+          regCtx.stroke();
+        }
+      }
+    }
+    // Top-8 cyan register rings
+    ra.top16_register_coords.slice(0, 8).forEach(([r, c], i) => {
+      regCtx.strokeStyle = '#38bdf8';
+      regCtx.lineWidth = 2.2;
+      regCtx.strokeRect(c * cell + 1.5, r * cell + 1.5, cell - 3, cell - 3);
+      if (i < 4) {
+        regCtx.fillStyle = '#ffffff';
+        regCtx.font = `700 11px ${getCss('--font-mono')}`;
+        regCtx.textAlign = 'center'; regCtx.textBaseline = 'middle';
+        regCtx.fillText(String(i + 1), c * cell + cell / 2, r * cell + cell / 2);
+      }
+    });
+    if (state.regHover) {
+      const { r, c } = state.regHover;
+      regCtx.strokeStyle = '#ffffff';
+      regCtx.lineWidth = 2.6;
+      regCtx.strokeRect(c * cell + 1, r * cell + 1, cell - 2, cell - 2);
+      const nVal = ra.mean_patch_norm_16x16[r][c];
+      const aVal = ra.mean_map_attn_16x16[r][c] * 100;
+      const ratio = nVal / ra.median_patch_l2_norm;
+      const isTop16 = ra.top16_register_indices.includes(r * 16 + c);
+      document.getElementById('reg-patch-readout').innerHTML =
+        `<span><b>Patch (${r},${c})</b> · Norm <b>${nVal.toFixed(1)}</b> (${ratio.toFixed(1)}× med) · MAP Attn <b>${aVal.toFixed(2)}%</b> ${isTop16 ? '· <b style="color:var(--neg);">TOP-16 SINK</b>' : ''}</span>`;
+    }
+  }
+
+  regCanvas.addEventListener('mousemove', ev => {
+    const rect = regCanvas.getBoundingClientRect();
+    const c = Math.max(0, Math.min(15, Math.floor(((ev.clientX - rect.left) / rect.width) * 16)));
+    const r = Math.max(0, Math.min(15, Math.floor(((ev.clientY - rect.top) / rect.height) * 16)));
+    state.regHover = { r, c };
+    renderRegisterMap();
+  });
+
+  function renderRegisterHist() {
+    const ra = circuits.register_analysis;
+    const vals = ra.mean_patch_norm_16x16.flat();
+    const nBins = 28, vMin = 30, vMax = 900;
+    const counts = new Array(nBins).fill(0);
+    vals.forEach(v => {
+      const bi = Math.max(0, Math.min(nBins - 1, Math.floor(((v - vMin) / (vMax - vMin)) * nBins)));
+      counts[bi]++;
+    });
+    const svg = document.getElementById('reg-hist-svg');
+    const W = 430, H = 96, pl = 28, pr = 10, pt = 8, pb = 20;
+    const bw = (W - pl - pr) / nBins;
+    const maxLog = Math.log10(260);
+    let out = `<line x1="${pl}" y1="${H - pb}" x2="${W - pr}" y2="${H - pb}" stroke="${getCss('--border-strong')}"/>`;
+    counts.forEach((cnt, i) => {
+      if (cnt === 0) return;
+      const h = (Math.log10(cnt + 0.6) / maxLog) * (H - pt - pb);
+      const binCenter = vMin + ((i + 0.5) / nBins) * (vMax - vMin);
+      const col = binCenter >= 120 ? '#f97316' : '#64748b';
+      out += `<rect x="${(pl + i * bw + 1).toFixed(1)}" y="${(H - pb - h).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${col}"/>`;
+    });
+    [50, 250, 500, 877].forEach(v => {
+      const x = pl + ((v - vMin) / (vMax - vMin)) * (W - pl - pr);
+      out += `<text x="${x.toFixed(1)}" y="${H - 5}" text-anchor="middle" fill="${v >= 500 ? '#f97316' : getCss('--muted')}" font-size="9" font-family="var(--font-mono)">${v}</text>`;
+    });
+    out += `<text x="${pl + 20}" y="18" fill="${getCss('--muted')}" font-size="8.5" font-family="var(--font-mono)">Normal (~50)</text>`;
+    out += `<text x="${W - pr - 4}" y="18" text-anchor="end" fill="#f97316" font-size="8.5" font-weight="700" font-family="var(--font-mono)">17.7× Register Sinks →</text>`;
+    svg.innerHTML = out;
+  }
+
+  function renderRegisterKnockout() {
+    const ra = circuits.register_analysis;
+    const kc = ra.knockout_curve;
+    const base = kc[0];
+    const cur = kc[state.regKoIdx];
+    document.getElementById('reg-ko-lbl').textContent = `Masked k = ${cur.k_masked} / 256`;
+
+    const dReg = (cur.reg_r1 - base.reg_r1) * 100;
+    const dVsRnd = (cur.reg_r1 - cur.rand_r1) * 100;
+    document.getElementById('reg-ko-gauges').innerHTML = `
+      <div class="gauge" style="padding:9px 10px;"><div class="gauge-num" style="font-size:1.05rem;color:var(--neg);">${(cur.attn_mass_removed * 100).toFixed(1)}%</div><div class="gauge-lbl">MAP Attn Removed</div></div>
+      <div class="gauge" style="padding:9px 10px;"><div class="gauge-num" style="font-size:1.05rem;color:var(--pos);">${(cur.reg_r1 * 100).toFixed(2)}% <span class="delta-up">${dReg >= 0 ? '+' : ''}${dReg.toFixed(2)}</span></div><div class="gauge-lbl">Sink Knock-Out R@1</div></div>
+      <div class="gauge" style="padding:9px 10px;"><div class="gauge-num" style="font-size:1.05rem;color:var(--accent);">${dVsRnd >= 0 ? '+' : ''}${dVsRnd.toFixed(2)} pt</div><div class="gauge-lbl">Gain vs Random Mask</div></div>
+      <div class="gauge" style="padding:9px 10px;"><div class="gauge-num" style="font-size:1.05rem;color:var(--ja);">+${cur.reg_fairlady_gap.toFixed(4)}</div><div class="gauge-lbl">Fairlady JA−EN Gap</div></div>
+    `;
+
+    const svg = document.getElementById('reg-ko-curve-svg');
+    const W = 640, H = 225, pl = 52, pr = 18, pt = 28, pb = 34;
+    const sx = k => pl + (k / 32) * (W - pl - pr);
+    const yMin = 61.75, yMax = 63.30;
+    const sy = v => H - pb - ((v - yMin) / (yMax - yMin)) * (H - pt - pb);
+    const gCol = getCss('--border'), tCol = getCss('--muted');
+
+    let out = '';
+    [61.8, 62.2, 62.6, 63.0].forEach(v => {
+      const y = sy(v);
+      out += `<line x1="${pl}" y1="${y}" x2="${W - pr}" y2="${y}" stroke="${gCol}"/>`;
+      out += `<text x="${pl - 7}" y="${y + 3.5}" text-anchor="end" fill="${tCol}" font-size="9.5" font-family="var(--font-mono)">${v.toFixed(1)}%</text>`;
+    });
+
+    // Shaded gain polygon between reg_r1 and rand_r1
+    const polyTop = kc.map(d => `${sx(d.k_masked).toFixed(1)},${sy(d.reg_r1 * 100).toFixed(1)}`).join(' ');
+    const polyBot = [...kc].reverse().map(d => `${sx(d.k_masked).toFixed(1)},${sy(d.rand_r1 * 100).toFixed(1)}`).join(' ');
+    out += `<polygon points="${polyTop} ${polyBot}" fill="rgba(45,212,191,0.16)"/>`;
+
+    // Active k vertical cursor
+    out += `<line x1="${sx(cur.k_masked)}" y1="${pt}" x2="${sx(cur.k_masked)}" y2="${H - pb}" stroke="${getCss('--accent')}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+
+    const dRegPath = kc.map((d, i) => `${i === 0 ? 'M' : 'L'}${sx(d.k_masked).toFixed(1)},${sy(d.reg_r1 * 100).toFixed(1)}`).join(' ');
+    const dRndPath = kc.map((d, i) => `${i === 0 ? 'M' : 'L'}${sx(d.k_masked).toFixed(1)},${sy(d.rand_r1 * 100).toFixed(1)}`).join(' ');
+    out += `<path d="${dRegPath}" fill="none" stroke="var(--pos)" stroke-width="2.6"/>`;
+    out += `<path d="${dRndPath}" fill="none" stroke="#94a3b8" stroke-width="2.1" stroke-dasharray="6 4"/>`;
+
+    kc.forEach((d, idx) => {
+      const x = sx(d.k_masked);
+      const isCur = idx === state.regKoIdx;
+      out += `<circle class="ko-hit" data-idx="${idx}" cx="${x}" cy="${sy(d.reg_r1 * 100)}" r="${isCur ? 6 : 3.8}" fill="var(--pos)" stroke="${getCss('--bg')}" stroke-width="1.5" style="cursor:pointer;"/>`;
+      out += `<circle class="ko-hit" data-idx="${idx}" cx="${x}" cy="${sy(d.rand_r1 * 100)}" r="${isCur ? 5 : 3.2}" fill="#94a3b8" style="cursor:pointer;"/>`;
+      if ([0, 4, 8, 16, 24, 32].includes(d.k_masked)) {
+        out += `<text x="${x}" y="${H - 14}" text-anchor="middle" fill="${isCur ? getCss('--text') : tCol}" font-weight="${isCur ? '700' : '400'}" font-size="9.5" font-family="var(--font-mono)">k=${d.k_masked}</text>`;
+      }
+    });
+
+    out += `<circle cx="${pl + 8}" cy="12" r="4" fill="var(--pos)"/><text x="${pl + 16}" y="15" fill="${getCss('--text-2')}" font-size="10">Knock Out Top-k Register Sinks (↑ +0.89 pt!)</text>`;
+    out += `<circle cx="${pl + 290}" cy="12" r="4" fill="#94a3b8"/><text x="${pl + 298}" y="15" fill="${getCss('--text-2')}" font-size="10">Random Normal Patches (↓ −0.21 pt)</text>`;
+    svg.innerHTML = out;
+
+    svg.querySelectorAll('.ko-hit').forEach(el => {
+      el.addEventListener('click', () => { state.regKoIdx = +el.dataset.idx; regSlider.value = state.regKoIdx; renderRegisterLab(); });
+    });
+
+    // Signal Concentration Bars
+    const xa = ra.xai_register_audit;
+    const rows = [
+      ['MAP Pooling Attention', xa.top16_map_attn_pct, '#f97316'],
+      ['Chefer-MAP Attention', xa.top16_chefer_mass_pct, '#a78bfa'],
+      ['Latent Patch IG', xa.top16_latent_ig_mass_pct, '#38bdf8'],
+      ['Pixel IG (Input Space)', xa.top16_pixel_ig_mass_pct, '#2dd4bf'],
+    ];
+    document.getElementById('reg-share-bars').innerHTML = rows.map(([lbl, pct, col]) => `
+      <div style="margin-bottom:6px;">
+        <div class="row-between" style="font-size:0.73rem;margin-bottom:2px;">
+          <span>${lbl}</span><strong class="mono">${pct.toFixed(1)}%</strong>
+        </div>
+        <div class="bar-track" style="height:8px;"><div class="bar-fill" style="width:${(pct / 45 * 100).toFixed(1)}%;background:${col};"></div></div>
+      </div>
+    `).join('');
+  }
+
+  function renderRegisterFairlady() {
+    const fl = cases[0]; // Fairlady Z is Spotlight #0!
+    const ra = circuits.register_analysis;
+    const rawMap = fl.deep.ja.maps.latent_ig;
+    let mp = rawMap;
+    if (state.regFlMode === 'sup') {
+      const regSet = new Set(ra.top16_register_indices);
+      mp = rawMap.map((row, r) => row.map((v, c) => regSet.has(r * 16 + c) ? 0.0 : v));
+      document.getElementById('reg-fl-note').innerHTML =
+        `<b>Register-Suppressed:</b> Zeroing the 16 fixed border sink slots removes the distracting corner spike and cleanly isolates the Fairlady's body &amp; rear plate.`;
+    } else {
+      document.getElementById('reg-fl-note').innerHTML =
+        `Raw Latent IG includes a bright border sink spike at top-right <span class="mono">(3,15)</span>. Toggle <b>No Sinks</b> to zero the 16 fixed register slots and isolate the Fairlady silhouette.`;
+    }
+    renderHeatmapCanvas('reg-fairlady-canvas', fl.image_id, mp, { palette: 'signed', scale: percentileAbs(mp, 0.965) });
+  }
+
+  function renderRegisterLab() {
+    renderRegisterMap();
+    renderRegisterHist();
+    renderRegisterKnockout();
+    renderRegisterFairlady();
+  }
+
+  // =========================================================================
+  // ACT 4: CROSS-MODAL MECHANISTIC MICROSCOPE
+  // =========================================================================
+  function bilinear16(m, y, x) {
+    const y0 = Math.max(0, Math.min(15, Math.floor(y))), y1 = Math.min(15, y0 + 1);
+    const x0 = Math.max(0, Math.min(15, Math.floor(x))), x1 = Math.min(15, x0 + 1);
+    const fy = y - y0, fx = x - x0;
+    const v00 = m[y0][x0], v01 = m[y0][x1], v10 = m[y1][x0], v11 = m[y1][x1];
+    return (v00 * (1 - fx) + v01 * fx) * (1 - fy) + (v10 * (1 - fx) + v11 * fx) * fy;
+  }
+
+  function percentileAbs(m, p) {
+    const arr = m.flat().map(Math.abs).sort((a, b) => a - b);
+    return Math.max(arr[Math.min(arr.length - 1, Math.floor(arr.length * p))] || 1e-6, 1e-6);
+  }
+
+  function renderHeatmapCanvas(canvasId, imageId, map16, opts) {
+    const cvs = document.getElementById(canvasId);
+    const ctx = cvs.getContext('2d');
+    const W = cvs.width, H = cvs.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const drawOverlay = () => {
+      if (state.renderMode !== 'map') {
+        const im = getImg(imageId);
+        if (im.complete && im.naturalWidth > 0) {
+          ctx.drawImage(im, 0, 0, W, H);
+          // Slight subtle darkening so bright colormaps pop cleanly
+          ctx.fillStyle = `rgba(5, 8, 14, ${0.18 * state.opacity})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+      } else {
+        ctx.fillStyle = currentTheme === 'dark' ? '#090d16' : '#f1f5f9';
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      const scale = opts.scale || percentileAbs(map16, 0.965);
+      const alphaScale = state.renderMode === 'map' ? 1.0 : state.opacity;
+
+      if (alphaScale > 0.01) {
+        // Render smooth 128x128 overlay into offscreen ImageData for speed & razor sharpness!
+        const res = state.renderMode === 'grid' ? 16 : 128;
+        const off = document.createElement('canvas');
+        off.width = res; off.height = res;
+        const octx = off.getContext('2d');
+        const idata = octx.createImageData(res, res);
+        for (let py = 0; py < res; py++) {
+          for (let px = 0; px < res; px++) {
+            let v;
+            if (state.renderMode === 'grid') v = map16[py][px];
+            else v = bilinear16(map16, ((py + 0.5) / res) * 16 - 0.5, ((px + 0.5) / res) * 16 - 0.5);
+            const norm = Math.max(-1, Math.min(1, v / scale));
+            let r = 0, g = 0, b = 0, a = 0;
+            if (opts.palette === 'magma') {
+              const t = Math.max(0, norm);
+              [r, g, b] = magmaRgb(Math.pow(t, 0.65));
+              a = state.renderMode === 'map' ? 255 : Math.round(255 * Math.pow(t, 0.58) * alphaScale * 0.94);
+            } else if (opts.palette === 'diff') {
+              const t = Math.abs(norm);
+              if (norm >= 0) { r = 42; g = 185; b = 250; } // Lens A Cobalt-Cyan
+              else { r = 251; g = 140; b = 52; }          // Lens B Amber-Orange
+              a = state.renderMode === 'map'
+                ? Math.round(35 + 220 * Math.pow(t, 0.70))
+                : Math.round(255 * Math.pow(t, 0.64) * alphaScale * 0.92);
+            } else {
+              // Signed Teal (+) vs Coral-Rose (-)
+              const t = Math.abs(norm);
+              if (norm >= 0) { r = 34; g = 216; b = 198; }
+              else { r = 248; g = 88; b = 122; }
+              a = state.renderMode === 'map'
+                ? Math.round(30 + 225 * Math.pow(t, 0.70))
+                : Math.round(255 * Math.pow(t, 0.64) * alphaScale * 0.90);
+            }
+            const idx = (py * res + px) * 4;
+            idata.data[idx] = r; idata.data[idx + 1] = g; idata.data[idx + 2] = b; idata.data[idx + 3] = a;
+          }
+        }
+        octx.putImageData(idata, 0, 0);
+        ctx.save();
+        ctx.imageSmoothingEnabled = state.renderMode !== 'grid';
+        ctx.drawImage(off, 0, 0, W, H);
+        ctx.restore();
+
+        if (state.renderMode === 'grid') {
+          const cell = W / 16;
+          ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+          ctx.lineWidth = 1;
+          for (let i = 1; i < 16; i++) {
+            ctx.beginPath(); ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, H); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, i * cell); ctx.lineTo(W, i * cell); ctx.stroke();
+          }
+        }
+      }
+
+      // Synchronized hover reticle
+      if (state.hoverPatch) {
+        const { r, c } = state.hoverPatch;
+        const cell = W / 16;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(c * cell + 1.5, r * cell + 1.5, cell - 3, cell - 3);
+        ctx.strokeStyle = '#0ea5e9';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(c * cell + 3.5, r * cell + 3.5, cell - 7, cell - 7);
+      }
+    };
+
+    const im = getImg(imageId, () => drawOverlay());
+    if (im.complete) drawOverlay();
+  }
+
+  function populateLangSelects() {
+    ['lang-a-select', 'lang-b-select'].forEach(id => {
+      const sel = document.getElementById(id);
+      sel.innerHTML = '';
+      DEEP_LANGS.forEach(l => {
+        const opt = document.createElement('option');
+        opt.value = l;
+        opt.textContent = `${LANG_META[l].name} (${l.toUpperCase()})`;
+        sel.appendChild(opt);
+      });
+    });
+    document.getElementById('lang-a-select').value = state.langA;
+    document.getElementById('lang-b-select').value = state.langB;
+  }
+
+  function renderCohortList() {
+    const list = document.getElementById('cohort-list');
+    const q = state.cohortQuery.trim().toLowerCase();
+    list.innerHTML = '';
+    cases.forEach((c, idx) => {
+      if (state.cohortGroup !== 'all' && c.group !== state.cohortGroup) return;
+      const enCap = c.deep.en.caption;
+      const hay = `${c.image_id} ${c.locale} ${c.tag} ${enCap} ${LANG_META[c.locale].name}`.toLowerCase();
+      if (q && !hay.includes(q)) return;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'case-btn' + (idx === state.caseIdx ? ' active' : '');
+      const isSpot = c.group === 'spotlight_12';
+      btn.innerHTML = `
+        <img src="${images[c.image_id]}" alt="${escHtml(enCap)}">
+        <div style="min-width:0;">
+          <div class="case-tag">
+            <span>${c.locale.toUpperCase()} · ${LANG_META[c.locale].name}</span>
+            ${isSpot ? '<span class="spot-pill">SPOTLIGHT</span>' : ''}
+          </div>
+          <div class="case-cap">${escHtml(isSpot ? c.tag : enCap)}</div>
+        </div>
+      `;
+      btn.addEventListener('click', () => selectMicroscopeCase(idx));
+      list.appendChild(btn);
+    });
+  }
+
+  function selectMicroscopeCase(idx, forceLangA = null) {
+    state.caseIdx = idx;
+    state.activeTokenA = state.pinnedTokenA = null;
+    state.activeTokenB = state.pinnedTokenB = null;
+    const c = cases[idx];
+    if (forceLangA && DEEP_LANGS.includes(forceLangA)) {
+      state.langA = forceLangA;
+      state.langB = forceLangA === 'en' ? 'ja' : 'en';
+    } else if (c.focus_langs && c.focus_langs.length >= 2) {
+      state.langA = c.focus_langs[0];
+      state.langB = c.focus_langs[1];
+    } else if (DEEP_LANGS.includes(c.locale) && c.locale !== 'en') {
+      state.langA = c.locale;
+      state.langB = 'en';
+    } else {
+      state.langA = 'ja';
+      state.langB = 'en';
+    }
+    document.getElementById('lang-a-select').value = state.langA;
+    document.getElementById('lang-b-select').value = state.langB;
+    renderCohortList();
+    renderMicroscope();
+  }
+
+  function renderTokens(containerId, hintId, c, lang, side) {
+    const box = document.getElementById(containerId);
+    const toks = c.deep[lang].tokens;
+    const groundList = c.token_grounding && c.token_grounding[lang];
+    const hasGround = Array.isArray(groundList) && groundList.length > 0;
+    document.getElementById(hintId).textContent = hasGround ? 'HOVER/CLICK TOKEN TO GROUND ON IMAGE' : 'POSITIVE = SUPPORTS SCORE';
+
+    const maxAbs = Math.max(...toks.map(t => Math.abs(t.loto)), 0.005);
+    box.innerHTML = '';
+    toks.forEach((t, ti) => {
+      const sp = document.createElement('span');
+      const pinned = side === 'A' ? state.pinnedTokenA === ti : state.pinnedTokenB === ti;
+      sp.className = 'tok-pill' + (hasGround && ti < groundList.length ? ' interactive' : '') + (pinned ? ' pinned' : '');
+      const u = Math.min(1, Math.abs(t.loto) / maxAbs);
+      const bg = t.loto >= 0
+        ? `rgba(45, 212, 191, ${(0.08 + u * 0.34).toFixed(2)})`
+        : `rgba(251, 113, 133, ${(0.08 + u * 0.34).toFixed(2)})`;
+      sp.style.background = bg;
+      sp.style.borderColor = t.loto >= 0 ? `rgba(45,212,191,${(0.2 + u * 0.5).toFixed(2)})` : `rgba(251,113,133,${(0.2 + u * 0.5).toFixed(2)})`;
+      sp.innerHTML = `<span dir="${LANG_META[lang].dir}">${escHtml(t.display)}</span><span class="tok-val">${t.loto >= 0 ? '+' : ''}${(t.loto * 1000).toFixed(1)}</span>`;
+      if (hasGround && ti < groundList.length) {
+        sp.addEventListener('mouseenter', () => {
+          if (side === 'A') state.activeTokenA = ti; else state.activeTokenB = ti;
+          drawMicroscopeCanvases();
+        });
+        sp.addEventListener('mouseleave', () => {
+          if (side === 'A') state.activeTokenA = null; else state.activeTokenB = null;
+          drawMicroscopeCanvases();
+        });
+        sp.addEventListener('click', () => {
+          if (side === 'A') state.pinnedTokenA = state.pinnedTokenA === ti ? null : ti;
+          else state.pinnedTokenB = state.pinnedTokenB === ti ? null : ti;
+          renderMicroscope();
+        });
+      }
+      box.appendChild(sp);
+    });
+  }
+
+  function renderConfusers(gridId, titleId, c, lang, sideLabel) {
+    document.getElementById(titleId).textContent = `TOP-5 GALLERY RETRIEVALS — ${sideLabel}: ${LANG_META[lang].name.toUpperCase()}`;
+    const box = document.getElementById(gridId);
+    const items = c.deep[lang].top5;
+    box.innerHTML = items.map(it => `
+      <div class="conf-item ${it.is_target ? 'target' : ''}" title="${escHtml(it.en_caption)}">
+        <img src="${confuserThumbs[it.image_id] || images[it.image_id] || ''}" alt="${escHtml(it.en_caption)}">
+        <div class="conf-meta">
+          <span style="color:${it.is_target ? 'var(--pos)' : 'var(--muted)'};font-weight:700;">#${it.rank}${it.is_target ? ' ✓' : ''}</span>
+          <span>${it.cosine.toFixed(3)}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderBars36(c) {
+    const svg = document.getElementById('case-bars36');
+    const W = 920, H = 120, pl = 10, pr = 10, pt = 12, pb = 24;
+    const sorted = [...c.all36].sort((a, b) => b.cosine - a.cosine);
+    const maxV = Math.max(...sorted.map(x => x.cosine), 0.12);
+    const bw = (W - pl - pr) / sorted.length;
+    let out = '';
+    sorted.forEach((entry, i) => {
+      const h = Math.max(4, (Math.max(0, entry.cosine) / maxV) * (H - pt - pb));
+      const x = pl + i * bw + 2, w = bw - 4, y = H - pb - h;
+      const isA = entry.code === state.langA, isB = entry.code === state.langB, isLoc = entry.code === c.locale;
+      const col = isA ? getCss('--ja') : (isB ? getCss('--en') : SCRIPT_COLORS[LANG_META[entry.code].script]);
+      out += `<rect class="b36-bar" data-code="${entry.code}" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${col}" opacity="${(isA || isB || isLoc) ? 1 : 0.65}" stroke="${isLoc ? '#ffffff' : 'none'}" stroke-width="1.5" style="cursor:pointer;"/>`;
+      out += `<text x="${x + w / 2}" y="${H - 7}" text-anchor="middle" fill="${(isA || isB) ? getCss('--text') : getCss('--muted')}" font-size="9" font-weight="${(isA || isB) ? '700' : '400'}" font-family="var(--font-mono)">${entry.code}</text>`;
+    });
+    svg.innerHTML = out;
+    svg.querySelectorAll('.b36-bar').forEach(bar => {
+      const entry = c.all36.find(x => x.code === bar.dataset.code);
+      const show = () => {
+        document.getElementById('bar36-detail').innerHTML =
+          `<b>${LANG_META[entry.code].name} (${entry.code})</b> · cos ${entry.cosine.toFixed(4)} · Rank ${entry.rank} — <span dir="${LANG_META[entry.code].dir}">${escHtml(entry.caption)}</span>`;
+      };
+      bar.addEventListener('mouseenter', show);
+      bar.addEventListener('click', () => {
+        show();
+        if (DEEP_LANGS.includes(entry.code) && entry.code !== state.langB) {
+          state.langA = entry.code;
+          document.getElementById('lang-a-select').value = state.langA;
+          renderMicroscope();
+        }
+      });
+    });
+  }
+
+  function spearmanFlat(a, b) {
+    const n = a.length;
+    const rank = arr => {
+      const idx = arr.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]);
+      const r = new Array(n);
+      for (let i = 0; i < n; i++) r[idx[i][1]] = i + 1;
+      return r;
+    };
+    const ra = rank(a), rb = rank(b);
+    const ma = (n + 1) / 2;
+    let num = 0, da = 0, db = 0;
+    for (let i = 0; i < n; i++) { num += (ra[i] - ma) * (rb[i] - ma); da += (ra[i] - ma) ** 2; db += (rb[i] - ma) ** 2; }
+    return num / Math.sqrt(Math.max(da * db, 1e-12));
+  }
+
+  function drawMicroscopeCanvases() {
+    const c = cases[state.caseIdx];
+    const dA = c.deep[state.langA], dB = c.deep[state.langB];
+    const tokIdxA = state.activeTokenA !== null ? state.activeTokenA : state.pinnedTokenA;
+    const tokIdxB = state.activeTokenB !== null ? state.activeTokenB : state.pinnedTokenB;
+
+    const gA = tokIdxA !== null && c.token_grounding?.[state.langA]?.[tokIdxA];
+    const gB = tokIdxB !== null && c.token_grounding?.[state.langB]?.[tokIdxB];
+
+    const mapA = gA ? gA.delta_map_16x16 : dA.maps[state.method];
+    const mapB = gB ? gB.delta_map_16x16 : dB.maps[state.method];
+
+    const chipA = document.getElementById('ground-chip-a');
+    if (gA) { chipA.textContent = `Token grounding: "${gA.display.trim()}" (Δsum ${gA.delta_sum >= 0 ? '+' : ''}${gA.delta_sum.toFixed(4)})`; chipA.classList.add('show'); }
+    else chipA.classList.remove('show');
+    const chipB = document.getElementById('ground-chip-b');
+    if (gB) { chipB.textContent = `Token grounding: "${gB.display.trim()}" (Δsum ${gB.delta_sum >= 0 ? '+' : ''}${gB.delta_sum.toFixed(4)})`; chipB.classList.add('show'); }
+    else chipB.classList.remove('show');
+
+    const palA = (!gA && state.method === 'chefer_map') ? 'magma' : 'signed';
+    const palB = (!gB && state.method === 'chefer_map') ? 'magma' : 'signed';
+
+    // Shared normalized scale across A and B when same mode! (96.5th pct avoids single register-token washout)
+    const scA = percentileAbs(mapA, 0.965), scB = percentileAbs(mapB, 0.965);
+    const sharedSc = (!gA && !gB) ? Math.max(scA, scB) : null;
+
+    renderHeatmapCanvas('vp-a', c.image_id, mapA, { palette: palA, scale: sharedSc || scA });
+    renderHeatmapCanvas('vp-b', c.image_id, mapB, { palette: palB, scale: sharedSc || scB });
+
+    // Divergence map (normalized A - normalized B)
+    const normA = mapA.map(row => row.map(v => v / scA));
+    const normB = mapB.map(row => row.map(v => v / scB));
+    const diffMap = normA.map((row, y) => row.map((v, x) => v - normB[y][x]));
+    renderHeatmapCanvas('vp-diff', c.image_id, diffMap, { palette: 'diff', scale: percentileAbs(diffMap, 0.965) });
+
+    const rhoAB = spearmanFlat(mapA.flat(), mapB.flat());
+    document.getElementById('div-corr-badge').textContent = `ρ(A,B) = ${rhoAB.toFixed(2)}`;
+
+    if (state.hoverPatch) {
+      const { r, c: col } = state.hoverPatch;
+      const lines = ['latent_ig', 'chefer_map', 'pixel_ig', 'grid_lime'].map(m =>
+        `${METHOD_META[m].short}: A=${dA.maps[m][r][col].toFixed(4)} / B=${dB.maps[m][r][col].toFixed(4)}`
+      ).join(' · ');
+      document.getElementById('patch-telemetry').innerHTML = `<span><b>Patch (${r}, ${col})</b> · ${lines}</span>`;
+    }
+  }
+
+  function renderMicroscope() {
+    const c = cases[state.caseIdx];
+    const dA = c.deep[state.langA], dB = c.deep[state.langB];
+
+    document.getElementById('case-header-meta').textContent = `${c.image_id} · LOCALE ${c.locale.toUpperCase()} (${LANG_META[c.locale].name}) · ${c.group === 'spotlight_12' ? 'DIAGNOSTIC SPOTLIGHT' : 'UNBIASED RANDOM COHORT'}`;
+    document.getElementById('case-header-title').textContent = c.tag;
+    const cred = document.getElementById('case-credit-link');
+    cred.textContent = `Photo: ${c.attribution.author || 'Unknown'} ↗`;
+    cred.href = c.attribution.url || '#';
+
+    const rA = document.getElementById('rank-a');
+    rA.textContent = `cos ${dA.cosine.toFixed(4)} · R${dA.rank}`;
+    rA.className = 'rank-chip ' + (dA.rank === 1 ? 'r1' : 'rmiss');
+
+    const rB = document.getElementById('rank-b');
+    rB.textContent = `cos ${dB.cosine.toFixed(4)} · R${dB.rank}`;
+    rB.className = 'rank-chip ' + (dB.rank === 1 ? 'r1' : 'rmiss');
+
+    const dlt = dA.cosine - dB.cosine;
+    document.getElementById('delta-chip').textContent = `A−B: ${dlt >= 0 ? '+' : ''}${dlt.toFixed(4)}`;
+
+    document.getElementById('cap-a').innerHTML = `<span dir="${LANG_META[state.langA].dir}">${escHtml(dA.caption)}</span>`;
+    document.getElementById('cap-b').innerHTML = `<span dir="${LANG_META[state.langB].dir}">${escHtml(dB.caption)}</span>`;
+
+    document.getElementById('case-quality-box').innerHTML = `
+      <div class="mono" style="margin-bottom:4px;color:var(--accent);font-weight:700;">CASE QUALITY CHECKS</div>
+      <div><b>${state.langA.toUpperCase()}:</b> Pixel IG |res|=${dA.quality.pixel_ig_res.toFixed(5)} · LIME R²=${dA.quality.lime_r2.toFixed(2)} · Seed ρ=${dA.quality.lime_seed_rho.toFixed(2)}</div>
+      <div><b>${state.langB.toUpperCase()}:</b> Pixel IG |res|=${dB.quality.pixel_ig_res.toFixed(5)} · LIME R²=${dB.quality.lime_r2.toFixed(2)} · Seed ρ=${dB.quality.lime_seed_rho.toFixed(2)}</div>
+    `;
+
+    renderTokens('tokens-a', 'tok-hint-a', c, state.langA, 'A');
+    renderTokens('tokens-b', 'tok-hint-b', c, state.langB, 'B');
+    renderConfusers('conf-a-grid', 'conf-a-title', c, state.langA, 'LENS A');
+    renderConfusers('conf-b-grid', 'conf-b-title', c, state.langB, 'LENS B');
+    renderBars36(c);
+    drawMicroscopeCanvases();
+  }
+
+  // Microscope controls
+  document.querySelectorAll('#cohort-filter .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#cohort-filter .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    state.cohortGroup = b.dataset.grp;
+    renderCohortList();
+  }));
+  document.getElementById('cohort-search').addEventListener('input', e => { state.cohortQuery = e.target.value; renderCohortList(); });
+  document.querySelectorAll('#xai-method-seg .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#xai-method-seg .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    state.method = b.dataset.m;
+    state.pinnedTokenA = state.pinnedTokenB = null;
+    drawMicroscopeCanvases();
+  }));
+  document.querySelectorAll('#render-mode-seg .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#render-mode-seg .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    state.renderMode = b.dataset.r;
+    drawMicroscopeCanvases();
+  }));
+  document.getElementById('overlay-opacity').addEventListener('input', e => {
+    state.opacity = +e.target.value / 100;
+    document.getElementById('opacity-val').textContent = `${e.target.value}%`;
+    drawMicroscopeCanvases();
+  });
+  document.getElementById('lang-a-select').addEventListener('change', e => { state.langA = e.target.value; state.pinnedTokenA = null; renderMicroscope(); });
+  document.getElementById('lang-b-select').addEventListener('change', e => { state.langB = e.target.value; state.pinnedTokenB = null; renderMicroscope(); });
+  document.getElementById('swap-langs-btn').addEventListener('click', () => {
+    [state.langA, state.langB] = [state.langB, state.langA];
+    document.getElementById('lang-a-select').value = state.langA;
+    document.getElementById('lang-b-select').value = state.langB;
+    state.pinnedTokenA = state.pinnedTokenB = null;
+    renderMicroscope();
+  });
+
+  ['vp-a', 'vp-b', 'vp-diff'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('mousemove', ev => {
+      const rect = el.getBoundingClientRect();
+      const c = Math.max(0, Math.min(15, Math.floor(((ev.clientX - rect.left) / rect.width) * 16)));
+      const r = Math.max(0, Math.min(15, Math.floor(((ev.clientY - rect.top) / rect.height) * 16)));
+      if (!state.hoverPatch || state.hoverPatch.r !== r || state.hoverPatch.c !== c) {
+        state.hoverPatch = { r, c };
+        drawMicroscopeCanvases();
+      }
+    });
+    el.addEventListener('mouseleave', () => {
+      state.hoverPatch = null;
+      drawMicroscopeCanvases();
+    });
+  });
+
+  // =========================================================================
+  // ACT 4: COUNTERFACTUAL PROBE LAB
+  // =========================================================================
+  function renderCfTabs() {
+    const box = document.getElementById('cf-tabs');
+    box.innerHTML = '';
+    counterfactuals.cases.forEach((c, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn-sm' + (idx === state.cfIdx ? ' active' : '');
+      b.textContent = `${c.local_lang.toUpperCase()} · ${c.title.split('—')[0].trim()}`;
+      b.addEventListener('click', () => { state.cfIdx = idx; renderCounterfactuals(); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderCounterfactuals() {
+    renderCfTabs();
+    const cf = counterfactuals.cases[state.cfIdx];
+    document.getElementById('cf-photo').src = images[cf.image_id] || '';
+    document.getElementById('cf-title').textContent = cf.title;
+    document.getElementById('cf-hyp').textContent = cf.hypothesis;
+    document.getElementById('cf-jump-micro').onclick = () => {
+      const idx = cases.findIndex(x => x.image_id === cf.image_id);
+      if (idx >= 0) {
+        selectMicroscopeCase(idx, cf.local_lang);
+        document.getElementById('microscope').scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    const condOrder = [
+      ['original', 'Original XM3600'],
+      ['generic', 'Matched Generic'],
+      ['specific', 'Matched Specific'],
+      ['wrong_attr', 'Wrong Attribute'],
+      ['wrong_obj', 'Wrong Object'],
+    ];
+    const maxCos = Math.max(...condOrder.flatMap(([k]) => [cf.conditions[k].en.cosine, cf.conditions[k].local.cosine]), 0.18);
+    const list = document.getElementById('cf-conditions-list');
+    list.innerHTML = '';
+    condOrder.forEach(([key, label]) => {
+      const d = cf.conditions[key];
+      const row = document.createElement('div');
+      row.className = 'cf-cond-row' + (state.cfCond === key ? ' active' : '');
+      const pLoc = Math.max(2, (Math.max(0, d.local.cosine) / maxCos) * 100);
+      const pEn = Math.max(2, (Math.max(0, d.en.cosine) / maxCos) * 100);
+      row.innerHTML = `
+        <div>
+          <div style="font-size:0.8rem;font-weight:700;">${label}</div>
+          <div class="mono" style="font-size:0.68rem;color:var(--muted);">Δ ${(d.local.cosine - d.en.cosine) >= 0 ? '+' : ''}${(d.local.cosine - d.en.cosine).toFixed(4)}</div>
+        </div>
+        <div>
+          <div class="row-between" style="font-size:0.74rem;margin-bottom:3px;">
+            <span class="mono" style="color:var(--ja);font-weight:700;">${cf.local_lang.toUpperCase()}</span>
+            <span class="mono">${d.local.cosine.toFixed(4)} · <b style="color:${d.local.rank === 1 ? 'var(--pos)' : 'var(--muted)'};">R${d.local.rank}</b></span>
+          </div>
+          <div class="bar-track" style="margin-bottom:6px;"><div class="bar-fill" style="width:${pLoc}%;background:var(--ja);"></div></div>
+          <div class="row-between" style="font-size:0.74rem;margin-bottom:3px;">
+            <span class="mono" style="color:var(--en);font-weight:700;">EN</span>
+            <span class="mono">${d.en.cosine.toFixed(4)} · <b style="color:${d.en.rank === 1 ? 'var(--pos)' : 'var(--muted)'};">R${d.en.rank}</b></span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pEn}%;background:var(--en);"></div></div>
+        </div>
+      `;
+      row.addEventListener('click', () => { state.cfCond = key; renderCounterfactuals(); });
+      list.appendChild(row);
+    });
+
+    // Selected condition tokens
+    const sel = cf.conditions[state.cfCond];
+    document.getElementById('cf-cond-gloss').textContent = `Condition: ${state.cfCond.toUpperCase()} — ${sel.gloss}`;
+    document.getElementById('cf-tok-loc-lbl').textContent = `${cf.local_lang_name.toUpperCase()} (${cf.local_lang.toUpperCase()}) · cos ${sel.local.cosine.toFixed(4)} · Rank ${sel.local.rank}`;
+    document.getElementById('cf-tok-loc-txt').innerHTML = `<span dir="${LANG_META[cf.local_lang].dir}">${escHtml(sel.local.text)}</span>`;
+    document.getElementById('cf-tok-en-txt').textContent = sel.en.text;
+
+    const fillPills = (elId, toks, dir) => {
+      const mx = Math.max(...toks.map(t => Math.abs(t.loto)), 0.005);
+      document.getElementById(elId).innerHTML = toks.map(t => {
+        const u = Math.min(1, Math.abs(t.loto) / mx);
+        const bg = t.loto >= 0 ? `rgba(45,212,191,${(0.08 + u * 0.36).toFixed(2)})` : `rgba(251,113,133,${(0.08 + u * 0.36).toFixed(2)})`;
+        return `<span class="tok-pill" style="background:${bg};"><span dir="${dir}">${escHtml(t.display)}</span><span class="tok-val">${t.loto >= 0 ? '+' : ''}${(t.loto * 1000).toFixed(1)}</span></span>`;
+      }).join('');
+    };
+    fillPills('cf-tok-loc-pills', sel.local.tokens, LANG_META[cf.local_lang].dir);
+    fillPills('cf-tok-en-pills', sel.en.tokens, 'ltr');
+
+    // Visual Region Ablation SVG
+    const va = cf.visual_ablation;
+    const svg = document.getElementById('cf-vis-ablation-svg');
+    if (!va) { svg.innerHTML = ''; return; }
+    const items = [
+      ['Mask Top-12.5% FG', va.mask_top12_fg.local_drop, va.mask_top12_fg.en_drop],
+      ['Mask Bottom-50% BG', va.mask_bottom50_bg.local_drop, va.mask_bottom50_bg.en_drop],
+      ['Mask 44% Border', va.mask_outer_border.local_drop, va.mask_outer_border.en_drop],
+    ];
+    const vmax = Math.max(...items.flatMap(x => [Math.abs(x[1]), Math.abs(x[2])]), 0.03);
+    const W = 440, H = 165, pl = 132, pr = 96;
+    const sx = v => pl + (Math.max(0, v) / vmax) * (W - pl - pr);
+    const fmtDrop = v => v >= 0 ? `−${v.toFixed(3)}` : `+${(-v).toFixed(3)}`;
+    let out = '';
+    items.forEach(([lbl, ld, ed], i) => {
+      const y = 18 + i * 48;
+      out += `<text x="${pl - 8}" y="${y + 18}" text-anchor="end" fill="${getCss('--text-2')}" font-size="10.5">${lbl}</text>`;
+      out += `<rect x="${pl}" y="${y}" width="${Math.max(3, sx(ld) - pl)}" height="14" rx="4" fill="var(--ja)"/>`;
+      out += `<text x="${sx(ld) + 6}" y="${y + 11}" fill="var(--ja)" font-size="10" font-family="var(--font-mono)">${cf.local_lang.toUpperCase()} ${fmtDrop(ld)}</text>`;
+      out += `<rect x="${pl}" y="${y + 18}" width="${Math.max(3, sx(ed) - pl)}" height="14" rx="4" fill="var(--en)"/>`;
+      out += `<text x="${sx(ed) + 6}" y="${y + 29}" fill="var(--en)" font-size="10" font-family="var(--font-mono)">EN ${fmtDrop(ed)}</text>`;
+    });
+    svg.innerHTML = out;
+  }
+
+  // =========================================================================
+  // ACT 5: FAITHFULNESS CURVES, AGREEMENT MATRICES & LINKED SCATTER
+  // =========================================================================
+  function initFaithLangSelect() {
+    const sel = document.getElementById('faith-lang-select');
+    sel.innerHTML = '<option value="all">All 10 Languages Pooled (n=360)</option>';
+    DEEP_LANGS.forEach(l => {
+      const opt = document.createElement('option');
+      opt.value = l;
+      opt.textContent = `${LANG_META[l].name} (${l.toUpperCase()}, n=36)`;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', () => { state.faithLang = sel.value; renderFaithfulness(); });
+  }
+  document.querySelectorAll('#faith-fill-seg .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#faith-fill-seg .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    state.faithFill = b.dataset.fill;
+    renderFaithfulness();
+  }));
+
+  function renderFaithfulness() {
+    const fill = state.faithFill;
+    const aucs = microscope.auc_summary[fill];
+    document.getElementById('faith-auc-badges').innerHTML = ['latent_ig', 'chefer_map', 'pixel_ig', 'grid_lime'].map(m => {
+      const a = aucs[m];
+      return `
+        <div class="gauge" style="border-left:3px solid ${METHOD_META[m].color};">
+          <div style="font-size:0.75rem;font-weight:700;color:${METHOD_META[m].color};">${METHOD_META[m].label}</div>
+          <div class="mono" style="font-size:0.9rem;margin-top:4px;">Del AOC: <b>+${a.mean_del_auc_over_random.toFixed(4)}</b></div>
+          <div class="mono" style="font-size:0.82rem;color:var(--text-2);">Ins AUC: <b>+${a.mean_ins_auc_over_random.toFixed(4)}</b> · ${a.beats_random_del_125}/${a.total_targets} win</div>
+        </div>
+      `;
+    }).join('');
+
+    const getCurve = (mode, m) => state.faithLang === 'all'
+      ? microscope.curves[fill][mode].all[m]
+      : microscope.curves[fill][mode].by_lang[m][state.faithLang];
+
+    drawFaithCurve('curve-del-svg', 'del', getCurve);
+    drawFaithCurve('curve-ins-svg', 'ins', getCurve);
+  }
+
+  function drawFaithCurve(svgId, mode, getCurve) {
+    const svg = document.getElementById(svgId);
+    const W = 580, H = 272, pl = 54, pr = 18, pt = 34, pb = 38;
+    const fracs = microscope.fracs.map(f => f * 100);
+    const methods = ['latent_ig', 'chefer_map', 'pixel_ig', 'grid_lime', 'random'];
+    const allV = methods.flatMap(m => getCurve(mode, m));
+    const yMin = Math.max(-0.02, Math.min(...allV) - 0.008), yMax = Math.max(...allV) + 0.008;
+    const sx = f => pl + (f / fracs[fracs.length - 1]) * (W - pl - pr);
+    const sy = v => H - pb - ((v - yMin) / (yMax - yMin)) * (H - pt - pb);
+    const gCol = getCss('--border'), tCol = getCss('--muted');
+
+    let out = '';
+    for (let i = 0; i <= 4; i++) {
+      const v = yMin + (i / 4) * (yMax - yMin), y = sy(v);
+      out += `<line x1="${pl}" y1="${y}" x2="${W - pr}" y2="${y}" stroke="${gCol}"/>`;
+      out += `<text x="${pl - 7}" y="${y + 4}" text-anchor="end" fill="${tCol}" font-size="10" font-family="var(--font-mono)">${v.toFixed(3)}</text>`;
+    }
+    fracs.forEach(f => {
+      out += `<text x="${sx(f)}" y="${H - 16}" text-anchor="middle" fill="${tCol}" font-size="10" font-family="var(--font-mono)">${f.toFixed(1)}%</text>`;
+    });
+
+    methods.forEach((m, mi) => {
+      const vals = getCurve(mode, m);
+      const d = fracs.map((f, i) => `${i === 0 ? 'M' : 'L'}${sx(f).toFixed(1)},${sy(vals[i]).toFixed(1)}`).join(' ');
+      out += `<path d="${d}" fill="none" stroke="${METHOD_META[m].color}" stroke-width="${m === 'random' ? 2 : 2.6}" ${m === 'random' ? 'stroke-dasharray="6 4"' : ''}/>`;
+      fracs.forEach((f, i) => {
+        out += `<circle cx="${sx(f)}" cy="${sy(vals[i])}" r="${m === 'random' ? 2.5 : 3.6}" fill="${METHOD_META[m].color}"/>`;
+      });
+      const lx = pl + mi * 106;
+      out += `<circle cx="${lx}" cy="12" r="4" fill="${METHOD_META[m].color}"/><text x="${lx + 8}" y="15" fill="${getCss('--text-2')}" font-size="10">${METHOD_META[m].short}</text>`;
+    });
+    out += `<text x="${(pl + W - pr) / 2}" y="${H - 2}" text-anchor="middle" fill="${tCol}" font-size="10.5">${mode === 'del' ? '% Top-Attributed Area Masked' : '% Top-Attributed Area Revealed'}</text>`;
+    svg.innerHTML = out;
+  }
+
+  // Agreement Matrix
+  document.querySelectorAll('#agree-mat-seg .seg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#agree-mat-seg .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    state.agreeMode = b.dataset.am;
+    renderAgreeMatrix();
+  }));
+
+  function renderAgreeMatrix() {
+    const svg = document.getElementById('agree-matrix-svg');
+    const isMethods = state.agreeMode === 'methods';
+    const labels = isMethods ? ['Latent IG', 'Chefer-MAP', 'Pixel IG', 'Grid LIME'] : DEEP_LANGS.map(l => l.toUpperCase());
+    const mat = isMethods ? microscope.method_agreement_matrix : microscope.lang_spatial_agreement[state.agreeMode];
+    const n = labels.length;
+    const W = 520, H = 350, pl = isMethods ? 105 : 46, pt = 34;
+    const cell = Math.min((W - pl - 24) / n, (H - pt - 20) / n);
+    let out = '';
+    for (let i = 0; i < n; i++) {
+      out += `<text x="${pl - 8}" y="${pt + (i + 0.5) * cell + 4}" text-anchor="end" fill="${getCss('--text-2')}" font-size="${isMethods ? 11 : 10}" font-family="var(--font-mono)">${labels[i]}</text>`;
+      out += `<text x="${pl + (i + 0.5) * cell}" y="${pt - 10}" text-anchor="middle" fill="${getCss('--text-2')}" font-size="${isMethods ? 11 : 10}" font-family="var(--font-mono)">${labels[i]}</text>`;
+      for (let j = 0; j < n; j++) {
+        const v = mat[i][j];
+        const col = seqColor(v, 0.0, 1.0);
+        const x = pl + j * cell, y = pt + i * cell;
+        out += `<rect x="${x + 1.5}" y="${y + 1.5}" width="${cell - 3}" height="${cell - 3}" rx="5" fill="${col}"/>`;
+        out += `<text x="${x + cell / 2}" y="${y + cell / 2 + 4}" text-anchor="middle" fill="${v > 0.55 ? '#04131c' : '#e2e8f0'}" font-size="${isMethods ? 13 : 9.5}" font-weight="700" font-family="var(--font-mono)">${v.toFixed(2)}</text>`;
+      }
+    }
+    svg.innerHTML = out;
+  }
+
+  // Linked Diagnostic Scatter
+  document.getElementById('diag-y-select').addEventListener('change', e => { state.diagY = e.target.value; renderDiagScatter(); });
+  function renderDiagScatter() {
+    const svg = document.getElementById('diag-scatter-svg');
+    const pts = microscope.scatter_points;
+    const yKey = state.diagY;
+    const W = 560, H = 330, pl = 68, pr = 18, pt = 14, pb = 40;
+    const xs = pts.map(p => p.lime_r2), ys = pts.map(p => p[yKey]);
+    const xMin = Math.min(-0.1, ...xs), xMax = 1.0;
+    const yMin = Math.min(-0.015, ...ys), yMax = Math.max(0.06, ...ys);
+    const sx = v => pl + ((v - xMin) / (xMax - xMin)) * (W - pl - pr);
+    const sy = v => H - pb - ((v - yMin) / (yMax - yMin)) * (H - pt - pb);
+    const gCol = getCss('--border'), tCol = getCss('--muted');
+
+    let out = '';
+    for (let i = 0; i <= 4; i++) {
+      const yv = yMin + (i / 4) * (yMax - yMin), yp = sy(yv);
+      out += `<line x1="${pl}" y1="${yp}" x2="${W - pr}" y2="${yp}" stroke="${gCol}"/>`;
+      out += `<text x="${pl - 7}" y="${yp + 3.5}" text-anchor="end" fill="${tCol}" font-size="10" font-family="var(--font-mono)">${yv >= 0 ? '+' : ''}${yv.toFixed(3)}</text>`;
+      const xv = xMin + (i / 4) * (xMax - xMin), xp = sx(xv);
+      out += `<line x1="${xp}" y1="${pt}" x2="${xp}" y2="${H - pb}" stroke="${gCol}"/>`;
+      out += `<text x="${xp}" y="${H - pb + 15}" text-anchor="middle" fill="${tCol}" font-size="10" font-family="var(--font-mono)">${xv.toFixed(2)}</text>`;
+    }
+    out += `<line x1="${pl}" y1="${sy(0)}" x2="${W - pr}" y2="${sy(0)}" stroke="${tCol}" stroke-dasharray="4 3" opacity="0.5"/>`;
+    out += `<line x1="${sx(0.5)}" y1="${pt}" x2="${sx(0.5)}" y2="${H - pb}" stroke="${tCol}" stroke-dasharray="4 3" opacity="0.5"/>`;
+
+    pts.forEach((p, idx) => {
+      out += `<circle class="dscat-pt" data-idx="${idx}" cx="${sx(p.lime_r2).toFixed(1)}" cy="${sy(p[yKey]).toFixed(1)}" r="4.2" fill="${p.success ? getCss('--pos') : getCss('--neg')}" opacity="0.78" style="cursor:pointer;"/>`;
+    });
+    out += `<text x="${(pl + W - pr) / 2}" y="${H - 6}" text-anchor="middle" fill="${tCol}" font-size="10.5">Grid LIME Held-Out Surrogate Fit (R²)</text>`;
+    out += `<text x="14" y="${(pt + H - pb) / 2}" text-anchor="middle" fill="${tCol}" font-size="10.5" transform="rotate(-90 14 ${(pt + H - pb) / 2})">Deletion AOC over Random</text>`;
+    svg.innerHTML = out;
+
+    svg.querySelectorAll('.dscat-pt').forEach(el => {
+      const p = pts[+el.dataset.idx];
+      el.addEventListener('mousemove', ev => showTip(ev, `
+        <div class="mono" style="color:#38bdf8;font-weight:700;">${p.image_id} · ${LANG_META[p.lang].name} (${p.lang.toUpperCase()})</div>
+        <div>Rank: <b>${p.rank}</b> · Cosine: <b>${p.cosine.toFixed(4)}</b></div>
+        <div>LIME R²: <b>${p.lime_r2.toFixed(2)}</b> · Seed ρ: <b>${p.lime_seed_rho.toFixed(2)}</b></div>
+        <div>Deletion AOC: <b>+${p[yKey].toFixed(4)}</b> · <i>Click to open in Microscope</i></div>
+      `));
+      el.addEventListener('mouseleave', hideTip);
+      el.addEventListener('click', () => {
+        const cIdx = cases.findIndex(x => x.image_id === p.image_id);
+        if (cIdx >= 0) {
+          state.cohortGroup = 'all';
+          document.querySelectorAll('#cohort-filter .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.grp === 'all'));
+          selectMicroscopeCase(cIdx, p.lang);
+          document.getElementById('microscope').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  }
+
+  function renderQualityLedger() {
+    const q = microscope.quality_summary;
+    const m = microscope.method_agreement_matrix;
+    document.getElementById('quality-summary-line').textContent = `IG pass: ${q.pixel_ig_pass_002}/${q.total_random_targets} · Med LIME R²: ${q.median_lime_r2.toFixed(2)}`;
+    document.getElementById('quality-table').innerHTML = `
+      <thead><tr><th>Diagnostic (n = ${q.total_random_targets} unbiased targets)</th><th>Measured</th><th>Takeaway</th></tr></thead>
+      <tbody>
+        <tr><td>Pixel IG completeness (|res| ≤ 0.002)</td><td class="mono"><b>${q.pixel_ig_pass_002}/${q.total_random_targets}</b></td><td>Max |res| = ${q.pixel_ig_max_res.toFixed(5)}</td></tr>
+        <tr><td>Latent Patch IG completeness</td><td class="mono"><b>360/360</b></td><td>Max |res| = ${q.latent_ig_max_res.toFixed(5)}</td></tr>
+        <tr><td>Grid LIME held-out R² (median)</td><td class="mono"><b>${q.median_lime_r2.toFixed(3)}</b></td><td>${q.lime_r2_below_05}/${q.total_random_targets} below 0.50 (retained)</td></tr>
+        <tr><td>Grid LIME second-seed ρ (median)</td><td class="mono"><b>${q.median_lime_seed_rho.toFixed(3)}</b></td><td>Sampling stability ≠ fidelity</td></tr>
+        <tr><td>Latent IG vs Chefer-MAP median ρ</td><td class="mono"><b>${m[0][1].toFixed(3)}</b></td><td>White-box ViT agreement</td></tr>
+        <tr><td>Pixel IG vs Grid LIME median ρ</td><td class="mono"><b>${m[2][3].toFixed(3)}</b></td><td>Different local questions</td></tr>
+        <tr><td>Pixel IG Gray vs Blur baseline ρ</td><td class="mono"><b>${(q.median_blur_ig_rho ?? 0).toFixed(3)}</b></td><td>Over ${q.blur_ig_targets} prespecified targets</td></tr>
+      </tbody>
+    `;
+  }
+
+  // Credits Drawer
+  document.getElementById('credits-toggle').addEventListener('click', () => {
+    const p = document.getElementById('credits-panel');
+    p.style.display = p.style.display === 'none' ? 'block' : 'none';
+  });
+  document.getElementById('credits-table').innerHTML = `
+    <thead><tr><th>Image ID</th><th>Locale</th><th>Group</th><th>Author</th><th>License</th></tr></thead>
+    <tbody>${cases.map(c => `<tr><td class="mono">${c.image_id}</td><td class="mono">${c.locale}</td><td>${c.group}</td><td>${escHtml(c.attribution.author || 'Unknown')}</td><td>${escHtml(c.attribution.license || '')}</td></tr>`).join('')}</tbody>
+  `;
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderAllCanvases() {
+    drawHeroAperture();
+    renderLandscapeScatter();
+    renderAblation();
+    drawMatrix36();
+    drawConstellation(state.layerAnim);
+    renderLayerTelemetry();
+    renderMapHeads();
+    renderCircuitStudio();
+    renderRegisterLab();
+    renderMicroscope();
+    renderCounterfactuals();
+    renderFaithfulness();
+    renderAgreeMatrix();
+    renderDiagScatter();
+  }
+
+  // Expose clean inspection API for automated browser QA
+  window.prismApp = {
+    cases: cases.length,
+    getState: () => ({ ...state, activeScripts: [...state.activeScripts] }),
+    setLayer,
+    selectCase: selectMicroscopeCase,
+    setCircuitMetric: (m) => { state.circuitMetric = m; renderCircuitStudio(); },
+    setRegisterK: (idx) => { state.regKoIdx = idx; regSlider.value = idx; renderRegisterLab(); },
+    setTheme: (t) => { currentTheme = t; document.documentElement.setAttribute('data-theme', t); renderAllCanvases(); },
+  };
+
+  // Boot!
+  renderHeroKpis();
+  initScriptFilter();
+  renderVarDecomp();
+  populateLangSelects();
+  initFaithLangSelect();
+  renderQualityLedger();
+  selectMicroscopeCase(0);
+  renderAllCanvases();
+})();
+</script>
+</body>
+</html>
